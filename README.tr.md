@@ -48,6 +48,18 @@ root yok, bulut yok; ev ağının dışına giden tek istek, kapatabileceğin g�
 
 Panel Türkçe ya da İngilizce (telefonun diline göre, değiştirilebilir).
 
+## Nasıl çalışır
+
+```
+ telefon tarayıcısı ──(imzalı HTTP, yalnızca yerel ağ)──▶ TV'deki Odin TV Magic ──▶ TV'nin kendi ADB'si (127.0.0.1)
+                                                                          └──────▶ Philips JointSpace (127.0.0.1:1926)
+```
+
+Uygulama, TV'nin kendi hata ayıklama köprüsüyle (ADB) bir bilgisayarın yaptığı gibi, ama TV'nin içinden
+(loopback) konuşur. Böylece root gerekmeden tuşlara basabilir, uygulama açabilir ve durumu okuyabilir.
+Philips TV'lerde TV'nin yerel JointSpace API'sini de kullanır. Güncelleme denetimi (aşağıda) dışında hiçbir
+şey ağının dışına çıkmaz.
+
 ## Kurulum
 
 **Gerekenler:** Android TV / Google TV (Android 8+) ve aynı Wi-Fi'da bir telefon. Telefonda yalnızca
@@ -111,13 +123,16 @@ telefonlar ve ayarlar kalır; panel yaklaşık bir dakika sonra kendiliğinden y
 
 Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
-- Yalnızca TV ekranını gören bir telefon eşleşebilir. Kod tek kullanımlık, yalnızca o ekran açıkken
-  geçerli, 5 yanlış denemede yanar.
-- Her telefon rastgele 256 bitlik bir anahtar alır. İstekler HMAC-SHA256 + zaman damgası + tek kullanımlık
-  değerle imzalanır; anahtar ağda hiç dolaşmaz, kaydedilen istekler tekrar oynatılamaz.
+- **Eşleştirme:** Yalnızca TV ekranını gören bir telefon eşleşebilir. 6 haneli kod tek kullanımlık,
+  yalnızca o ekran açıkken geçerli, 5 yanlış denemede yanar.
+- **İmzalı istekler:** Her telefon rastgele 256 bitlik bir anahtar alır. İstekler HMAC-SHA256 + zaman damgası
+  + tek kullanımlık değerle imzalanır; anahtar ağda hiç dolaşmaz, kaydedilen istekler tekrar oynatılamaz.
+- **Tarayıcı korumaları:** DNS rebinding koruması (Host yalnızca IP), CORS yok, sıkı Content-Security-Policy.
 - **Evde kullan.** Ağ/kablosuz hata ayıklama, ağdaki her cihaza TV'yi yönetmek için *izin isteme*
   imkânı verir. **Senin başlatmadığın bir "Hata ayıklamaya izin ver" penceresini asla onaylama.**
   Ortak ağlarda kullanma, modemde 5555 / 8080 portlarını asla dışarı açma.
+- Telefonları istediğin zaman kaldır: panelde *Ayarlar › Eşleşmiş telefonlar* ya da TV ekranında
+  *Tüm telefonları unut*.
 - **Güncellemeler** yalnızca sen *Güncelle*'ye dokununca, yalnızca sürümün SHA-256 dosyasıyla eşleşen ve yüklü
   uygulamayla aynı anahtarla imzalı bir APK ise kurulur. Günlük denetim kapatılabilir ([Güncellemeler](#güncellemeler)).
 
@@ -208,6 +223,16 @@ Her sürüm uçtan uca bir testten geçer. Test şu adımları kapsar:
 - **Philips'e özel** özellikler (Ambilight, görüntü tarzı, logger bekçisi) yalnızca Philips TV'lerde görünür.
   Ambilight ve görüntü için bir kez eşleştirme gerekir: Ambilight kartında *TV'de PIN göster*. TV Ambilight
   bildirmiyorsa kart gizlenir; TV'nin JointSpace arayüzü yanıt vermiyorsa panel bunu söyler.
+
+## Teşekkürler
+
+- Philips JointSpace protokolü ve eşleştirme: [pylips](https://github.com/eslavnov/pylips), [ha-philipsjs](https://github.com/danielperna84/ha-philipsjs)
+- Kablosuz hata ayıklama eşleştirmesi için SPAKE2: [BoringSSL](https://boringssl.googlesource.com/boringssl/)'den (Apache-2.0) yazıldı, protokol AOSP `adb`'den
+- Karekodlar: [Nayuki QR Code generator](https://www.nayuki.io/page/qr-code-generator-library) (MIT)
+- Benzer fikir, farklı kapsam: [TV Remote](https://github.com/Legvan/tv-remote)
+
+Lisanslar için [NOTICE](NOTICE)'a bak. Philips ve Ambilight, Koninklijke Philips N.V.'nin ticari markalarıdır;
+bu proje Philips ya da TP Vision ile bağlantılı değildir.
 
 ## Yapan
 
