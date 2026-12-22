@@ -20,7 +20,7 @@ elif [ -x "$ROOT/.toolchain/android-sdk/platform-tools/adb" ]; then ADB="$ROOT/.
 else echo "adb not found. Install Android platform-tools or run scripts/setup-toolchain.sh" >&2; exit 1; fi
 
 cmd="${1:-}"; ip="${2:-}"
-[ -n "$cmd" ] && [ -n "$ip" ] || { sed -n '2,15p' "$0"; exit 1; }
+if [ -z "$cmd" ] || [ -z "$ip" ]; then sed -n '2,15p' "$0"; exit 1; fi
 case "$ip" in -*|*..*|*[!A-Za-z0-9.:_-]*) echo "Not an address: $ip" >&2; exit 1 ;; esac  # it also names a folder in local/
 case "$ip" in *:*) target="$ip" ;; *) target="$ip:5555" ;; esac
 LOCAL="$ROOT/local/$(echo "$ip" | tr ':' '_')"

@@ -17,5 +17,10 @@
     <issue id="SetTextI18n" severity="ignore" />
     <!-- 37 needs the local-network permission and a round of tests of its own. -->
     <issue id="OldTargetApi" severity="ignore" />
+    <!-- android:dataExtractionRules is for Android 12+; older versions ignore it and use fullBackupContent. -->
+    <issue id="UnusedAttribute" severity="ignore" />
+    <!-- The Lint on GitHub's runners reports the rules file as missing although it is there; aapt2 stops the build
+         when a resource really is missing. -->
+    <issue id="DataExtractionRules" severity="ignore" />
     <issue id="all"><ignore path="**/io/nayuki/**" /></issue>
 </lint>
