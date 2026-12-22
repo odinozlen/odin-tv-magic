@@ -162,6 +162,11 @@ final class Panel {
             String fg = foreground();
             out.put("foreground", fg);
             out.put("foreground_label", label(fg));
+            // Media controls in the panel only make sense while that app has something playing or paused.
+            try {
+                out.put("media", mediaState(adb.shell("dumpsys media_session"), fg));
+            } catch (Exception ignored) {
+            }
             try {
                 out.put("foreground_home", fg.length() > 0 && fg.equals(pkgOf(launchers.current())));
             } catch (Exception ignored) {
@@ -366,9 +371,34 @@ final class Panel {
     };
 
     /**
-     * Closes apps waiting in the background: everything the user installed plus the big pre-installed
-     * streaming apps. Never touches the app on screen, media that is actually playing, the home screen,
-     * the keyboard, accessibility services, VPNs, AirPlay/cast receivers, or other system packages.
+     * Never closed, even when they show up as launchable apps: the TV's own framework, inputs, tuner and
+     * settings live in these packages on Philips (org.droidtv, TP Vision), MediaTek, TCL, Sony and Hisense sets.
+     */
+    private static final String[] SYSTEM_PREFIXES = {
+            "android", "com.android.", "org.droidtv.", "com.tpv.", "com.tpvision.", "com.mediatek.", "com.mstar.",
+            "com.realtek.", "com.google.android.gms", "com.google.android.gsf", "com.google.android.apps.tv.launcherx",
+            "com.google.android.tvlauncher", "com.google.android.leanbacklauncher", "com.google.android.katniss",
+            "com.google.android.tungsten.", "com.google.android.apps.mediashell", "com.google.android.inputmethod.",
+            "com.tcl.tv", "com.tcl.tvinput", "com.tcl.tvpassthrough", "com.tcl.sourcemananger", "com.tcl.suspension",
+            "com.tcl.settings", "com.tcl.cyberui", "com.sony.dtv.tvx", "com.hisense.tv.", "fusion.android.tv.",
+            "com.arcelik.", "com.vestel.", "com.xiaomi.", "com.mitv.", "com.miui.", "com.philips.",
+    };
+
+    /** An entry ending in "." covers every package under it; any other covers itself and its sub-packages. */
+    static boolean systemCore(String pkg) {
+        for (String s : SYSTEM_PREFIXES) {
+            if (s.endsWith(".") ? pkg.startsWith(s) : pkg.equals(s) || pkg.startsWith(s + ".")) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Closes apps waiting in the background: everything the user installed, the big pre-installed
+     * streaming apps, and on top of that other pre-installed apps with a tile (beIN, tabii, TV+ on
+     * Grundig, for example): those get `am kill`, which Android only carries out for processes in the
+     * background, and only if they are not a TV input or part of the TV's own system (SYSTEM_PREFIXES).
+     * Never touches the app on screen, media that is actually playing, the home screen, the keyboard,
+     * accessibility services, VPNs or AirPlay/cast receivers.
      */
     private Result clean() throws Exception {
         long before = get(meminfo(), "MemAvailable");
@@ -387,28 +417,42 @@ final class Panel {
             if (line.startsWith("package:")) candidates.add(line.substring(8).trim());
         }
         for (String h : HEAVY_SYSTEM_APPS) candidates.add(h);
-        Set<String> running = new HashSet<>();
-        for (String line : adb.shell("ps -A -o NAME").split("\n")) {
-            String p = line.trim();
-            int colon = p.indexOf(':');
-            running.add(colon > 0 ? p.substring(0, colon) : p);
+        // Other pre-installed apps with a tile: closed gently (am kill), see above.
+        Set<String> gentle = new HashSet<>();
+        Set<String> inputs = tvInputPackages();
+        for (String p : apps.installed().keySet()) {
+            if (!candidates.contains(p) && !systemCore(p) && !inputs.contains(p)) gentle.add(p);
         }
+        Set<String> running = running();
 
         StringBuilder cmd = new StringBuilder();
         List<String> closed = new ArrayList<>();
+        List<String> tried = new ArrayList<>();
         for (String p : candidates) {
             if (!running.contains(p) || keep.contains(p) || !Apps.isPackageName(p)) continue;
             cmd.append("am force-stop ").append(p).append("; ");
             closed.add(label(p));
+        }
+        for (String p : gentle) {
+            if (!running.contains(p) || keep.contains(p) || !Apps.isPackageName(p)) continue;
+            cmd.append("am kill ").append(p).append("; ");
+            tried.add(p);
         }
         if (hasLogger()) cmd.append("am force-stop ").append(FRAMEWORKLOGGER).append("; ");
         // No "am kill-all": on Philips it also kills persistent TV services (game switch, tuner
         // checks) that restart at once, so it frees nothing and only risks the TV's stability.
         if (cmd.length() > 0) adb.shell(cmd.toString());
         SystemClock.sleep(2500);
+        // am kill leaves processes Android counts as in use: name only the ones that are really gone.
+        Set<String> after = tried.isEmpty() ? running : running();
+        List<String> stayed = new ArrayList<>();
+        for (String p : tried) {
+            if (after.contains(p)) stayed.add(p);
+            else closed.add(label(p));
+        }
         long gained = Math.max(0, (get(meminfo(), "MemAvailable") - before) / 1024);
-        log("clean: closed " + closed + ", +" + gained + " MB");
-        if (closed.isEmpty()) return new Result(200, "clean.ok", gained);
+        log("clean: closed " + closed + ", +" + gained + " MB" + (stayed.isEmpty() ? "" : ", still running " + stayed));
+        if (closed.isEmpty()) return new Result(200, "clean.nothing", gained);
         java.util.Collections.sort(closed);
         return new Result(200, "clean.closed", gained, android.text.TextUtils.join(", ", closed));
     }
@@ -437,6 +481,30 @@ final class Panel {
         }
     }
 
+    /** Process names of everything running, without the ":service" suffix. */
+    private Set<String> running() throws Exception {
+        Set<String> out = new HashSet<>();
+        for (String line : adb.shell("ps -A -o NAME").split("\n")) {
+            String p = line.trim();
+            int colon = p.indexOf(':');
+            out.add(colon > 0 ? p.substring(0, colon) : p);
+        }
+        return out;
+    }
+
+    /** Packages that provide a TV input (tuner, HDMI, FAST channel apps): closing them can stop Live TV. */
+    private Set<String> tvInputPackages() {
+        Set<String> out = new HashSet<>();
+        try {
+            for (android.content.pm.ResolveInfo r : ctx.getPackageManager().queryIntentServices(
+                    new android.content.Intent("android.media.tv.TvInputService"), PackageManager.GET_META_DATA)) {
+                if (r.serviceInfo != null) out.add(r.serviceInfo.packageName);
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
     static String pkgOf(String component) {
         if (component == null) return "";
         String c = component.trim();
@@ -460,6 +528,23 @@ final class Panel {
             }
         }
         return out;
+    }
+
+    /** "playing", "paused" or "none": the media session state of one package (dumpsys media_session). */
+    static String mediaState(String dump, String pkg) {
+        String best = "none";
+        if (pkg == null || pkg.isEmpty()) return best;
+        Pattern pp = Pattern.compile("^\\s+package=(\\S+)");
+        Pattern st = Pattern.compile("state=PlaybackState \\{state=(\\d+)");
+        for (String b : dump.split("\\n(?=\\s+package=)")) {
+            Matcher p = pp.matcher(b);
+            Matcher m = st.matcher(b);
+            if (!p.find() || !pkg.equals(p.group(1)) || !m.find()) continue;
+            int state = Integer.parseInt(m.group(1));
+            if (state == 3 || state == 4 || state == 5 || state == 6 || state == 8) return "playing";
+            if (state == 2) best = "paused";
+        }
+        return best;
     }
 
     // ---------------- remote, keyboard, volume ----------------

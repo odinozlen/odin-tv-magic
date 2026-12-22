@@ -35,10 +35,10 @@ root yok, bulut yok; ev ağının dışına giden tek istek, kapatabileceğin g�
 | Klavye: TV'deki arama kutularına yaz | ✅ (Latin harfler) | her dil |
 | Uygulama aç (seçtiğin favoriler, ikonlarıyla) | ✅ | |
 | Kaynaklar: TV yayını ("TV izleme") ve bağlı HDMI cihazları, adlarıyla (HDMI-CEC) | ✅ (girişi olan TV'ler) | |
-| **Temizle**: arka plandaki uygulamaları kapatır; ekrandakine, çalan müziğe ve AirPlay gibi alıcılara dokunmaz | ✅ | + sızdıran logger'ı yeniden başlatır |
+| **Temizle**: arka plandaki uygulamaları, simgesi olan ön yüklüler dahil kapatır (TV girişlerine ve sistem parçalarına asla); ekrandakine, çalan müziğe ve AirPlay gibi alıcılara dokunmaz | ✅ | + sızdıran logger'ı yeniden başlatır |
 | TV ekran görüntüsü | ✅ | |
 | **TV görünümünü değiştir**: Projectivy ya da FLauncher'a geç (Play Store'dan kurar) ve geri al | ✅ | |
-| **TV'yi hızlandır**: kapatılabilecek ön yüklü uygulamaları önerir (asla silmez, tek dokunuşla geri alınır) | ✅ (güvenli ortak liste) | + test edilmiş Philips listesi |
+| **TV'yi hızlandır**: kapatılabilecek ön yüklü uygulamaları önerir, reklam ve takip olanlar işaretli gelir (asla silmez, tek dokunuşla geri alınır) | ✅ (ortak liste + Grundig/Beko, TCL, Sony, Hisense, Xiaomi için üretici listesi) | + test edilmiş Philips listesi |
 | **AirPlay** olmayan TV'lere: iPhone, iPad ya da Mac ekranını, fotoğraf ve videolarını TV'de göster. Açık kaynak alıcıyı tek dokunuşla kur (sağlaması doğrulanır); sonra TV ile birlikte açılır | ✅ | |
 | Sürpriz modu: 45 sn'lik "TV hacklendi" gösterisi (varsayılan kapalı) | ✅ | + Ambilight efektleri |
 | Ambilight: aç/kapat, videoyu/müziği takip, 8 renk | | ✅ |
@@ -80,21 +80,22 @@ uygulamalar ve ayarlar telefonda açılır. Bilgisayar (ya da üzerindeki yapay 
      ```
      ya da `scripts/tv.sh install <tv-ip>`. 5555 portu olmayan Google TV: önce bilgisayarını
      `adb pair <tv-ip>:<eşleştirme-portu>` ile eşle (Geliştirici seçenekleri › Kablosuz hata ayıklama › Eşleştirme koduyla cihaz eşle).
-2. **TV'de "Odin TV Magic"i aç ve ekrandaki kurulumu izle.** Neyin eksik olduğunu kendisi bulur ve her adım
-   için doğru ayar ekranını açar; yalnızca kumandayı kullanırsın (yaklaşık bir dakika):
-   1. *Geliştirici modu:* düğme *Hakkında*'yı açar; **Derleme**'ye (ya da *Android TV OS derlemesi*; Fire TV'de
-      cihaz adına) 7 kez bas. Uygulama kendiliğinden geri gelir.
-   2. *USB hata ayıklama:* düğme *Geliştirici seçenekleri*'ni açar; **USB hata ayıklama**'yı (TV'nde varsa
-      **Ağ üzerinden hata ayıklama**'yı da) aç.
+2. **TV'de "Odin TV Magic"i aç ve karekodu telefonunun kamerasıyla okut.** Panel telefonda açılır, telefon
+   eşleşir; panel *temel mod*da başlar (aşağıda). Telefonun ana ekranına ekle ki karekodsuz, uygulama gibi
+   açılsın: iPhone'da Safari *Paylaş › Ana Ekrana Ekle*; Android'de Chrome *⋮ › Ana ekrana ekle*.
+   Bilgisayarda açılırsa panel önce telefon için yapıldığını söyler.
+3. **Kurulumu telefonda tamamla.** Her seferinde bir adım gösterir, TV'ne göre menü yolunu yazar, biten adımı
+   kendiliğinden işaretler; *Bu ekranı TV'de aç* düğmesi doğru ayar ekranını TV'de açar (TV'de Odin TV Magic açıkken).
+   Yalnızca kumandayı kullanırsın, yaklaşık bir dakika:
+   1. *Geliştirici modu:* *Hakkında*'da **Derleme**'ye (ya da *Android TV OS derlemesi*; Fire TV'de cihaz
+      adına) 7 kez bas.
+   2. *USB hata ayıklama:* *Geliştirici seçenekleri*'nde **USB hata ayıklama**'yı (TV'nde varsa **Ağ üzerinden
+      hata ayıklama**'yı da) aç.
    3. *İzin:* TV *"Hata ayıklamaya izin verilsin mi?"* diye sorar. *Her zaman izin ver*'i işaretle, *İzin ver*'e bas.
 
-   Ağ üzerinden hata ayıklama anahtarı olmayan Google TV / Android 12+: bunun yerine **Kablosuz hata ayıklama**'yı
-   aç ve eşleştirme kodunu panelde gir (*Ayarlar › TV bağlantısı*). **Bu ağda her zaman izin ver**'i işaretle
-   ki uygulama yeniden başlatmadan sonra onu tekrar açabilsin.
-3. **TV'deki karekodu telefonunun kamerasıyla okut.** Panel telefonda açılır, telefon eşleşir. Bunu 2. adımdan
-   önce de yapabilirsin: panel o zaman *temel mod*da açılır (aşağıda), kurulum bitince gerisi açılır. Sonra
-   telefonun ana ekranına ekle ki karekodsuz, uygulama gibi açılsın: iPhone'da Safari *Paylaş › Ana Ekrana Ekle*;
-   Android'de Chrome *⋮ › Ana ekrana ekle*. Bilgisayarda açılırsa panel önce telefon için yapıldığını söyler.
+   Ağ üzerinden hata ayıklama anahtarı olmayan Google TV / Android 12+: telefon bunun yerine **Kablosuz hata
+   ayıklama**'yı ve eşleştirme kodunu ister. **Bu ağda her zaman izin ver**'i işaretle ki uygulama yeniden
+   başlatmadan sonra onu tekrar açabilsin. Telefonun yok mu? TV ekranında aynı adımlar, her biri için bir düğmeyle var.
 4. **Yalnızca Philips:** panelde *TV'de PIN göster*'e bas ve PIN'i gir (Ambilight ve diğerleri için).
 
 **Temel mod (ADB kurulumundan önce).** Panel, Android'in her uygulamaya izin verdiği şeylerle şimdiden çalışır:
@@ -152,9 +153,9 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
   metni kopyala ve [hata bildirimine](https://github.com/odinozlen/odin-tv-magic/issues) ekle: yalnızca TV
   modelini, Android sürümünü ve JointSpace API'sinin bildirdiklerini içerir. Yeni Philips Google TV
   yazılımları henüz test edilmedi.
-- **AirPlay: TV iPhone'da görünmüyor:** panelde *Ayarlar › AirPlay*'e bak. *Açık* ise alıcı çalışıyordur;
-  iPhone'da Denetim Merkezi › *Ekran Yansıtma*'yı aç ve orada yazan adı seç (varsayılan *Android AirPlay*);
-  telefon TV ile aynı Wi-Fi'da olmalı. *Yüklü ama kapalı* ise *Aç*'a dokun. TV'de uygulamanın adı *AirPlay
+- **AirPlay: TV iPhone'da görünmüyor:** Ana sekmede ya da *Ayarlar*'da *AirPlay*'e dokun. *Açık · bağlanmaya
+  hazır* ise alıcı çalışıyordur; açılan pencere iPhone'daki üç adımı gösterir (aynı Wi-Fi, Denetim Merkezi ›
+  *Ekran Yansıtma*, orada yazan adı seç; varsayılan *Android AirPlay*). *Kapalı* ise *Aç*'a dokun. TV'de uygulamanın adı *AirPlay
   Server*'dır (Uygulamalar'da); açık kalması gerekmez. 1.0.3'ten önce panel onu kuruyor ama Android 12+ /
   Google TV'de başlatmıyordu: bir kez *Aç*'a dokun.
   iPhone bağlanıyor ama TV'de görüntü yoksa 1.0.4'e güncelle (alıcının ekranını açmasına izin verir).
@@ -169,8 +170,13 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
 ## Debloat (isteğe bağlı)
 
-Philips 50PUS8507'de (Android 11) test edilmiş liste: [debloat/philips-android11.txt](debloat/philips-android11.txt)
-ve kapatılınca TV'yi bozan paketler: [debloat/philips-keep.txt](debloat/philips-keep.txt).
+Ön yüklü uygulamaları kapatmak bellek açar ve takibi durdurur. Paneldeki *TV'yi hızlandır* bunu kısa,
+gözden geçirilmiş bir listeyle yapar: ortak Android TV listesi ve TV'ne göre kendiliğinden seçilen üretici listesi:
+[Philips](debloat/philips-android11.txt) (50PUS8507'de test edildi; kapatılınca TV'yi bozan paketler:
+[philips-keep.txt](debloat/philips-keep.txt)), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
+[Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) ve [Xiaomi](debloat/xiaomi.txt). Üretici listeleri,
+[cleanyourtv](https://github.com/Gathin23/cleanyourtv)'nin test edilmiş listelerinde birkaç TV'de sorunsuz
+kapatılanları alır. Bilgisayardan:
 
 ```bash
 scripts/tv.sh baseline <tv-ip>                                  # önce mevcut durumu kaydet
@@ -180,7 +186,7 @@ scripts/tv.sh restore  <tv-ip>                                  # hepsini geri a
 
 Asla kaldırma (uninstall) yapılmaz. Listeyi önce düzenle, kullandıklarını çıkar.
 
-**Philips değil mi?** Debloat ve ana ekran için bu projeleri kullan; panel onlarla birlikte çalışır:
+**Daha fazlası mı?** Debloat ve ana ekran için bu projeler daha ileri gider; panel onlarla birlikte çalışır:
 [cleanyourtv](https://github.com/Gathin23/cleanyourtv) (170+ model için test edilmiş listeler),
 [Tellyscope](https://github.com/man15h/tellyscope) (Android telefondan yönetim),
 [Projectivy Launcher](https://play.google.com/store/apps/details?id=com.spocky.projengmenu) ve
@@ -229,6 +235,7 @@ Her sürüm uçtan uca bir testten geçer. Test şu adımları kapsar:
 - Philips JointSpace protokolü ve eşleştirme: [pylips](https://github.com/eslavnov/pylips), [ha-philipsjs](https://github.com/danielperna84/ha-philipsjs)
 - Kablosuz hata ayıklama eşleştirmesi için SPAKE2: [BoringSSL](https://boringssl.googlesource.com/boringssl/)'den (Apache-2.0) yazıldı, protokol AOSP `adb`'den
 - Karekodlar: [Nayuki QR Code generator](https://www.nayuki.io/page/qr-code-generator-library) (MIT)
+- Üretici debloat listeleri: [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'nin model bazında test edilmiş listelerinden seçildi (MIT)
 - Benzer fikir, farklı kapsam: [TV Remote](https://github.com/Legvan/tv-remote)
 
 Lisanslar için [NOTICE](NOTICE)'a bak. Philips ve Ambilight, Koninklijke Philips N.V.'nin ticari markalarıdır;

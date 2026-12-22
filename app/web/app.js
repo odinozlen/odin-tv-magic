@@ -9,29 +9,39 @@ const I18N = {
   en: {
     connecting: "connecting…", online: "online", offline: "unreachable", restarting: "restarting", sleeping: "asleep",
     "now": "Now: ", "tv.off": "TV is off or not on this network", home_screen: "Home screen",
-    "setup.title": "Finish the setup on the TV",
-    "setup.basic": "Volume and play/pause already work. For the remote, apps, cleanup, inputs, screenshots and the TV tools, open <b>Odin TV Magic</b> on the TV: it walks you through the setup step by step (about a minute with the remote).",
-    "setup.basic.ph": "The remote, volume, apps and Ambilight already work. For cleanup, inputs, screenshots and the TV tools, open <b>Odin TV Magic</b> on the TV: it walks you through the setup step by step (about a minute with the remote).",
-    "setup.manual": "Set it up by hand",
-    "needs.setup": "Needs the setup on the TV: open Odin TV Magic there",
-    "basic.remote": "The other remote keys need the setup on the TV: open Odin TV Magic there.",
-    "setup.intro": "The panel controls the TV through Android's debugging bridge (ADB). Turn it on once:",
-    "setup.s1": "On the TV: <b>Settings › Device Preferences › About</b>, press <b>Build</b> 7 times.",
-    "setup.s2": "Open <b>Developer options</b> and turn on <b>USB debugging</b>.",
-    "setup.classic": "Option A · USB / Network debugging (most TVs)",
-    "setup.a1": "On most TVs <b>USB debugging</b> alone is enough. If there is also a <b>Network debugging</b> (ADB over network) switch, turn it on too.",
-    "setup.a2": "An <b>Allow debugging?</b> window appears on the TV: tick <b>Always allow</b>, press <b>Allow</b>.",
+    "setup.title": "Finish the setup",
+    "setup.basic": "Volume and play/pause already work. For the remote, apps, cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
+    "setup.basic.ph": "The remote, volume, apps and Ambilight already work. For cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
+    "needs.setup": "Needs the setup: Home tab › Finish the setup",
+    "basic.remote": "The other remote keys need the setup: Home tab › Finish the setup.",
     "setup.wireless": "Option B · Wireless debugging (if Option A does not connect)",
-    "setup.b1": "Turn on <b>Wireless debugging</b> and allow it on this network.",
-    "setup.b2": "Choose <b>Pair device with pairing code</b> and enter the 6-digit code here:",
     "setup.pair": "Pair", "setup.retry": "Check again",
+    "wz.step": "Step %s of 3", "wz.open": "Open this screen on the TV", "wz.open.prompt": "Show the window again on the TV",
+    "wz.tv_closed": "First bring Odin TV Magic back on the TV (Back on the remote, or open it from the apps), then tap the button.",
+    "wz.auto": "This step ticks itself off when it is done.",
+    "wz.t.dev_off": "Turn on developer mode", "wz.t.adb_off": "Turn on USB debugging", "wz.t.net_off": "Turn on network debugging",
+    "wz.t.checking": "Connecting to the TV…", "wz.t.approve": "Allow the connection on the TV",
+    "wz.b.dev_off": "With the remote go to <b>%s</b>. On <b>Build</b> (or <b>Android TV OS build</b>) press OK 7 times.",
+    "wz.b.dev_off.fire_tv": "With the remote go to <b>%s</b>. On the first row (your device name) press OK 7 times.",
+    "wz.b.adb_off": "Go to <b>%s</b> and turn on <b>USB debugging</b>. If you also see <b>Network debugging</b>, turn that on too.",
+    "wz.b.adb_off.fire_tv": "Go to <b>%s</b> and turn on <b>ADB debugging</b>.",
+    "wz.b.net_off": "USB debugging is on, but the TV does not accept the connection over Wi-Fi yet. In <b>%s</b> turn on <b>Network debugging</b>.",
+    "wz.b.checking": "One moment.",
+    "wz.b.approve": "The TV asks <b>Allow debugging?</b> With the remote tick <b>Always allow</b>, then press <b>Allow</b>.",
+    "wz.b.stuck": "The window does not come back: the TV still waits for an earlier one. In <b>%s</b> turn <b>USB debugging</b> off and on again; the window then appears.",
+    "wz.wireless": "No <b>Network debugging</b> switch? Turn on <b>Wireless debugging</b> instead, choose <b>Pair device with pairing code</b> and type the 6-digit code from the TV here. Tick <b>Always allow on this network</b>.",
+    "wz.p.about.android_tv": "Settings › Device Preferences › About", "wz.p.about.google_tv": "Settings › System › About",
+    "wz.p.about.fire_tv": "Settings › My Fire TV › About",
+    "wz.p.dev.android_tv": "Settings › Device Preferences › Developer options", "wz.p.dev.google_tv": "Settings › System › Developer options",
+    "wz.p.dev.fire_tv": "Settings › My Fire TV › Developer options",
+    "wz.done": "Setup done: everything is unlocked",
     uptime: "TV on for", free: "%s MB free of %s MB", used: "used", logger: "Philips logger",
     clean: "Free up memory", "fl.val": "%s / 500", "ram.title": "Memory",
-    "vol.ext": "TV / soundbar", "np.home": "Home", "np.label": "Playing now", "pad.buttons": "Buttons", "pad.touch": "Touchpad", "tpad.hint": "Swipe to move · tap for OK",
+    "vol.ext": "TV / soundbar", "np.home": "Home", "np.label": "On screen now", "pad.buttons": "Buttons", "pad.touch": "Touchpad", "tpad.hint": "Swipe to move · tap for OK",
     "favs.lead": "Drag ≡ to change the order.", "favs.more": "More apps", "favs.none": "No apps on the home tab yet.",
     "ob.skipall": "Skip", "ob.next": "Continue", "ob.later": "Not now", "ob.done": "Start",
-    "ob.tv.title": "Unlock everything", "ob.tv.text": "Odin TV Magic on the TV shows the setup step by step: developer mode, USB debugging, then <b>Allow</b>. About a minute with the remote. You can also do it later.",
-    "ob.tv.ok": "Connected to the TV", "ob.tv.check": "Check again",
+    "ob.tv.title": "Unlock everything", "ob.tv.text": "Three switches on the TV, about a minute with the remote. Follow the steps here; you can also do it later.",
+   
     "ob.ph.title": "Ambilight and Philips features", "ob.ph.text": "Ambilight, picture style, brightness and an instant remote need a one-time pairing. Tap the button: the TV shows a 4-digit PIN, type it here.",
     "ob.home.title": "Add the remote to your phone", "ob.home.why": "Next time it opens with one tap, full screen like an app, no QR code needed.",
     "ob.apps.title": "Your apps", "ob.apps.text": "Tap the apps you want on the home tab.",
@@ -58,10 +68,12 @@ const I18N = {
     "home.note": "On some TVs (e.g. Philips) the original home screen is turned off so your choice sticks. \"Restore\" turns it back on.",
     "speed.title": "Speed up your TV", "speed.sub": "Turn off pre-installed apps you don't use",
     "speed.intro": "Turn off pre-installed apps you don't use. Nothing is deleted: you can turn every app back on here.",
-    "speed.go": "Turn off selected", "speed.go.n": "Turn off %s apps", "speed.off": "Turned off", "speed.on": "Turn on",
-    "speed.none": "Nothing left to suggest.", "speed.confirm": "Turn off %s apps? Afterwards check inputs, sound and the remote. You can turn them back on here.",
+    "speed.go": "Turn off selected", "speed.go.n": "Turn off %s apps", "speed.go.1": "Turn off 1 app", "speed.off": "Turned off", "speed.on": "Turn on",
+    "speed.none": "Nothing left to suggest.", "speed.confirm.1": "Turn off 1 app? Afterwards check inputs, sound and the remote. You can turn it back on here.", "speed.confirm": "Turn off %s apps? Afterwards check inputs, sound and the remote. You can turn them back on here.",
     "speed.max": "At most %s at a time",
-    "g.telemetry": "Tracking & logging", "g.unused": "Rarely used", "g.online": "Philips online services",
+    "speed.auto": "Picked for your %s TV. Ads and tracking are ticked; the rest is up to you.",
+    "speed.auto.none": "Ads and tracking are ticked; the rest is up to you.",
+    "g.telemetry": "Tracking & logging", "g.ads": "Ads & promotions", "g.unused": "Rarely used", "g.online": "Philips online services",
     "g.regional": "Pre-installed regional apps", "g.preinstalled": "Pre-installed apps", "g.launcher": "Old home screen parts",
     "look.title": "Change your TV's look", "look.sub": "Switch to a clean home screen without ads and recommendations.",
     "home.install": "Install", "launcher.projectivy": "Customizable, fast, no ads. Most popular choice.",
@@ -70,8 +82,13 @@ const I18N = {
     "airplay.title": "AirPlay (screen mirroring)",
     "airplay.installed": "Installed", "airplay.dl": "Downloading %s%", "airplay.installing": "Installing…", "airplay.open": "Open",
     "airplay.starting": "Starting…", "airplay.on": "On", "airplay.start": "Turn on",
-    "airplay.off": "Installed but off: iPhones cannot see the TV.",
-    "airplay.how": "<b>iPhone / iPad / Mac:</b> Control Center › Screen Mirroring › <b>%s</b> (same Wi-Fi). Videos: the AirPlay button in the app keeps sound in sync.",
+    "ap.ready": "On · ready to connect", "ap.mirroring": "Connected · a device is showing its screen",
+    "ap.off": "Off · iPhones cannot see the TV", "ap.missing": "Not installed", "ap.busy": "Being set up…",
+    "ap.what": "Shows your iPhone, iPad or Mac screen on the TV, or plays a video from it on the TV.",
+    "ap.how": "How to connect", "ap.s1": "Put the iPhone on the same Wi-Fi as the TV.",
+    "ap.s2": "Open <b>Control Center</b> and tap <b>Screen Mirroring</b>.", "ap.s3": "Choose <b>%s</b> in the list.",
+    "ap.tip": "Watching a video? Tap the AirPlay icon in the video app instead: the sound stays in sync.",
+    "ap.off.why": "Turn it on and the TV shows up on iPhones again.",
     apps: "Apps", sources: "Sources", tools: "Tools", keyboard: "Keyboard", screen: "Screen", sleep: "Sleep", restart: "Restart",
     "no.apps": "No apps selected. Pick some in Settings.",
     volume: "Volume", muted: "Muted", "pad.hint": "Tap, swipe or hold", back: "Back", home: "Home", menu: "Menu", type: "Type with keyboard",
@@ -128,29 +145,39 @@ const I18N = {
   tr: {
     connecting: "bağlanıyor…", online: "çevrimiçi", offline: "ulaşılamıyor", restarting: "yeniden başlıyor", sleeping: "uykuda",
     "now": "Şu an: ", "tv.off": "TV kapalı ya da bu ağda değil", home_screen: "Ana ekran",
-    "setup.title": "Kurulumu TV'de tamamla",
-    "setup.basic": "Ses ve oynat/duraklat şimdiden çalışıyor. Kumanda, uygulamalar, temizlik, kaynaklar, ekran görüntüsü ve TV araçları için TV'de <b>Odin TV Magic</b>'i aç: kurulumu adım adım gösterir (kumandayla yaklaşık bir dakika).",
-    "setup.basic.ph": "Kumanda, ses, uygulamalar ve Ambilight şimdiden çalışıyor. Temizlik, kaynaklar, ekran görüntüsü ve TV araçları için TV'de <b>Odin TV Magic</b>'i aç: kurulumu adım adım gösterir (kumandayla yaklaşık bir dakika).",
-    "setup.manual": "Elle kurulum",
-    "needs.setup": "TV'deki kurulum gerekli: orada Odin TV Magic'i aç",
-    "basic.remote": "Diğer kumanda tuşları için TV'deki kurulumu tamamla: orada Odin TV Magic'i aç.",
-    "setup.intro": "Panel, TV'yi Android'in hata ayıklama köprüsü (ADB) ile yönetir. Bir kez aç:",
-    "setup.s1": "TV'de: <b>Ayarlar › Cihaz Tercihleri › Hakkında</b>, <b>Derleme</b>'ye 7 kez bas.",
-    "setup.s2": "<b>Geliştirici seçenekleri</b>'ni aç, <b>USB hata ayıklama</b>'yı etkinleştir.",
-    "setup.classic": "Seçenek A · USB / Ağ üzerinden hata ayıklama (çoğu TV)",
-    "setup.a1": "Çoğu TV'de yalnızca <b>USB hata ayıklama</b> yeterli. <b>Ağ üzerinden hata ayıklama</b> (ADB over network) anahtarı da varsa onu da aç.",
-    "setup.a2": "TV'de <b>Hata ayıklamaya izin verilsin mi?</b> penceresi çıkar: <b>Her zaman izin ver</b>'i işaretle, <b>İzin ver</b>'e bas.",
+    "setup.title": "Kurulumu tamamla",
+    "setup.basic": "Ses ve oynat/duraklat şimdiden çalışıyor. Kumanda, uygulamalar, temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
+    "setup.basic.ph": "Kumanda, ses, uygulamalar ve Ambilight şimdiden çalışıyor. Temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
+    "needs.setup": "Kurulum gerekli: Ana sekme › Kurulumu tamamla",
+    "basic.remote": "Diğer kumanda tuşları için kurulumu tamamla: Ana sekme › Kurulumu tamamla.",
     "setup.wireless": "Seçenek B · Kablosuz hata ayıklama (A ile bağlanmazsa)",
-    "setup.b1": "<b>Kablosuz hata ayıklama</b>'yı aç ve bu ağda izin ver.",
-    "setup.b2": "<b>Eşleştirme koduyla cihaz eşle</b>'yi seç, çıkan 6 haneli kodu buraya gir:",
     "setup.pair": "Eşle", "setup.retry": "Tekrar kontrol et",
+    "wz.step": "Adım %s/3", "wz.open": "Bu ekranı TV'de aç", "wz.open.prompt": "Pencereyi TV'de tekrar göster",
+    "wz.tv_closed": "Önce TV'de Odin TV Magic'e dön (kumandada Geri ya da uygulamalardan aç), sonra düğmeye dokun.",
+    "wz.auto": "Bu adım bitince kendiliğinden işaretlenir.",
+    "wz.t.dev_off": "Geliştirici modunu aç", "wz.t.adb_off": "USB hata ayıklamayı aç", "wz.t.net_off": "Ağ üzerinden hata ayıklamayı aç",
+    "wz.t.checking": "TV'ye bağlanılıyor…", "wz.t.approve": "Bağlantıya TV'de izin ver",
+    "wz.b.dev_off": "Kumandayla <b>%s</b> ekranına git. <b>Derleme</b> satırında (adı <b>Android TV OS derlemesi</b> de olabilir) OK'a 7 kez bas.",
+    "wz.b.dev_off.fire_tv": "Kumandayla <b>%s</b> ekranına git. İlk satırda (cihazının adı) OK'a 7 kez bas.",
+    "wz.b.adb_off": "<b>%s</b> ekranına git ve <b>USB hata ayıklama</b>'yı aç. <b>Ağ üzerinden hata ayıklama</b> da görürsen onu da aç.",
+    "wz.b.adb_off.fire_tv": "<b>%s</b> ekranına git ve <b>ADB hata ayıklama</b>'yı aç.",
+    "wz.b.net_off": "USB hata ayıklama açık, ama TV bağlantıyı Wi-Fi üzerinden henüz kabul etmiyor. <b>%s</b> ekranında <b>Ağ üzerinden hata ayıklama</b>'yı aç.",
+    "wz.b.checking": "Bir saniye.",
+    "wz.b.approve": "TV <b>Hata ayıklamaya izin verilsin mi?</b> diye soruyor. Kumandayla <b>Her zaman izin ver</b>'i işaretle, sonra <b>İzin ver</b>'e bas.",
+    "wz.b.stuck": "Pencere geri gelmiyor: TV hâlâ daha önceki bir pencereyi bekliyor. <b>%s</b> ekranında <b>USB hata ayıklama</b>'yı kapatıp yeniden aç; pencere o zaman çıkar.",
+    "wz.wireless": "<b>Ağ üzerinden hata ayıklama</b> anahtarı yok mu? Onun yerine <b>Kablosuz hata ayıklama</b>'yı aç, <b>Eşleştirme koduyla cihaz eşle</b>'yi seç ve TV'deki 6 haneli kodu buraya yaz. <b>Bu ağda her zaman izin ver</b>'i işaretle.",
+    "wz.p.about.android_tv": "Ayarlar › Cihaz Tercihleri › Hakkında", "wz.p.about.google_tv": "Ayarlar › Sistem › Hakkında",
+    "wz.p.about.fire_tv": "Ayarlar › Fire TV'm › Hakkında",
+    "wz.p.dev.android_tv": "Ayarlar › Cihaz Tercihleri › Geliştirici seçenekleri", "wz.p.dev.google_tv": "Ayarlar › Sistem › Geliştirici seçenekleri",
+    "wz.p.dev.fire_tv": "Ayarlar › Fire TV'm › Geliştirici seçenekleri",
+    "wz.done": "Kurulum tamam: her şeyin kilidi açıldı",
     uptime: "TV açık kalma süresi", free: "%s / %s MB boş", used: "dolu", logger: "Philips logger",
     clean: "Belleği boşalt", "fl.val": "%s / 500", "ram.title": "Bellek",
     "vol.ext": "TV / soundbar", "np.home": "Ana ekran", "np.label": "Şu an açık", "pad.buttons": "Tuşlar", "pad.touch": "Touchpad", "tpad.hint": "Kaydır: yön · Dokun: OK",
     "favs.lead": "Sırayı değiştirmek için ≡ tutup sürükle.", "favs.more": "Diğer uygulamalar", "favs.none": "Ana sekmede henüz uygulama yok.",
     "ob.skipall": "Geç", "ob.next": "Devam", "ob.later": "Şimdi değil", "ob.done": "Başla",
-    "ob.tv.title": "Her şeyin kilidini aç", "ob.tv.text": "TV'deki Odin TV Magic kurulumu adım adım gösterir: geliştirici modu, USB hata ayıklama, sonra <b>İzin ver</b>. Kumandayla yaklaşık bir dakika. İstersen sonra da yapabilirsin.",
-    "ob.tv.ok": "TV'ye bağlanıldı", "ob.tv.check": "Tekrar kontrol et",
+    "ob.tv.title": "Her şeyin kilidini aç", "ob.tv.text": "TV'de üç ayar, kumandayla yaklaşık bir dakika. Adımları buradan izle; istersen sonra da yapabilirsin.",
+   
     "ob.ph.title": "Ambilight ve Philips özellikleri", "ob.ph.text": "Ambilight, görüntü tarzı, parlaklık ve anında tepki veren kumanda için bir kez eşleşmen gerekir. Düğmeye bas: TV 4 haneli bir PIN gösterir, onu buraya yaz.",
     "ob.home.title": "Kumandayı telefonuna ekle", "ob.home.why": "Bir dahaki sefere karekod okutmadan, tek dokunuşla ve uygulama gibi tam ekran açılır.",
     "ob.apps.title": "Uygulamaların", "ob.apps.text": "Ana sekmede görmek istediğin uygulamalara dokun.",
@@ -177,10 +204,12 @@ const I18N = {
     "home.note": "Bazı TV'lerde (ör. Philips) seçiminin geçerli olması için orijinal ana ekran kapatılır. \"Geri getir\" tekrar açar.",
     "speed.title": "TV'yi hızlandır", "speed.sub": "Kullanmadığın ön yüklü uygulamaları kapat",
     "speed.intro": "Kullanmadığın ön yüklü uygulamaları kapat. Hiçbir şey silinmez; hepsini buradan tekrar açabilirsin.",
-    "speed.go": "Seçilenleri kapat", "speed.go.n": "%s uygulamayı kapat", "speed.off": "Kapatılanlar", "speed.on": "Aç",
-    "speed.none": "Önerilecek bir şey kalmadı.", "speed.confirm": "%s uygulama kapatılsın mı? Sonra kaynakları, sesi ve kumandayı dene. Buradan tekrar açabilirsin.",
+    "speed.go": "Seçilenleri kapat", "speed.go.n": "%s uygulamayı kapat", "speed.go.1": "1 uygulamayı kapat", "speed.off": "Kapatılanlar", "speed.on": "Aç",
+    "speed.none": "Önerilecek bir şey kalmadı.", "speed.confirm.1": "1 uygulama kapatılsın mı? Sonra kaynakları, sesi ve kumandayı dene. Buradan tekrar açabilirsin.", "speed.confirm": "%s uygulama kapatılsın mı? Sonra kaynakları, sesi ve kumandayı dene. Buradan tekrar açabilirsin.",
     "speed.max": "Bir seferde en fazla %s",
-    "g.telemetry": "Takip ve kayıt", "g.unused": "Az kullanılanlar", "g.online": "Philips çevrimiçi servisleri",
+    "speed.auto": "%s TV'ne göre seçildi. Reklam ve takip olanlar işaretli; gerisine sen karar ver.",
+    "speed.auto.none": "Reklam ve takip olanlar işaretli; gerisine sen karar ver.",
+    "g.telemetry": "Takip ve kayıt", "g.ads": "Reklam ve tanıtım", "g.unused": "Az kullanılanlar", "g.online": "Philips çevrimiçi servisleri",
     "g.regional": "Ön yüklü bölgesel uygulamalar", "g.preinstalled": "Ön yüklü uygulamalar", "g.launcher": "Eski ana ekran parçaları",
     "look.title": "TV görünümünü değiştir", "look.sub": "Reklamsız, öneri satırları olmayan sade bir ana ekrana geç.",
     "home.install": "Yükle", "launcher.projectivy": "Özelleştirilebilir, hızlı, reklamsız. En popüler seçenek.",
@@ -189,8 +218,13 @@ const I18N = {
     "airplay.title": "AirPlay (ekran yansıtma)",
     "airplay.installed": "Yüklü", "airplay.dl": "İndiriliyor, yüzde %s", "airplay.installing": "Kuruluyor…", "airplay.open": "Aç",
     "airplay.starting": "Başlatılıyor…", "airplay.on": "Açık", "airplay.start": "Aç",
-    "airplay.off": "Yüklü ama kapalı: iPhone'lar TV'yi göremez.",
-    "airplay.how": "<b>iPhone / iPad / Mac:</b> Denetim Merkezi › Ekran Yansıtma › <b>%s</b> (aynı Wi-Fi). Video için uygulamadaki AirPlay simgesi sesi senkron tutar.",
+    "ap.ready": "Açık · bağlanmaya hazır", "ap.mirroring": "Bağlı · bir cihaz ekranını gösteriyor",
+    "ap.off": "Kapalı · iPhone'lar TV'yi göremez", "ap.missing": "Yüklü değil", "ap.busy": "Hazırlanıyor…",
+    "ap.what": "iPhone, iPad ya da Mac ekranını TV'de gösterir ya da oradaki videoyu TV'de oynatır.",
+    "ap.how": "Nasıl bağlanırım", "ap.s1": "iPhone'u TV ile aynı Wi-Fi'a bağla.",
+    "ap.s2": "<b>Denetim Merkezi</b>'ni aç ve <b>Ekran Yansıtma</b>'ya dokun.", "ap.s3": "Listeden <b>%s</b> adını seç.",
+    "ap.tip": "Video mu izliyorsun? Video uygulamasındaki AirPlay simgesine dokun; ses görüntüyle senkron kalır.",
+    "ap.off.why": "Açınca TV iPhone'larda yeniden görünür.",
     apps: "Uygulamalar", sources: "Kaynaklar", tools: "Araçlar", keyboard: "Klavye", screen: "Ekran", sleep: "Uyku", restart: "Yeniden başlat",
     "no.apps": "Uygulama seçilmedi. Ayarlar'dan seç.",
     volume: "Ses", muted: "Sessiz", "pad.hint": "Dokun, kaydır ya da basılı tut", back: "Geri", home: "Ana", menu: "Menü", type: "Klavye ile yaz",
@@ -500,14 +534,14 @@ function renderStatus(s) {
     $("now").textContent = s.model || "";
   }
   $("setup").hidden = adbOk;
+  // Again after a finished guide: ADB can drop later (USB debugging turned off, a reset).
+  if (!adbOk && (!wzBoxes.includes($("setupWz")) || !wzTimer)) startWizard($("setupWz"));
   const pi0 = s.philips_info || {};
   $("setupBasic").innerHTML = t(s.philips && pi0.paired ? "setup.basic.ph" : "setup.basic");  // our own constant strings
   applyCaps(s.caps || { adb: !!adbOk });
-  // Pairing with a code needs Android 12+ on the TV; older TVs only have option A.
-  $("setupB").hidden = typeof s.sdk === "number" && s.sdk < 31;
   // The setup card explains what to do; the raw state only helps while the TV waits for "Allow".
-  const k = s.adb && s.adb.key;
-  $("setupState").textContent = /approv|rejected/.test(k || "") ? s.adb.state : "";
+  // The guide below explains each step; the raw state line is no longer needed.
+  $("setupState").textContent = "";
   $("setupState").hidden = !$("setupState").textContent;
   const usedPct = Math.round(100 * (s.total_mb - s.free_mb) / Math.max(1, s.total_mb));
   $("ramPct").textContent = lang === "tr" ? "%" + usedPct : usedPct + "%";
@@ -592,6 +626,10 @@ function updateNp() {
   $("npName").textContent = atHome ? t("np.home") : src ? src.name : (appLabels[s.foreground] || s.foreground_label || s.foreground);
   // On the home screen the bar's own Home button would do nothing; its room goes to the name.
   document.querySelector('#npBar [data-r="home"]').hidden = atHome;
+  // Play/pause only while the app has something playing or paused ("none": e.g. Play Store, a menu).
+  // A source (HDMI, tuner) or an unknown state (basic mode) keeps it.
+  const noMedia = !src && !atHome && s.media === "none";  // at home: music may play in the background
+  document.querySelector('#npBar [data-r="playpause"]').hidden = noMedia;
   const img = $("npIcon"), glyph = $("npGlyph");
   glyph.hidden = !(atHome || src);
   if (atHome || src) {
@@ -689,15 +727,9 @@ function renderOb() {
   const p = (k) => { const d = el("div", "hint"); d.innerHTML = t(k); return d; };  // our own constant strings
   if (step === "tv") {
     body.append(obIcon("c-orange", '<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>'), h("ob.tv.title"), p("ob.tv.text"));
-    const st = el("div", "hint", (lastStatus && lastStatus.adb) ? lastStatus.adb.state : "");
-    const b = el("button", "btn tint", t("ob.tv.check"));
-    b.style.margin = "0 auto";
-    b.addEventListener("click", () => busy(b, async () => {
-      await retryAdb();
-      if (lastStatus && lastStatus.adb && lastStatus.adb.ok) { st.textContent = "✓ " + t("ob.tv.ok"); }
-      else st.textContent = lastStatus && lastStatus.adb ? lastStatus.adb.state : "";
-    }));
-    body.append(st, b);
+    const wz = el("div", "wz");
+    body.appendChild(wz);
+    startWizard(wz);
   } else if (step === "philips") {
     body.append(obIcon("c-blue", '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'), h("ob.ph.title"), p("ob.ph.text"));
     const start = el("button", "btn fill", t("philips.start"));
@@ -742,18 +774,83 @@ $("obNext").addEventListener("click", () => { if (obIndex >= obSteps.length - 1)
 $("obLater").addEventListener("click", () => { obIndex++; renderOb(); });
 $("obSkip").addEventListener("click", finishOnboarding);
 
+/* ---------------- setup guide (ADB), on the phone ---------------- */
+// The TV says which step is missing (GET /api/setup); this shows it with the path for this kind of
+// TV, ticks steps off by itself and can open the right settings screen on the TV (POST setup/open).
+let wzBoxes = [], wzTimer = null, wzLast = null;
+function startWizard(box) {
+  if (!wzBoxes.includes(box)) wzBoxes.push(box);
+  box.dataset.sig = "";
+  wizardTick();
+}
+async function wizardTick() {
+  clearTimeout(wzTimer);
+  wzBoxes = wzBoxes.filter(b => b.isConnected);
+  if (!wzBoxes.length) { wzTimer = null; return; }
+  // Only while one is on screen: the onboarding sheet, or the setup card on the Home tab.
+  const shown = !document.hidden && wzBoxes.some(b => b.offsetParent !== null);
+  if (shown && cred) {
+    try { wzLast = await api("/api/setup"); wzBoxes.forEach(renderWizard); } catch (e) {}
+    if (wzLast && wzLast.step === "done") { wzTimer = null; refresh(); return; }
+  }
+  wzTimer = setTimeout(wizardTick, shown ? 2000 : 4000);
+}
+function renderWizard(box) {
+  const w = wzLast;
+  if (!w) return;
+  const sig = JSON.stringify(w) + lang;
+  if (sig === box.dataset.sig) return;  // keep the code field and focus while nothing changed
+  box.dataset.sig = sig;
+  box.innerHTML = "";
+  if (w.step === "done") { box.appendChild(el("div", "wz-done", "✓ " + t("wz.done"))); return; }
+  // Progress: developer mode, USB debugging, allowed.
+  const devOn = w.dev === 1 || w.wifi === 1;
+  const done = [devOn, devOn && (w.usb === 1 || w.wifi === 1), false];
+  const bar = el("div", "wz-bar");
+  done.forEach((d, i) => bar.appendChild(el("i", d ? "ok" : i + 1 === w.number ? "now" : "")));
+  box.append(bar, el("small", "wz-no", t("wz.step", w.number)), el("h3", "", t("wz.t." + w.step)));
+  const kind = w.kind || "android_tv";
+  const path = t((w.step === "dev_off" ? "wz.p.about." : "wz.p.dev.") + kind);
+  let key = "wz.b." + w.step;
+  if (w.step === "approve" && w.stuck) key = "wz.b.stuck";
+  if (I18N[lang][key + "." + kind]) key += "." + kind;
+  const p = el("div", "hint"); p.innerHTML = t(key, esc(path));  // our own strings
+  box.appendChild(p);
+  if (w.step !== "checking") {
+    const stuck = w.step === "approve" && w.stuck;
+    const b = el("button", "primary", w.step === "approve" && !stuck ? t("wz.open.prompt") : t("wz.open"));
+    b.addEventListener("click", () => busy(b, async () => {
+      try { toast((await api("/api/setup/open", "POST")).msg); } catch (e) { toast(e.message, true); }
+      setTimeout(wizardTick, 800);
+    }));
+    box.appendChild(b);
+    if (!w.tv_screen && !(w.step === "approve" && !stuck)) box.appendChild(el("small", "wz-note", t("wz.tv_closed")));
+  }
+  if (w.step === "net_off" && w.sdk >= 30) {
+    const h = el("div", "hint"); h.innerHTML = t("wz.wireless");
+    const row = el("div", "codeRow");
+    const inp = el("input", "field code"); inp.inputMode = "numeric"; inp.maxLength = 6; inp.placeholder = "000000"; inp.autocomplete = "off";
+    const pb = el("button", "btn fill", t("setup.pair"));
+    pb.addEventListener("click", () => adbPairCode(inp, pb));
+    row.append(inp, pb);
+    box.append(h, row);
+  }
+  box.appendChild(el("small", "wz-note", t("wz.auto")));
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && wzBoxes.length) wizardTick(); });
+
 /* ---------------- setup (ADB) ---------------- */
-async function adbPair(inputId, btn) {
-  const code = $(inputId).value.replace(/\D/g, "");
+function adbPair(inputId, btn) { return adbPairCode($(inputId), btn); }
+async function adbPairCode(input, btn) {
+  const code = input.value.replace(/\D/g, "");
   if (code.length !== 6) { toast(t("pair.short"), true); return; }
   await busy(btn, async () => {
     const r = await api("/api/adb/pair", "POST", { code });
     toast(r.msg);
-    $(inputId).value = "";
+    input.value = "";
     setTimeout(refresh, 1500);
   });
 }
-$("adbPair").addEventListener("click", e => adbPair("adbCode", e.currentTarget));
 $("adbPair2").addEventListener("click", e => adbPair("adbCode2", e.currentTarget));
 // "Check again" may show the TV's prompt again (polling never does once it was dismissed).
 async function retryAdb() { try { await api("/api/adb/retry", "POST"); } catch (e) {} await refresh(); }
@@ -804,6 +901,7 @@ function renderApps() {
     ic.appendChild(img);
     b.append(ic, el("span", "lbl", a.label));
     iconFor(a.pkg, img);
+    if (a.pkg === AIRPLAY_PKG) { b.addEventListener("click", () => busy(b, () => openAirplay(true))); box.appendChild(b); return; }
     b.addEventListener("click", () => busy(b, async () => {
       const r = await api("/api/launch/" + a.pkg, "POST");
       toast(r.msg);
@@ -1312,12 +1410,16 @@ function renderDevices(list) {
   });
 }
 /* ---------------- speed up (debloat suggestions) ---------------- */
-let speedItems = [], speedSel = new Set(), speedMax = 10;
+let speedItems = [], speedSel = new Set(), speedMax = 10, speedMaker = null;
+const MAKERS = { philips: "Philips", arcelik: "Grundig / Beko", tcl: "TCL", sony: "Sony", hisense: "Hisense", xiaomi: "Xiaomi" };
+// Ads and tracking are safe to turn off on every list: they start ticked, the rest is the user's call.
+const AUTO_GROUPS = ["ads", "telemetry"];
 async function loadDebloatCount() {
   try {
     const d = await api("/api/debloat");
     speedItems = d.items || [];
     speedMax = d.max || 10;
+    speedMaker = d.maker || null;
     const n = speedItems.filter(i => i.enabled).length, off = speedItems.length - n;
     $("speedCount").textContent = String(n);
     $("speedCount").hidden = !n;
@@ -1331,6 +1433,7 @@ function renderSpeed() {
   if (!on.length) box.appendChild(el("div", "hint", t("speed.none")));
   $("speedGo").hidden = !on.length;
   const groups = {};
+  AUTO_GROUPS.forEach(g => { if (on.some(i => i.group === g)) groups[g] = []; });
   on.forEach(i => { (groups[i.group] = groups[i.group] || []).push(i); });
   Object.keys(groups).forEach(g => {
     box.appendChild(el("div", "grp", t("g." + g)));
@@ -1374,16 +1477,19 @@ function renderSpeed() {
 }
 function paintSpeedGo() {
   $("speedGo").disabled = !speedSel.size;
-  $("speedGo").textContent = speedSel.size ? t("speed.go.n", speedSel.size) : t("speed.go");
+  $("speedGo").textContent = speedSel.size ? (speedSel.size === 1 ? t("speed.go.1") : t("speed.go.n", speedSel.size)) : t("speed.go");
 }
 $("speedRow").addEventListener("click", async () => {
   speedSel = new Set();
   await loadDebloatCount();
+  speedItems.filter(i => i.enabled && AUTO_GROUPS.includes(i.group)).slice(0, speedMax).forEach(i => speedSel.add(i.pkg));
+  $("speedAuto").textContent = speedSel.size ? (MAKERS[speedMaker] ? t("speed.auto", MAKERS[speedMaker]) : t("speed.auto.none")) : "";
+  $("speedAuto").hidden = !speedSel.size;
   renderSpeed();
   showSheet("speedSheet");
 });
 $("speedGo").addEventListener("click", e => {
-  if (!speedSel.size || !confirm(t("speed.confirm", speedSel.size))) return;
+  if (!speedSel.size || !confirm(speedSel.size === 1 ? t("speed.confirm.1") : t("speed.confirm", speedSel.size))) return;
   busy(e.currentTarget, async () => {
     toast((await api("/api/debloat/disable", "POST", { packages: [...speedSel] })).msg);
     speedSel = new Set();
@@ -1395,54 +1501,78 @@ $("speedGo").addEventListener("click", e => {
 /* ---------------- extras (AirPlay) ---------------- */
 let addonPoll = null;
 const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const AIRPLAY_PKG = "io.github.jqssun.airplay";
+let lastAirplay = null;
+/** One word for where AirPlay stands: missing, busy, builtin, mirroring, ready or off. */
+function apState(a) {
+  if (!a) return "missing";
+  if (a.state === "downloading" || a.state === "installing" || a.state === "starting") return "busy";
+  if (a.installed && a.running) return lastStatus && lastStatus.foreground === AIRPLAY_PKG ? "mirroring" : "ready";
+  if (a.installed) return "off";
+  return a.builtIn ? "builtin" : "missing";
+}
 async function loadAddons() {
   let d;
   try { d = await api("/api/addons"); } catch (e) { return; }
-  const a = d.airplay, box = $("addonList");
+  const a = lastAirplay = d.airplay, box = $("addonList"), st = apState(a);
   box.innerHTML = "";
-  const row = el("div", "row");
+  // One row that says where it stands; the sheet behind it explains and has the buttons.
+  const row = el("button", "row tap");
   const ic = el("span", "ic c-teal");
   ic.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>';
   const txt = el("div", "grow", t("airplay.title"));
-  txt.appendChild(el("small", "", t("airplay.desc", a.sizeMb)));
-  const busyState = a.state === "downloading" || a.state === "installing" || a.state === "starting";
-  let right, how = false;
-  if (busyState) {
-    right = el("span", "meta spin", a.state === "downloading" ? t("airplay.dl", a.percent)
-      : t(a.state === "starting" ? "airplay.starting" : "airplay.installing"));
-  } else if (a.installed && a.running) {
-    right = el("span", "meta ok", "✓ " + t("airplay.on"));
-    how = true;
-  } else if (a.installed) {
-    txt.appendChild(el("small", "", t("airplay.off")));
-    right = el("button", "btn fill", t("airplay.start"));
-    right.addEventListener("click", () => busy(right, async () => {
-      toast((await api("/api/addons/airplay/start", "POST")).msg);
-      loadAddons();
-    }));
-  } else if (a.builtIn) {
-    right = el("span", "meta ok", "✓ " + t("airplay.builtin"));
-    how = true;
-  } else {
-    right = el("button", "btn fill", t("airplay.add"));
-    right.addEventListener("click", () => busy(right, async () => {
-      toast((await api("/api/addons/airplay", "POST")).msg);
-      loadAddons();
-    }));
-  }
-  if (a.error && !(a.installed && a.running)) txt.appendChild(el("small", "", a.error));
-  row.append(ic, txt, right);
+  const sub = el("small", "", st === "missing" ? t("airplay.desc", a.sizeMb) : st === "busy" ? busyText(a)
+    : st === "builtin" ? t("airplay.builtin") : t("ap." + st));
+  txt.appendChild(sub);
+  const chev = el("span"); chev.innerHTML = '<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  row.append(ic, txt);
+  if (st === "ready" || st === "mirroring" || st === "builtin") row.appendChild(el("span", "dot on"));
+  row.appendChild(chev.firstChild);
+  row.addEventListener("click", () => openAirplay(false));
   box.appendChild(row);
-  if (how) {
-    // How to use it: the usual confusion is "installed, now what?". Name = what the iPhone lists.
-    const h = el("div", "row"), hint = el("div", "hint");
-    hint.innerHTML = t("airplay.how", esc(a.name || "Android AirPlay"));
-    h.appendChild(hint);
-    box.appendChild(h);
-  }
+  if (a.error && st !== "ready" && st !== "mirroring") txt.appendChild(el("small", "", a.error));
+  if ($("apSheet").classList.contains("show")) renderAirplay();
   clearTimeout(addonPoll);
-  if (busyState) addonPoll = setTimeout(loadAddons, 1500);
+  if (st === "busy") addonPoll = setTimeout(loadAddons, 1500);
   else if (a.state === "done") loadApps();
+}
+function busyText(a) {
+  return a.state === "downloading" ? t("airplay.dl", a.percent) : t(a.state === "starting" ? "airplay.starting" : "airplay.installing");
+}
+/** The AirPlay sheet: status, what it is, how to connect, and the one button that fits. */
+let apFromHome = false;
+function renderAirplay() {
+  const a = lastAirplay, st = apState(a), body = $("apBody");
+  body.innerHTML = "";
+  const head = el("div", "ap-state " + (st === "ready" || st === "mirroring" || st === "builtin" ? "ok" : st === "off" ? "warn" : ""));
+  head.append(el("span", "dot" + (st === "ready" || st === "mirroring" || st === "builtin" ? " on" : st === "off" ? " off" : "")),
+    el("b", "", st === "busy" ? busyText(a) : st === "builtin" ? t("airplay.builtin") : t("ap." + st)));
+  body.append(head, el("p", "hint", t("ap.what")));
+  if (st === "off") {
+    body.appendChild(el("p", "hint", t("ap.off.why")));
+    const b = el("button", "primary", t("airplay.start"));
+    b.addEventListener("click", () => busy(b, async () => {
+      toast((await api("/api/addons/airplay/start", "POST")).msg);
+      await refresh(); await loadAddons(); renderAirplay();
+    }));
+    body.appendChild(b);
+  } else if (st === "missing" && !apFromHome) {
+    const b = el("button", "primary", t("airplay.add"));
+    b.addEventListener("click", () => busy(b, async () => { toast((await api("/api/addons/airplay", "POST")).msg); loadAddons(); }));
+    body.appendChild(b);
+  }
+  if (st === "ready" || st === "mirroring" || st === "builtin") {
+    body.appendChild(el("div", "grp", t("ap.how")));
+    const ol = el("ol", "steps");
+    ol.innerHTML = "<li>" + t("ap.s1") + "</li><li>" + t("ap.s2") + "</li><li>" + t("ap.s3", esc(a.name || "Android AirPlay")) + "</li>";  // our own strings; the name is escaped
+    body.append(ol, el("p", "hint", t("ap.tip")));
+  }
+}
+async function openAirplay(fromHome) {
+  apFromHome = fromHome;
+  if (fromHome || !lastAirplay) { try { lastAirplay = (await api("/api/addons")).airplay; } catch (e) { return; } }
+  renderAirplay();
+  showSheet("apSheet");
 }
 
 /* ---------------- home screen (launcher) ---------------- */

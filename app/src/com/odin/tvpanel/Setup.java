@@ -74,6 +74,26 @@ final class Setup {
         return Step.CHECKING;
     }
 
+    /**
+     * The setup state for the phone's setup guide (GET /api/setup): which step, what kind of TV
+     * (for the menu paths) and whether the TV is showing Odin TV Magic (only then can the phone
+     * open the right settings screen on it).
+     */
+    static org.json.JSONObject json(Context ctx, String adbState) throws org.json.JSONException {
+        Step s = step(ctx, adbState, false);
+        ContentResolver cr = ctx.getContentResolver();
+        return new org.json.JSONObject()
+                .put("step", s.name().toLowerCase(Locale.ROOT))
+                .put("number", number(s))
+                .put("kind", key(kind(ctx)))
+                .put("sdk", Build.VERSION.SDK_INT)
+                .put("dev", global(cr, "development_settings_enabled"))
+                .put("usb", global(cr, "adb_enabled"))
+                .put("wifi", global(cr, "adb_wifi_enabled"))
+                .put("tv_screen", MainActivity.onScreen())
+                .put("stuck", MainActivity.promptStuck());
+    }
+
     static int number(Step s) {
         switch (s) {
             case DEV_OFF: return 1;

@@ -1,0 +1,22 @@
+# Xiaomi Mi TV / Redmi / Mi Box. Tested lists: xiaomi-*, redmi-* in cleanyourtv/examples.
+# Never on these sets: com.xiaomi.floatingframe (holds TV input hardware on some builds), com.xiaomi.tvqs.*,
+# com.mitv.livetv, com.mitv.tvhome.atv (PatchWall home), com.xiaomi.mitv.updateservice, com.xiaomo.tv.milegal.
+# Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
+# Method:  pm disable-user --user 0 <package>      (never uninstall). Undo: pm enable <package>
+# Picked automatically by the TV maker (Build.MANUFACTURER / Build.BRAND), on top of android-tv-common.txt.
+# Source: the tested per-model lists of https://github.com/Gathin23/cleanyourtv (MIT), examples/<model>/debloat.txt.
+# Only packages that were turned off on several sets without breaking anything, and that no list marks
+# as "keep". Launchers, voice, input, tuner, HDMI, audio, remote, settings, updater and factory packages are left
+# out on purpose (AGENTS.md: nothing related to inputs, audio or the remote).
+
+com.miui.tv.analytics	telemetry	TV usage statistics	TV kullanım istatistikleri
+com.xiaomi.statistic	telemetry	Statistics upload	İstatistik gönderimi
+com.miui.analytics	telemetry	Analytics service	Analiz servisi
+com.xiaomi.mitv.tvpush.tvpushservice	ads	Pushed ads and notifications	Gönderilen reklam ve bildirimler
+com.mitv.cloudcontrol	ads	Remote control by Xiaomi: can push apps	Xiaomi uzaktan kontrolü: uygulama gönderebilir
+com.mitv.tvhome.mitvplus	ads	Xiaomi TV+ free channels with ads	Reklamlı Xiaomi TV+ ücretsiz kanalları
+com.mitv.shoplugin	ads	Shopping plugin	Alışveriş eklentisi
+android.autoinstalls.config.xiaomi.amelie	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+android.autoinstalls.config.xioami.dangal	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+com.xiaomi.mitv.tvmanager	unused	"TV Manager" cleaner (this panel cleans memory too)	"TV Manager" temizleyici (bu panel de belleği temizler)
+com.xiaomi.mitv.handbook	unused	User handbook	Kullanım kılavuzu

@@ -229,6 +229,9 @@ final class HttpServer implements Runnable {
                 case "status":
                     json(out, 200, panel.status(lang));
                     return;
+                case "setup":
+                    json(out, 200, Setup.json(PanelService.appContext, panel.adb.state));
+                    return;
                 case "apps":
                     json(out, 200, new JSONObject().put("ok", true).put("apps", panel.apps()));
                     return;
@@ -298,6 +301,7 @@ final class HttpServer implements Runnable {
                 panel.adb.retry();
                 res = new Panel.Result(200, "ok");
             }
+            else if ("setup/open".equals(p)) res = MainActivity.openFromPhone(panel);
             else if ("adb/pair".equals(p)) res = PanelService.pairWireless(panel, body.optString("code"), body.optInt("port", 0));
             else if ("settings".equals(p)) {
                 panel.settings.update(body);

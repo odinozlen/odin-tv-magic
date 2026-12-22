@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.odin.tvpanel"
-    android:versionCode="15"
-    android:versionName="1.0.4">
+    android:versionCode="16"
+    android:versionName="1.0.5">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
 
@@ -32,6 +32,10 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- TV input apps (tuner, HDMI, FAST channels): "Free up memory" never closes them. -->
+        <intent>
+            <action android:name="android.media.tv.TvInputService" />
         </intent>
         <package android:name="com.google.android.tvlauncher" />
         <package android:name="com.spocky.projengmenu" />

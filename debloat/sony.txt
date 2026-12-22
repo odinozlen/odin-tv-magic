@@ -1,0 +1,23 @@
+# Sony BRAVIA Android TV / Google TV. Tested lists: 54 Sony sets in cleanyourtv/examples (sony-*).
+# Never on these sets: com.sony.dtv.b2b.hotelmode (Settings needs it on some boards), com.sonyericsson.idd.agent and
+# com.sony.dtv.sonybugreportsys (each broke something on a tested set), com.sony.dtv.discovery, com.sony.dtv.tvx*.
+# Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
+# Method:  pm disable-user --user 0 <package>      (never uninstall). Undo: pm enable <package>
+# Picked automatically by the TV maker (Build.MANUFACTURER / Build.BRAND), on top of android-tv-common.txt.
+# Source: the tested per-model lists of https://github.com/Gathin23/cleanyourtv (MIT), examples/<model>/debloat.txt.
+# Only packages that were turned off on several sets without breaking anything, and that no list marks
+# as "keep". Launchers, voice, input, tuner, HDMI, audio, remote, settings, updater and factory packages are left
+# out on purpose (AGENTS.md: nothing related to inputs, audio or the remote).
+
+tv.samba.ssm	telemetry	Samba TV: recognises what is on screen	Samba TV: ekranda ne olduğunu tanır
+tv.samba.ssm.ui	telemetry	Samba TV opt-in screens	Samba TV onay ekranları
+com.sony.dtv.usercontext	telemetry	Usage agent	Kullanım takip servisi
+com.sony.dtv.sonyselect	ads	Sony Select promo tile and store	Sony Select tanıtım kutusu ve mağazası
+com.sony.dtv.promos	ads	My BRAVIA promotions	My BRAVIA tanıtımları
+android.autoinstalls.config.sony.bravia	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+com.sony.dtv.demomode	unused	Store demo mode	Mağaza tanıtım modu
+com.sony.dtv.demosupport	unused	Store demo support	Mağaza tanıtım desteği
+com.sony.dtv.demosystemsupport	unused	Store demo system support	Mağaza tanıtım sistemi desteği
+com.sony.dtv.multiscreendemo	unused	Store demo	Mağaza tanıtımı
+com.sony.dtv.b2b.rs232csupport	unused	RS-232 control for hotels and shops	Otel ve mağazalar için RS-232 kontrolü
+com.sony.dtv.gestureapp	unused	BRAVIA CAM gestures (keep if you have the camera)	BRAVIA CAM hareketleri (kameran varsa açık bırak)

@@ -68,26 +68,28 @@ in these words or very close:
 - Opened on a computer, the panel shows "This panel is made for your phone"; if they report that, repeat
   the message above.
 
-## Step 2: setup on the TV, then the phone
+## Step 2: the phone first, then the setup on the phone
 
 Everything from here happens on the TV and the phone.
 
 The person does this with the remote and the phone; you explain. You cannot press the TV's buttons for
 them, and must not accept prompts on their behalf.
 
-1. **Open "Odin TV Magic" on the TV.** If ADB is not set up for the app yet, it shows a setup guide
-   (step 1–3) with a button per step that opens the right settings screen:
-   developer mode (*About › Build* pressed 7 times; the app comes back by itself) → *USB debugging*
-   (and *Network debugging* if present) → the *"Allow debugging?"* prompt: tick *Always allow*, press
-   *Allow* (this is the app's own key). If the prompt does not show: *Show the window again* on the TV. If even that brings nothing, an earlier prompt was closed unanswered and Android skips new ones
-   until *USB debugging* is turned off and on (the TV screen says so and its button opens Developer
-   options; the app asks again by itself afterwards).
-   If the TV has no network-debugging switch (some Google TV / Android 12+): *Wireless debugging*,
-   *Pair device with pairing code*, and the code goes into the panel: *Settings › TV connection*. Tell
-   them to tick *Always allow on this network*.
-2. **Scan the QR code on the TV with the phone camera** (works before step 1 is done; the panel then runs
-   in basic mode and dims what needs the setup). Then add it to the phone's home screen: iPhone Safari
-   *Share › Add to Home Screen*, Android Chrome *⋮ › Add to Home screen*.
+1. **Open "Odin TV Magic" on the TV and scan its QR code with the phone camera.** Until a phone is
+   paired, the TV screen leads with the QR code. The panel opens in basic mode (what needs the setup is
+   dimmed). Then add it to the phone's home screen: iPhone Safari *Share › Add to Home Screen*, Android
+   Chrome *⋮ › Add to Home screen*.
+2. **Finish the setup on the phone** (onboarding, or the *Finish the setup* card on the Home tab). It
+   shows one step at a time with the menu path for this kind of TV, ticks it off by itself, and its
+   *Open this screen on the TV* button opens the right settings screen while Odin TV Magic is open on the TV:
+   developer mode (*About › Build* pressed 7 times) → *USB debugging* (and *Network debugging* if
+   present) → the *"Allow debugging?"* prompt: tick *Always allow*, press *Allow* (this is the app's own
+   key). If the prompt does not show: *Show the window again on the TV*. If even that brings nothing, an
+   earlier prompt was closed unanswered and Android skips new ones until *USB debugging* is turned off and
+   on (the phone and the TV screen say so; the app asks again by itself afterwards).
+   If the TV has no network-debugging switch (some Google TV / Android 12+): the phone asks for *Wireless
+   debugging* › *Pair device with pairing code* and takes the code. Tell them to tick *Always allow on this
+   network*. No phone at hand: the TV screen has the same steps with a button each.
 3. **Philips:** in the panel, *Show PIN on TV* › enter the PIN (Ambilight, picture, fast remote).
 
 Verify: the panel's Home tab shows RAM and uptime, nothing is dimmed and the setup card is gone.
@@ -99,9 +101,11 @@ Verify: the panel's Home tab shows RAM and uptime, nothing is dimmed and the set
    - Philips Android TV 11: `debloat/philips-android11.txt`. Remove lines for things the person uses
      (e.g. DLNA, USB media, TalkBack, regional apps they watch). The `launcher` group only after another
      home screen is the default (Settings tab › Home screen in the panel).
-   - Other brands: use the tested lists of [cleanyourtv](https://github.com/Gathin23/cleanyourtv/tree/main/examples)
-     for the exact model, converted to the same tab-separated format, or build a list with the person by
-     reviewing `local/<ip>/baseline-*/packages-all.txt`. Unknown vendor packages: do not touch.
+   - Grundig / Beko (Arçelik), TCL, Sony, Hisense, Xiaomi: the panel's *Speed up the TV* already uses
+     `debloat/<maker>.txt` (conservative). For more, use the tested lists of
+     [cleanyourtv](https://github.com/Gathin23/cleanyourtv/tree/main/examples) for the exact model, converted
+     to the same tab-separated format, or build a list with the person by reviewing
+     `local/<ip>/baseline-*/packages-all.txt`. Unknown vendor packages: do not touch.
 3. Disable in batches of ≤10 (split the file), testing after each:
    `scripts/tv.sh disable <tv-ip> <batch-file>`
 

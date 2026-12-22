@@ -41,12 +41,17 @@ public final class MainActivity extends Activity {
     private static final int BTN = Color.rgb(40, 44, 60);
 
     private static volatile boolean pairedEvent;
+    /** This screen is in front (the phone's setup guide can open settings through it). */
+    private static volatile boolean onScreen;
+    /** The phone asked to open the current step's settings screen; done on the next tick. */
+    private static volatile boolean openRequested;
+    private static volatile boolean stuckNow;
 
     private final Handler handler = new Handler();
     private final AtomicBoolean attempting = new AtomicBoolean();
     private ImageView qr;
     private TextView url, codeLabel, code, codeValid, lead, scan, status, update, note, warning;
-    private LinearLayout setupCard;
+    private LinearLayout setupCard, col;
     private TextView stepNo, stepTitle, stepBody, stepPath;
     private Button stepButton, forget;
     private String shownCode;
@@ -62,6 +67,48 @@ public final class MainActivity extends Activity {
 
     static void notifyPaired() {
         pairedEvent = true;
+    }
+
+    static boolean onScreen() {
+        return onScreen;
+    }
+
+    static boolean promptStuck() {
+        return stuckNow;
+    }
+
+    /**
+     * "Open it on the TV" from the phone's setup guide. Android lets only the screen in front open
+     * another app's screen, so this works while Odin TV Magic is shown on the TV; the TV-side button
+     * does the same thing. Showing "Allow debugging?" again needs no screen: it is a new connection.
+     */
+    private static final java.util.concurrent.atomic.AtomicBoolean REPROMPT = new java.util.concurrent.atomic.AtomicBoolean();
+
+    static Panel.Result openFromPhone(final Panel p) {
+        Setup.Step s = Setup.step(PanelService.appContext, p.adb.state, false);
+        if (s == Setup.Step.DONE || s == Setup.Step.CHECKING) return new Panel.Result(409, "setup.open.nothing");
+        if (s == Setup.Step.APPROVE && !onScreen) {
+            // One at a time: repeated taps while a connection attempt runs do not start more.
+            if (REPROMPT.compareAndSet(false, true)) {
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            p.adb.retry();
+                            p.adb.shell("echo ok");
+                        } catch (Exception ignored) {
+                            // the state says why
+                        } finally {
+                            REPROMPT.set(false);
+                        }
+                    }
+                }, "setup-phone-reprompt").start();
+            }
+            return new Panel.Result(200, "setup.open.prompt");
+        }
+        if (!onScreen) return new Panel.Result(409, "setup.open.tv_closed");
+        openRequested = true;
+        return new Panel.Result(200, s == Setup.Step.APPROVE ? "setup.open.prompt" : "setup.open.ok");
     }
 
     @Override
@@ -87,7 +134,7 @@ public final class MainActivity extends Activity {
         qr.setLayoutParams(qp);
         root.addView(qr);
 
-        LinearLayout col = new LinearLayout(this);
+        col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.START);
         root.addView(col, portrait
@@ -196,6 +243,15 @@ public final class MainActivity extends Activity {
         // Start with focus on the QR code, not on the destructive "forget" button.
         qr.setFocusable(true);
         qr.requestFocus();
+        // The QR is taller than the buttons beside it, so Android finds nothing "below" it: Down goes to
+        // the step button, or to "forget" (its dialog starts on Cancel).
+        qr.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int code, android.view.KeyEvent ev) {
+                if (code != android.view.KeyEvent.KEYCODE_DPAD_DOWN || ev.getAction() != android.view.KeyEvent.ACTION_DOWN) return false;
+                return (stepButton.isShown() ? stepButton : forget).requestFocus();
+            }
+        });
 
         // Back from Settings by itself: when the switch the user went for turns on, return here.
         observer = new ContentObserver(handler) {
@@ -254,6 +310,7 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         visible = true;
+        onScreen = true;
         shownCode = null;
         fresh = false;
         lastAttempt = 0;
@@ -286,6 +343,10 @@ public final class MainActivity extends Activity {
     @Override
     protected void onPause() {
         visible = false;
+        onScreen = false;
+        openRequested = false;
+        // Only the screen keeps this current; while it is away (e.g. in Developer options) the phone shows the normal step.
+        stuckNow = false;
         handler.removeCallbacks(tick);
         Panel p = PanelService.panel;
         if (p != null) p.auth.clearPairingCode();
@@ -390,12 +451,22 @@ public final class MainActivity extends Activity {
                 }
 
                 Setup.Step step = Setup.step(MainActivity.this, p.adb.state, !fresh);
+                boolean phone = p.auth.count() > 0;
+                if (phone != hasPhone) {
+                    hasPhone = phone;
+                    layoutFor(step);
+                }
                 boolean tryable = step == Setup.Step.CHECKING || step == Setup.Step.NET_OFF;
                 if (tryable && !attempting.get() && SystemClock.elapsedRealtime() - lastAttempt > (fresh ? 4000 : 0)) {
                     tryConnect(p);
                 }
                 showStep(step);
                 checkStuckPrompt(step);
+                stuckNow = promptStuck;
+                if (openRequested) {
+                    openRequested = false;
+                    stepAction();
+                }
 
                 StringBuilder s = new StringBuilder();
                 if (step == Setup.Step.DONE) {
@@ -461,17 +532,7 @@ public final class MainActivity extends Activity {
         Setup.Step before = shownStep;
         shownStep = step;
         boolean setup = step != Setup.Step.DONE;
-        setupCard.setVisibility(setup ? View.VISIBLE : View.GONE);
-        // While the guide is shown the pairing part gets smaller; the phone can pair already.
-        LinearLayout.LayoutParams qp = (LinearLayout.LayoutParams) qr.getLayoutParams();
-        qp.width = qp.height = setup ? qrSmall : qrBig;
-        qr.setLayoutParams(qp);
-        scan.setVisibility(setup ? View.GONE : View.VISIBLE);
-        lead.setVisibility(setup ? View.GONE : View.VISIBLE);
-        codeValid.setVisibility(setup ? View.GONE : View.VISIBLE);
-        warning.setVisibility(setup ? View.GONE : View.VISIBLE);
-        code.setTextSize(setup ? 36 : 50);
-        if (shownCode != null && shownCode.length() == 6) url.setText(pairLine());
+        layoutFor(step);
         if (!setup) {
             if (before != null) note.setText("✓ " + Strings.tv("tv.setup_done"));
             if (stepButton.hasFocus()) qr.requestFocus();
@@ -479,12 +540,11 @@ public final class MainActivity extends Activity {
         }
         Panel pp = PanelService.panel;
         note.setText(Strings.tv(pp != null && pp.philips ? "tv.basic_now.philips" : "tv.basic_now"));
-        stepNo.setText(Strings.tv("setup.step", Setup.number(step)));
         stepTitle.setText(Setup.title(step));
         stepBody.setText(Setup.body(step, kind));
         String path = Setup.path(step, kind);
         stepPath.setText(path == null ? "" : path);
-        stepPath.setVisibility(path == null ? View.GONE : View.VISIBLE);
+        layoutFor(step);
         String label = Setup.button(step);
         stepButton.setVisibility(label == null ? View.GONE : View.VISIBLE);
         if (label != null) {
@@ -495,9 +555,48 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private boolean hasPhone;
+
+    /**
+     * The setup is done on the phone: until a phone is paired, the big QR code comes first and the
+     * TV-side guide is only its title and button (for people without a phone). Once a phone is
+     * paired, the guide shows in full beside a small code, so the remote's OK still does each step.
+     */
+    private void layoutFor(Setup.Step step) {
+        boolean setup = step != null && step != Setup.Step.DONE;
+        boolean compact = setup && !hasPhone;
+        setupCard.setVisibility(setup ? View.VISIBLE : View.GONE);
+        stepBody.setVisibility(compact ? View.GONE : View.VISIBLE);
+        stepPath.setVisibility(compact || stepPath.getText().length() == 0 ? View.GONE : View.VISIBLE);
+        if (setup) {
+            stepNo.setText(compact ? Strings.tv("tv.no_phone") : Strings.tv("setup.step", Setup.number(step)));
+        }
+        // Compact: below the code (the phone comes first); full: right under the title, as before.
+        int at = col.indexOfChild(setupCard);
+        if (compact ? at != col.indexOfChild(codeValid) + 1 : at != 1) {
+            col.removeView(setupCard);
+            col.addView(setupCard, compact ? col.indexOfChild(codeValid) + 1 : 1);
+        }
+        LinearLayout.LayoutParams qp = (LinearLayout.LayoutParams) qr.getLayoutParams();
+        qp.width = qp.height = setup && hasPhone ? qrSmall : qrBig;
+        qr.setLayoutParams(qp);
+        lead.setText(Strings.tv(!setup ? "tv.lead" : hasPhone ? "tv.follow_phone" : "tv.lead.setup"));
+        scan.setText(Strings.tv(setup ? "tv.scan.setup" : "tv.scan"));
+        lead.setVisibility(View.VISIBLE);
+        scan.setVisibility(setup && hasPhone ? View.GONE : View.VISIBLE);
+        // Beside the full guide the screen is long: the address line goes (QR and code stay), so the
+        // note under "forget" (paired, too many wrong codes) still fits on a 1080p TV.
+        url.setVisibility(setup && hasPhone ? View.GONE : View.VISIBLE);
+        codeValid.setVisibility(setup ? View.GONE : View.VISIBLE);
+        warning.setVisibility(setup ? View.GONE : View.VISIBLE);
+        code.setTextSize(setup && hasPhone ? 36 : 50);
+        if (shownCode != null && shownCode.length() == 6) url.setText(pairLine());
+    }
+
     private String pairLine() {
         String base = "http://" + ip() + ":" + PanelService.port;
-        return shownStep != null && shownStep != Setup.Step.DONE
+        // The short "Pair your phone" line only beside the full guide; otherwise the scan text above says it.
+        return shownStep != null && shownStep != Setup.Step.DONE && hasPhone
                 ? Strings.tv("tv.pair_short", base) : Strings.tv("tv.or_open", base);
     }
 

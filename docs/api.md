@@ -24,12 +24,12 @@ A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, ret
 
 | Method | Path | Body | Notes |
 |---|---|---|---|
-| GET | /api/status | | RAM, uptime, ADB state, foreground app, sources, Philips info (`paired`, `reachable`, `has_ambilight`: true/false/null = unknown, `ambilight`), `caps` (what works now: `adb`, `nav`, `text`, `apps`, `sleep`, `media`, `volume`; without ADB the panel is in basic mode), `update` (same as `GET /api/update`) |
+| GET | /api/status | | RAM, uptime, ADB state, foreground app, sources, Philips info (`paired`, `reachable`, `has_ambilight`: true/false/null = unknown, `ambilight`), `caps` (what works now: `adb`, `nav`, `text`, `apps`, `sleep`, `media`, `volume`; without ADB the panel is in basic mode), `update` (same as `GET /api/update`), `media` (`playing` / `paused` / `none`: the media session of the app on screen; missing in basic mode) |
 | GET | /api/apps | | installed launchable apps, favourites first |
 | GET | /api/appicon/{package} | | PNG 96×96 |
 | POST | /api/launch/{package} | | open an installed app |
 | POST | /api/source | `{id}` | switch to the TV tuner or an HDMI input (id from status.sources; `tuner: true` marks the tuner) |
-| POST | /api/action/{clean,home,sleep,reboot} | | |
+| POST | /api/action/{clean,home,sleep,reboot} | | `clean`: force-stops background apps the user installed and big streaming apps; other pre-installed apps with a tile get `am kill` (background processes only), never TV inputs or the TV's own system packages |
 | POST | /api/remote/{key} | | up, down, left, right, ok, back, home, playpause, rewind, forward, volup, voldown, mute, options, chup, chdown |
 | POST | /api/keyboard | `{text}` | ≤200 chars |
 | POST | /api/key/{del,enter} | | |
@@ -45,12 +45,14 @@ A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, ret
 | POST | /api/launcher | `{component}` | set the home screen (turns the stock Android TV launcher off only if the TV ignores the choice) |
 | POST | /api/launcher/restore | | back to the factory home screen |
 | POST | /api/launcher/install | `{pkg}` | open the Play Store page of a recommended launcher |
-| GET | /api/debloat | | suggestions for this TV (`enabled` = can be turned off) |
+| GET | /api/debloat | | suggestions for this TV (`enabled` = can be turned off), `maker`: whose list was added to the common one (`philips`, `arcelik` = Grundig/Beko, `tcl`, `sony`, `hisense`, `xiaomi`, or null) |
 | POST | /api/debloat/disable | `{packages:[…]}` | ≤10, only packages from the bundled lists |
 | POST | /api/debloat/enable | `{packages:[…]}` | turn back on |
 | GET | /api/addons | | AirPlay receiver: `installed`, `running` (its service runs, so iPhones see the TV), `builtIn` (the TV announces AirPlay itself), `name` (the AirPlay name this TV announces), `state` (idle / downloading / installing / starting / done / error), `percent`, `error` |
 | POST | /api/addons/airplay | | download (pinned SHA-256), install, then start the receiver and check that its service runs |
 | POST | /api/addons/airplay/start | | start the installed receiver (opens it once, back to home only if it is in front); 500 `airplay.not_started` if its service does not run |
+| GET | /api/setup | | the phone's setup guide: `step` (dev_off, adb_off, net_off, checking, approve, done), `number` (1–3), `kind` (android_tv, google_tv, fire_tv: menu paths), `sdk`, `dev` / `usb` / `wifi` (the switches, -1 = unreadable), `tv_screen` (Odin TV Magic is in front on the TV), `stuck` (the TV skips new "Allow debugging?" windows) |
+| POST | /api/setup/open | | open the current step's settings screen on the TV (only while `tv_screen`; 409 `setup.open.tv_closed` otherwise). On the approve step it shows "Allow debugging?" again, with or without the screen |
 | POST | /api/adb/retry | | connect again so the TV shows "Allow debugging?" again (polling never re-raises a dismissed prompt) |
 | POST | /api/adb/pair | `{code, port?}` | wireless-debugging pairing (port found via mDNS if omitted) |
 | POST | /api/surprise | `{message?}` | party mode, only when enabled |

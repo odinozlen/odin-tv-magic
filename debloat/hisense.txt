@@ -1,0 +1,25 @@
+# Hisense Android TV / Google TV (not VIDAA OS, which has no ADB). Tested lists: hisense-* in cleanyourtv/examples.
+# Never on these sets: fusion.android.tv.demo (load-bearing on related platforms), com.hisense.tv.*input*, com.mediatek.*.
+# Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
+# Method:  pm disable-user --user 0 <package>      (never uninstall). Undo: pm enable <package>
+# Picked automatically by the TV maker (Build.MANUFACTURER / Build.BRAND), on top of android-tv-common.txt.
+# Source: the tested per-model lists of https://github.com/Gathin23/cleanyourtv (MIT), examples/<model>/debloat.txt.
+# Only packages that were turned off on several sets without breaking anything, and that no list marks
+# as "keep". Launchers, voice, input, tuner, HDMI, audio, remote, settings, updater and factory packages are left
+# out on purpose (AGENTS.md: nothing related to inputs, audio or the remote).
+
+com.hisense.hitv.das	telemetry	Usage data reporting	Kullanım verisi raporlama
+com.hisense.logupload	telemetry	Log uploader	Kayıt yükleyici
+com.hisense.platformreport	telemetry	Usage reporting	Kullanım raporlama
+com.hisense.evservice	telemetry	Content recognition: reports what you watch	İçerik tanıma: ne izlediğini raporlar
+com.vt.tv.evservice	telemetry	Content recognition: reports what you watch	İçerik tanıma: ne izlediğini raporlar
+com.hisense.service.ad	ads	Hisense ad service	Hisense reklam servisi
+com.hisense.business.ad	ads	Ad SDK	Reklam altyapısı
+com.hisense.service.message	ads	Push messages and promos	Anlık bildirim ve tanıtımlar
+net.vidaatv.hisense.android.tv	ads	"Hisense Channels": free channels with ads	"Hisense Channels": reklamlı ücretsiz kanallar
+com.hisense.storemode	unused	Store demo loop	Mağaza tanıtım döngüsü
+com.vt.storemode	unused	Store demo mode	Mağaza tanıtım modu
+com.hisense.demonstrate	unused	Sound and picture demo reels	Ses ve görüntü tanıtım videoları
+com.hisense.electronictutorial	unused	On-screen manual	Ekran kılavuzu
+com.hisense.hotelmenu	unused	Hotel mode menu (not used at home)	Otel modu menüsü (evde kullanılmaz)
+com.mstar.android.tv.disclaimercustomization	unused	Store-mode disclaimer pop-ups	Mağaza modu uyarı pencereleri

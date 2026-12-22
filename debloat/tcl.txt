@@ -1,0 +1,29 @@
+# TCL Android TV / Google TV. Tested lists: 96 TCL sets in cleanyourtv/examples (tcl-*).
+# Never on these sets: com.tcl.tv, com.tcl.tvinput, com.tcl.tvpassthrough, com.tcl.sourcemananger, com.tcl.suspension,
+# com.tcl.settings, com.tcl.ttvs, com.tcl.dashboard, com.tcl.partnercustomizer, com.tcl.cyberui, com.tcl.bi, com.tcl.channelplus.
+# Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
+# Method:  pm disable-user --user 0 <package>      (never uninstall). Undo: pm enable <package>
+# Picked automatically by the TV maker (Build.MANUFACTURER / Build.BRAND), on top of android-tv-common.txt.
+# Source: the tested per-model lists of https://github.com/Gathin23/cleanyourtv (MIT), examples/<model>/debloat.txt.
+# Only packages that were turned off on several sets without breaking anything, and that no list marks
+# as "keep". Launchers, voice, input, tuner, HDMI, audio, remote, settings, updater and factory packages are left
+# out on purpose (AGENTS.md: nothing related to inputs, audio or the remote).
+
+com.tcl.logkit	telemetry	Log collection and remote diagnosis	Kayıt toplama ve uzaktan teşhis
+com.tcl.messagebox	ads	TCL message and promo box	TCL mesaj ve tanıtım kutusu
+com.tcl.tv.tclhome_passive	ads	Pushes TCL content onto the home screen	Ana ekrana TCL içerikleri ekler
+com.tcl.overseasappshow	ads	Promo app showcase; turns promo apps back on after a restart	Tanıtım uygulaması vitrini; yeniden başlatınca tanıtım uygulamalarını geri açar
+com.tcl.bootadservice	ads	Full-screen ad before the home screen	Ana ekrandan önce tam ekran reklam
+com.tcl.tv.plus	ads	TCL TV+ free channels with ads	Reklamlı TCL TV+ ücretsiz kanalları
+android.autoinstalls.config.tcl.device	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+com.tcl.esticker	unused	Store demo stickers	Mağaza tanıtım etiketleri
+com.tcl.exhibit	unused	Store demo mode	Mağaza tanıtım modu
+com.tcl.usercenter	unused	TCL account centre	TCL hesap merkezi
+com.tcl.smartalexa	unused	Alexa voice (keep if you use Alexa)	Alexa sesli asistan (Alexa kullanıyorsan açık bırak)
+com.tcl.ocean.instructions	unused	On-screen manual	Ekran kılavuzu
+com.tcl.repairguide	unused	Self-diagnosis guide	Kendi kendine teşhis rehberi
+com.tcl.copydatatotv	unused	Copy-data tool	Veri kopyalama aracı
+com.tcl.hotelmenu	unused	Hotel mode menu (not used at home)	Otel modu menüsü (evde kullanılmaz)
+com.tcl.tvweishi	unused	TCL "TV Guard" cleaner (this panel cleans memory too)	TCL "TV Guard" temizleyici (bu panel de belleği temizler)
+com.tcl.notereminder	unused	Notes and reminders widget	Not ve hatırlatıcı bileşeni
+com.tcl.browser	unused	TCL Browser	TCL Tarayıcı

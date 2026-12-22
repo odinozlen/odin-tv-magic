@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.0.5
+
+Setup on the phone, and fixes from user reports.
+
+- **The setup moved to the phone.** Until a phone is paired, the TV screen leads with the QR code ("Set it up
+  from your phone"). The panel then shows one step at a time with the menu path for this kind of TV, ticks
+  each step off by itself (the TV reports its switches) and *Open this screen on the TV* opens the right settings
+  screen while Odin TV Magic is open there. The Google TV pairing code goes into the same guide. The TV screen
+  keeps every step with a button, for people without a phone.
+- **Speed up the TV** picks the list by the TV's maker: Grundig / Beko (Arçelik), TCL, Sony, Hisense and Xiaomi
+  now have their own, besides Philips; on a TCL set it showed only 3–4 apps before. The lists are selected
+  from CleanYourTV's tested per-model lists (MIT): only what was turned off on several sets without breaking
+  anything. Ads and tracking start ticked.
+- **Free up memory** missed apps that came with the TV (beIN, tabii, TV+ on Grundig, for example): it only
+  looked at apps the user installed and a few streaming apps. Pre-installed apps with a tile are now closed
+  too, gently (`am kill`, background processes only), never TV inputs or the TV's own system packages. With
+  nothing to close it says so instead of "+5 MB freed".
+- The bar at the bottom showed play/pause for any app on screen (the Play Store, for example). It now shows it
+  only while the app has something playing or paused; on the TV's home screen it stays, for music in the background.
+- **AirPlay** says where it stands: *On · ready to connect*, *Connected* while a device mirrors, or *Off*.
+  Tapping it (in *Settings*, or its tile on the Home tab, which no longer opens the receiver app) shows what
+  it does and the three steps on the iPhone. The Home tab never offers to install it.
+- A long app name without spaces (a package name) ran over its switch in the app lists; it now wraps.
+
 ## 1.0.4
 
 Fixes from the first full test round (13 TVs and emulators, Android 8–16).

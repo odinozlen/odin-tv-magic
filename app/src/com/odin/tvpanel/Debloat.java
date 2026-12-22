@@ -17,6 +17,9 @@ import java.util.Set;
 /**
  * "Speed up the TV": suggests pre-installed apps that can be turned off.
  *
+ * The list is picked by the TV's maker (see maker()): Philips, Arçelik (Grundig, Beko), TCL, Sony,
+ * Hisense and Xiaomi have their own, every TV also gets the common Android TV list.
+ *
  * Only packages from the bundled, reviewed lists (assets/debloat/*.txt) can ever be touched, and only
  * with `pm disable-user` (never uninstall); every one can be turned back on from the same screen.
  * Never offered: anything on the keep list, the current home screen or keyboard, and on Google TV
@@ -44,10 +47,27 @@ final class Debloat {
         this.p = p;
     }
 
-    /** Suggestions for this TV: common list, plus the Philips list on Philips sets. */
+    /**
+     * Which maker's list fits this TV, or null for the common list alone. Grundig, Beko and Altus
+     * report the maker that builds them (ARCELIK) as Build.MANUFACTURER, so the brand is checked too.
+     */
+    static String maker(boolean philips) {
+        if (philips) return "philips";
+        String m = (android.os.Build.MANUFACTURER + " " + android.os.Build.BRAND).toLowerCase(java.util.Locale.ROOT);
+        if (m.contains("arcelik") || m.contains("grundig") || m.contains("beko") || m.contains("altus")) return "arcelik";
+        if (m.contains("tcl")) return "tcl";
+        if (m.contains("sony")) return "sony";
+        if (m.contains("hisense")) return "hisense";
+        if (m.contains("xiaomi") || m.contains("redmi")) return "xiaomi";
+        return null;
+    }
+
+    /** Suggestions for this TV: its maker's list (picked by maker()), plus the common list. */
     private Map<String, Item> list() {
         Map<String, Item> m = new LinkedHashMap<>();
-        if (p.philips) read("debloat/philips-android11.txt", m);
+        String maker = maker(p.philips);
+        if ("philips".equals(maker)) read("debloat/philips-android11.txt", m);
+        else if (maker != null) read("debloat/" + maker + ".txt", m);
         read("debloat/android-tv-common.txt", m);
         Set<String> keep = keep();
         boolean googleTv = installed("com.google.android.apps.tv.launcherx");
@@ -142,7 +162,9 @@ final class Debloat {
             items.put(new JSONObject().put("pkg", i.pkg).put("label", label(i.pkg)).put("group", i.group)
                     .put("reason", Strings.isTurkish(lang) ? i.tr : i.en).put("enabled", enabled(i.pkg)));
         }
-        return new JSONObject().put("items", items).put("max", MAX_PER_REQUEST);
+        String maker = maker(p.philips);
+        return new JSONObject().put("items", items).put("max", MAX_PER_REQUEST)
+                .put("maker", maker == null ? JSONObject.NULL : maker);
     }
 
     /** Turns off up to 10 suggested apps; each one is checked against the list again. */
@@ -163,7 +185,7 @@ final class Debloat {
                 p.log("debloat: disabled " + pkg);
             }
         }
-        return new Panel.Result(200, "debloat.disabled", done);
+        return done == 1 ? new Panel.Result(200, "debloat.disabled.1") : new Panel.Result(200, "debloat.disabled", done);
     }
 
     Panel.Result enable(JSONArray pkgs) throws Exception {

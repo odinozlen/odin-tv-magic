@@ -1,0 +1,22 @@
+# Arçelik-built TVs: Grundig, Beko, Arçelik, Altus (MediaTek, Android TV 9-11).
+# Tested lists: grundig-50gfu7850b, grundig-50vlx22ldlbv, grundig-kunyang, beko-b43b880b.
+# Never on these sets: fusion.android.tv.demo (the remote's Input key), com.arcelik.tv.arcelikbacklight,
+# com.arcelik.ChannelEditor, com.mediatek.*, com.google.android.tungsten.setupwraith (Wi-Fi credentials).
+# Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
+# Method:  pm disable-user --user 0 <package>      (never uninstall). Undo: pm enable <package>
+# Picked automatically by the TV maker (Build.MANUFACTURER / Build.BRAND), on top of android-tv-common.txt.
+# Source: the tested per-model lists of https://github.com/Gathin23/cleanyourtv (MIT), examples/<model>/debloat.txt.
+# Only packages that were turned off on several sets without breaking anything, and that no list marks
+# as "keep". Launchers, voice, input, tuner, HDMI, audio, remote, settings, updater and factory packages are left
+# out on purpose (AGENTS.md: nothing related to inputs, audio or the remote).
+
+tv.anoki.acr.controller	telemetry	Anoki content recognition: reports what is on screen	Anoki içerik tanıma: ekranda ne olduğunu raporlar
+com.android.tv.feedbackconsent	telemetry	Feedback consent screen	Geri bildirim onay ekranı
+com.grundig.tv.channel	ads	"Grundig Channel": ad tiles and promo rows on the home screen	"Grundig Channel": ana ekranda reklam kutuları ve tanıtım satırları
+com.beko.tv.channel	ads	"Beko Channel": ad tiles and promo rows on the home screen	"Beko Channel": ana ekranda reklam kutuları ve tanıtım satırları
+com.cltv.fast	ads	Free channels with ads (FAST rows)	Reklamlı ücretsiz kanallar (FAST satırları)
+android.autoinstalls.config.arcelik.an	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+android.autoinstalls.config.arcelik.gx	ads	Installs partner apps by itself	Ortak uygulamaları kendiliğinden kurar
+com.arcelik.tvcarehub	unused	TV Care Hub promo and help videos	TV Care Hub tanıtım ve yardım videoları
+com.arcelik.arserviceapp	unused	Hotel mode service (not used at home)	Otel modu servisi (evde kullanılmaz)
+com.mstar.android.tv.disclaimercustomization	unused	Store-mode disclaimer pop-ups	Mağaza modu uyarı pencereleri

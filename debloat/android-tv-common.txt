@@ -1,6 +1,7 @@
 # Android TV / Google TV: conservative suggestions that are safe on most TVs.
-# Brand-specific lists: debloat/philips-android11.txt, or the tested lists of
-# https://github.com/Gathin23/cleanyourtv/tree/main/examples
+# The panel adds the maker's own list on top, picked by Build.MANUFACTURER / Build.BRAND:
+# philips-android11.txt, arcelik.txt (Grundig, Beko), tcl.txt, sony.txt, hisense.txt, xiaomi.txt.
+# Those come from the tested per-model lists of https://github.com/Gathin23/cleanyourtv/tree/main/examples
 #
 # Format:  package <TAB> group <TAB> reason (English) <TAB> reason (Turkish)
 # Method:  pm disable-user --user 0 <package>      (never uninstall)
@@ -20,3 +21,5 @@ com.google.android.videos	unused	Google TV / Play Movies app (not on Google TV d
 com.google.android.youtube.tvmusic	unused	YouTube Music (keep if you use it)	YouTube Music (kullanıyorsan açık bırak)
 com.google.android.marvin.talkback	unused	TalkBack screen reader (keep if you need it)	TalkBack ekran okuyucu (ihtiyacın varsa açık bırak)
 com.google.android.tvrecommendations	launcher	Feeds the stock launcher rows (only with another launcher)	Orijinal ana ekranın öneri satırları
+android.autoinstalls.config.google.gtvpai	ads	Installs partner apps by itself (Google TV)	Ortak uygulamaları kendiliğinden kurar (Google TV)
+com.google.android.tv.bugreportsender	telemetry	Automatic bug report upload	Otomatik hata raporu gönderimi

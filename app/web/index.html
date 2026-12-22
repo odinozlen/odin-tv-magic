@@ -220,7 +220,15 @@
   .bm-row .npb { width: 48px; height: 48px; }
   .bm-row .npb.main { width: 58px; height: 58px; }
   .locked * { pointer-events: none; }
-  #setupManual > summary { font-size: 13px; color: var(--dim); cursor: pointer; }
+  .wz { display: flex; flex-direction: column; gap: 10px; }
+  .wz h3 { margin: 0; }
+  .wz-bar { display: flex; gap: 6px; }
+  .wz-bar i { flex: 1; height: 4px; border-radius: 4px; background: var(--surface-2); }
+  .wz-bar i.ok { background: var(--ok); }
+  .wz-bar i.now { background: var(--accent); }
+  .wz-no { color: var(--accent-text); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 11.5px; }
+  .wz-note { color: var(--faint); font-size: 12px; }
+  .wz-done { color: var(--ok); font-weight: 700; }
   .setup .state { color: var(--warn); font-size: 13px; font-weight: 650; margin-top: 3px; }
   .codeRow { display: flex; gap: 8px; }
   .codeRow input { flex: 1; min-width: 0; }
@@ -244,7 +252,7 @@
   .card.upd { border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(91,140,255,.16), transparent 70%), var(--surface, transparent); }
   .card.upd .link { align-self: flex-start; }
   #updState { font-weight: 500; color: var(--dim); font-size: 13.5px; }
-  .row .grow { flex: 1; min-width: 0; font-weight: 600; }
+  .row .grow { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
   .row .grow small { display: block; color: var(--dim); font-size: 12.5px; font-weight: 400; margin-top: 2px; line-height: 1.35; }
   .row img { width: 34px; height: 34px; border-radius: 9px; flex: none; background: var(--surface-2); object-fit: cover; }
   .row .ic { width: 34px; height: 34px; border-radius: 9px; flex: none; display: grid; place-items: center; color: #fff; }
@@ -253,6 +261,9 @@
   .chev { color: var(--faint); flex: none; width: 18px !important; height: 18px !important; }
   .meta { color: var(--dim); font-size: 14px; font-weight: 600; flex: none; }
   .meta.ok { color: var(--ok); }
+  .ap-state { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
+  .ap-state.ok b { color: var(--ok); }
+  .ap-state.warn b { color: var(--warn); }
   .pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-text); flex: none; }
 
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); }
@@ -401,7 +412,7 @@
 
   <section class="np" id="npBar" hidden>
     <span class="ic"><img id="npIcon" alt=""><span class="glyph" id="npGlyph" hidden></span></span>
-    <div class="npt"><small data-i18n="np.label">Playing now</small><b id="npName">—</b></div>
+    <div class="npt"><small data-i18n="np.label">On screen now</small><b id="npName">—</b></div>
     <button class="npb" data-r="voldown" aria-label="volume down"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4"/></svg></button>
     <button class="npb main" data-r="playpause" aria-label="play/pause"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
     <button class="npb" data-r="volup" aria-label="volume up"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4M17.5 10v4"/></svg></button>
@@ -433,32 +444,7 @@
         <div class="state" id="setupState"></div>
       </div>
       <div class="hint" id="setupBasic"></div>
-      <details id="setupManual">
-      <summary data-i18n="setup.manual">Set it up by hand</summary>
-      <div class="hint" style="margin-top:8px" data-i18n="setup.intro">The panel controls the TV through Android's debugging bridge (ADB). Turn it on once:</div>
-      <ol class="steps" style="margin-top:6px">
-        <li data-i18n-html="setup.s1"></li>
-        <li data-i18n-html="setup.s2"></li>
-      </ol>
-      <details id="setupA" open style="margin-top:8px">
-        <summary data-i18n="setup.classic"></summary>
-        <ol class="steps" style="margin-top:8px">
-          <li data-i18n-html="setup.a1"></li>
-          <li data-i18n-html="setup.a2"></li>
-        </ol>
-      </details>
-      <details id="setupB">
-        <summary data-i18n="setup.wireless"></summary>
-        <ol class="steps" style="margin-top:8px">
-          <li data-i18n-html="setup.b1"></li>
-          <li data-i18n-html="setup.b2"></li>
-        </ol>
-        <div class="codeRow" style="margin-top:10px">
-          <input class="field code" id="adbCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000">
-          <button class="btn fill" id="adbPair" data-i18n="setup.pair">Pair</button>
-        </div>
-      </details>
-      </details>
+      <div class="wz" id="setupWz"></div>
       <button class="ghost" id="setupRetry" data-i18n="setup.retry">Check again</button>
     </section>
 
@@ -703,12 +689,19 @@
   <div class="grab"></div>
   <h3 data-i18n="speed.title">Speed up the TV</h3>
   <p data-i18n="speed.intro">Turn off pre-installed apps you don't use. Nothing is deleted: you can turn every app back on here.</p>
+  <div class="hint" id="speedAuto" hidden></div>
   <div id="speedList"></div>
   <div class="actions one"><button class="primary" id="speedGo" disabled data-i18n="speed.go">Turn off selected</button></div>
   <div id="speedOffBox" hidden>
     <div class="grp" data-i18n="speed.off">Turned off</div>
     <div class="list" id="speedOffList"></div>
   </div>
+</div>
+
+<div class="sheet" id="apSheet">
+  <div class="grab"></div>
+  <h3 data-i18n="airplay.title">AirPlay (screen mirroring)</h3>
+  <div id="apBody" class="stack"></div>
 </div>
 
 <div class="sheet" id="kbSheet">

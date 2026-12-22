@@ -72,6 +72,7 @@ final class Strings {
         put("source.ok", "Switching to %s", "%s açılıyor");
         put("source.unknown", "Unknown input", "Bilinmeyen giriş");
         put("clean.ok", "+%d MB freed", "+%d MB boşaldı");
+        put("clean.nothing", "Nothing was waiting in the background. Memory is fine as it is", "Arkada bekleyen uygulama yoktu. Bellek zaten iyi durumda");
         put("clean.closed", "+%d MB freed · closed %s", "+%d MB boşaldı · kapatılanlar: %s");
 
         // remote / keyboard / volume
@@ -153,6 +154,8 @@ final class Strings {
         put("airplay.missing", "The AirPlay app is not installed", "AirPlay uygulaması yüklü değil");
         put("addon.abi", "This app does not support this TV's processor", "Bu uygulama TV'nin işlemcisini desteklemiyor");
         put("debloat.limit", "Choose 1 to 10 apps at a time", "Bir seferde 1 ile 10 arası uygulama seç");
+        put("debloat.disabled.1", "1 app turned off. Check inputs, sound and the remote.",
+                "1 uygulama kapatıldı. Kaynakları, sesi ve kumandayı bir dene.");
         put("debloat.disabled", "%d apps turned off. Check inputs, sound and the remote.",
                 "%d uygulama kapatıldı. Kaynakları, sesi ve kumandayı bir dene.");
         put("debloat.enabled", "%d apps turned back on", "%d uygulama tekrar açıldı");
@@ -184,6 +187,15 @@ final class Strings {
         // TV screen (MainActivity)
         put("tv.title", "Odin TV Magic", "Odin TV Magic");
         put("tv.lead", "Control this TV from your phone", "Bu TV'yi telefonundan yöneteceksin");
+        put("tv.lead.setup", "Set it up from your phone", "Kurulumu telefonundan yap");
+        put("tv.scan.setup", "Scan the QR code with your phone camera. The setup continues on the phone step by step; here you only press the buttons it tells you.",
+                "Karekodu telefonunun kamerasıyla okut. Kurulum telefonda adım adım devam eder; burada yalnızca söylediği tuşlara basarsın.");
+        put("tv.follow_phone", "Follow the steps on your phone", "Telefonundaki adımları izle");
+        put("tv.no_phone", "NO PHONE? SET IT UP HERE WITH THE REMOTE", "TELEFONUN YOK MU? KUMANDAYLA BURADA KUR");
+        put("setup.open.ok", "Opening it on the TV", "TV'de açılıyor");
+        put("setup.open.prompt", "The TV shows the window again", "TV pencereyi yeniden gösteriyor");
+        put("setup.open.tv_closed", "First bring Odin TV Magic back on the TV (Back on the remote), then press this again", "Önce TV'de Odin TV Magic'e dön (kumandada Geri), sonra buna tekrar bas");
+        put("setup.open.nothing", "Nothing to open right now", "Şu an açılacak bir şey yok");
         put("tv.scan", "Scan the QR code with your phone camera: the remote, apps and settings open on the phone.",
                 "Karekodu telefonunun kamerasıyla okut: kumanda, uygulamalar ve ayarlar telefonunda açılır.");
         put("tv.or_open", "or open %s in the phone's browser and enter the code", "ya da telefonunun tarayıcısında %s adresini açıp kodu gir");

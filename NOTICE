@@ -20,5 +20,9 @@ This product includes or is derived from the following third-party work:
    by pylips (https://github.com/eslavnov/pylips, MIT) and ha-philipsjs
    (https://github.com/danielperna84/ha-philipsjs, MIT).
 
+5. The maker lists debloat/arcelik.txt, tcl.txt, sony.txt, hisense.txt and xiaomi.txt are selected from
+   the tested per-model lists of CleanYourTV (https://github.com/Gathin23/cleanyourtv, examples/),
+   Copyright (c) 2026 Gathin, MIT License.
+
 Philips and Ambilight are trademarks of Koninklijke Philips N.V. Android, Android TV and Google TV are
 trademarks of Google LLC. This project is not affiliated with, endorsed or sponsored by them.

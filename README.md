@@ -35,10 +35,10 @@ the only request outside your home is a daily update check you can turn off.**
 | Keyboard: type into TV search fields | ✅ (Latin letters) | any language |
 | Open apps (your choice of favourites, with icons) | ✅ | |
 | Inputs: the TV tuner ("Watch TV") and connected HDMI devices, with their names (HDMI-CEC) | ✅ (TVs with inputs) | |
-| **Clean up**: closes background apps, never the one on screen, music that is playing or receivers like AirPlay | ✅ | + restarts the leaking logger |
+| **Clean up**: closes background apps, including pre-installed ones with a tile (never TV inputs or system parts), never the one on screen, music that is playing or receivers like AirPlay | ✅ | + restarts the leaking logger |
 | Screenshot of the TV screen | ✅ | |
 | **Change your TV's look**: switch to Projectivy or FLauncher (installs from the Play Store) and back | ✅ | |
-| **Speed up the TV**: suggests pre-installed apps to turn off (never uninstalls, one tap to undo) | ✅ (safe common list) | + tested Philips list |
+| **Speed up the TV**: suggests pre-installed apps to turn off, ads and tracking already ticked (never uninstalls, one tap to undo) | ✅ (common list + the maker's list for Grundig/Beko, TCL, Sony, Hisense, Xiaomi) | + tested Philips list |
 | **AirPlay** for TVs without it: show your iPhone, iPad or Mac screen, photos and videos on the TV. One-tap install of an open-source receiver (checksum-verified); it then starts with the TV | ✅ | |
 | Party mode: a 45 s "your TV got hacked" show (off by default) | ✅ | + Ambilight effects |
 | Ambilight: on/off, follow video/music, 8 colours | | ✅ |
@@ -79,22 +79,22 @@ settings open on the phone. A computer (or an AI assistant on it) is only needed
      ```
      or `scripts/tv.sh install <tv-ip>`. Google TV without port 5555: pair your computer first with
      `adb pair <tv-ip>:<pairing-port>` (Developer options › Wireless debugging › Pair device with pairing code).
-2. **Open "Odin TV Magic" on the TV and follow the setup on the screen.** It checks what is missing and
-   opens the right settings screen for each step, so you only use the remote (about a minute):
-   1. *Developer mode:* the button opens *About*; press **Build** (or *Android TV OS build*; on Fire TV the
-      device name) 7 times. The app comes back by itself.
-   2. *USB debugging:* the button opens *Developer options*; turn on **USB debugging** (and **Network
-      debugging** if your TV has that switch).
+2. **Open "Odin TV Magic" on the TV and scan the QR code with your phone camera.** The panel opens on the
+   phone and the phone is paired; it starts in *basic mode* (below). Add it to the phone's home screen so it
+   opens like an app, without the QR code: iPhone: Safari *Share › Add to Home Screen*; Android: Chrome
+   *⋮ › Add to Home screen*. Opened on a computer, the panel first says it is made for the phone.
+3. **Finish the setup on the phone.** It shows one step at a time with the menu path for your TV, ticks
+   each step off by itself and its *Open this screen on the TV* button opens the right settings screen (while Odin TV
+   Magic is open on the TV). You only use the remote, about a minute:
+   1. *Developer mode:* in *About*, press **Build** (or *Android TV OS build*; on Fire TV the device name)
+      7 times.
+   2. *USB debugging:* in *Developer options*, turn on **USB debugging** (and **Network debugging** if your
+      TV has that switch).
    3. *Allow:* the TV asks *"Allow debugging?"*. Tick *Always allow*, press *Allow*.
 
-   Google TV / Android 12+ without a network-debugging switch: turn on **Wireless debugging** instead and
-   enter its pairing code in the panel (*Settings › TV connection*). Tick **Always allow on this network**
-   so the app can switch it back on after a reboot.
-3. **Scan the QR code on the TV with your phone camera.** The panel opens on the phone and the phone is
-   paired. You can do this before step 2: the panel then starts in *basic mode* (below) and unlocks the
-   rest when the setup is done. Then add it to the phone's home screen so it opens like an app, without
-   the QR code: iPhone: Safari *Share › Add to Home Screen*; Android: Chrome *⋮ › Add to Home screen*.
-   Opened on a computer, the panel first says it is made for the phone.
+   Google TV / Android 12+ without a network-debugging switch: the phone asks for **Wireless debugging**
+   instead and its pairing code. Tick **Always allow on this network** so the app can switch it back on
+   after a reboot. No phone? The TV screen has the same steps with a button for each.
 4. **Philips only:** tap *Show PIN on TV* in the panel and enter the PIN to unlock Ambilight & co.
 
 **Basic mode (before the ADB setup).** The panel already works with what Android allows any app:
@@ -153,9 +153,9 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
   copy the text and add it to your [issue](https://github.com/odinozlen/odin-tv-magic/issues): it lists
   only the TV model, Android version and what its JointSpace API reports. Newer Philips Google TV
   firmware is not tested yet.
-- **AirPlay: the TV does not appear on the iPhone:** open *Settings › AirPlay* in the panel. *On* means
-  the receiver runs; on the iPhone open Control Center › *Screen Mirroring* and pick the name shown there
-  (by default *Android AirPlay*), with the phone on the same Wi-Fi as the TV. *Installed but off*: tap
+- **AirPlay: the TV does not appear on the iPhone:** tap *AirPlay* on the Home tab or in *Settings*. *On ·
+  ready to connect* means the receiver runs; the sheet shows the three steps on the iPhone (same Wi-Fi,
+  Control Center › *Screen Mirroring*, pick the name shown there, by default *Android AirPlay*). *Off*: tap
   *Turn on*. On the TV the app is called *AirPlay Server* (under Apps); it does not need to stay open.
   Before 1.0.3 the panel installed it but on Android 12+ / Google TV did not start it: tap *Turn on* once.
   The iPhone connects but the TV shows nothing: update to 1.0.4 (it lets the receiver open its screen).
@@ -170,9 +170,13 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 ## Debloat (optional)
 
-Removing pre-installed apps frees memory and stops tracking. This repo includes a list tested on a
-Philips 50PUS8507 (Android 11): [debloat/philips-android11.txt](debloat/philips-android11.txt), plus a
-[keep list](debloat/philips-keep.txt) of packages that break the TV when disabled.
+Removing pre-installed apps frees memory and stops tracking. The panel's *Speed up the TV* does this with a
+short reviewed list: the common Android TV one plus the maker's own, picked automatically:
+[Philips](debloat/philips-android11.txt) (tested on a 50PUS8507, with a [keep list](debloat/philips-keep.txt)
+of packages that break the TV when disabled), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
+[Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) and [Xiaomi](debloat/xiaomi.txt). The maker lists
+take only what was turned off on several sets in [cleanyourtv](https://github.com/Gathin23/cleanyourtv)'s
+tested lists without breaking anything. From a computer:
 
 ```bash
 scripts/tv.sh baseline <tv-ip>                                  # save the current state first
@@ -182,7 +186,7 @@ scripts/tv.sh restore  <tv-ip>                                  # undo everythin
 
 Only `pm disable-user` is used, never uninstall. Edit the list first and keep what you use.
 
-**Not a Philips?** Use these great projects for debloating and home screens; the panel works alongside them:
+**Want more?** These projects go further with debloating and home screens; the panel works alongside them:
 - [cleanyourtv](https://github.com/Gathin23/cleanyourtv): tested lists for 170+ TV models and an ad-free home screen.
 - [Tellyscope](https://github.com/man15h/tellyscope): debloat and manage your TV from an Android phone.
 - [Projectivy Launcher](https://play.google.com/store/apps/details?id=com.spocky.projengmenu), [FLauncher](https://github.com/svrooij/flauncher): alternative home screens.
@@ -236,6 +240,7 @@ Notes:
 - Philips JointSpace protocol and pairing: [pylips](https://github.com/eslavnov/pylips), [ha-philipsjs](https://github.com/danielperna84/ha-philipsjs)
 - SPAKE2 for wireless-debugging pairing: written from [BoringSSL](https://boringssl.googlesource.com/boringssl/) (Apache-2.0), protocol from AOSP `adb`
 - QR codes: [Nayuki QR Code generator](https://www.nayuki.io/page/qr-code-generator-library) (MIT)
+- Maker debloat lists: selected from [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'s tested per-model lists (MIT)
 - Similar idea, different scope: [TV Remote](https://github.com/Legvan/tv-remote)
 
 See [NOTICE](NOTICE) for licenses. Philips and Ambilight are trademarks of Koninklijke Philips N.V.;
