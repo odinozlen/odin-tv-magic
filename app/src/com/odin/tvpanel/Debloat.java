@@ -156,6 +156,15 @@ final class Debloat {
         }
     }
 
+    /** Packages from the panel's lists that are turned off now (for the opt-in report). */
+    JSONArray off() {
+        JSONArray out = new JSONArray();
+        for (Item i : list().values()) {
+            if (!enabled(i.pkg)) out.put(i.pkg);
+        }
+        return out;
+    }
+
     JSONObject json(String lang) throws Exception {
         JSONArray items = new JSONArray();
         for (Item i : list().values()) {

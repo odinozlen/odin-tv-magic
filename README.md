@@ -4,7 +4,8 @@
 
 **Odin TV Magic turns any phone browser into a fast remote for Android TV and Google TV, frees the TV's
 memory in one tap and switches off the pre-installed bloat. No app on the phone, no root, no cloud;
-the only request outside your home is a daily update check you can turn off.**
+the only request outside your home is a daily update check you can turn off, plus an anonymous report only
+if you turn it on.**
 
 [Türkçe](README.tr.md)
 
@@ -57,7 +58,8 @@ The phone UI is English or Turkish (follows the phone, switchable).
 
 The app talks to the TV's own debugging bridge (ADB) over loopback, the same way a computer would,
 so it can press keys, open apps and read state without root. On Philips TVs it also uses the TV's
-local JointSpace API. Nothing leaves your network except the update check (below).
+local JointSpace API. Nothing leaves your network except the update check and, only if you turn it on, the
+anonymous report (both below).
 
 ## Install
 
@@ -116,10 +118,27 @@ Then the TV downloads the APK from the GitHub release, checks it against the rel
 it through its own ADB connection (like `adb install -r`). Paired phones and settings stay; the panel reloads
 by itself after about a minute.
 
-- **Turn it off:** panel *Settings › Updates › Automatic update check*. Off means no request to GitHub at all.
+- **Turn it off:** panel *Settings › Updates and privacy › Automatic update check*. Off means no request to GitHub at all.
 - **Without the ADB setup** (basic mode) the panel cannot install: on the TV, open *Downloader*, type
   `odinozlen.com/tv` and install over the old version (settings and paired phones stay). From a computer:
   `adb install -r odin-tv-magic.apk`.
+
+## Anonymous report (off by default)
+
+To make the panel work on more TVs, you can turn on *Settings › Updates and privacy › Send anonymous report*.
+It is **off** until you turn it on. While it is on, the TV sends one small JSON at most once a day to
+`https://odinozlen.com/tv/report` with exactly these fields:
+
+- a random id (made when you turn the switch on, deleted when you turn it off; it is not linked to you),
+- the app version, the TV's maker, brand, model and Android version, the kind of TV (Android TV / Google TV),
+  the TV's language,
+- the setup step and whether the panel's TV connection (ADB) works,
+- which speed-up list was picked and which packages **from the panel's own lists** are turned off,
+- on Philips, whether the panel can read the brightness setting.
+
+No names, no IP address (the server does not store it), no apps you installed, no phones, nothing you watch.
+Reports are deleted after 12 months. What the TV sends is built in
+[`Reporter.java`](app/src/com/odin/tvpanel/Reporter.java); turning the switch off stops it at once.
 
 ## Security
 

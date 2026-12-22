@@ -122,7 +122,7 @@ Updating keeps the app's data: paired phones, settings, the ADB key and the Phil
 uninstall first (that wipes them and the phones must pair again).
 
 - **From the panel (preferred):** when a new version exists, the phone panel shows *"1.0.x is ready – Update"*
-  (and *Settings › Updates › Check now* asks at once). The person taps **Update**; the TV downloads, verifies
+  (and *Settings › Updates and privacy › Check now* asks at once). The person taps **Update**; the TV downloads, verifies
   (SHA-256 file + same signing key) and installs it, and the panel reloads by itself after about a minute.
   This needs the ADB setup (Step 2). Do not tap it for them.
 - **With a computer:**

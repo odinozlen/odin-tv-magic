@@ -73,6 +73,9 @@ final class Picture {
                 .put("styles", new JSONArray(styles))
                 .put("current", current == null ? JSONObject.NULL : current)
                 .put("brightness", b == null ? JSONObject.NULL : b)
+                // Paired but unreadable: this model keeps the backlight elsewhere (the node id is
+                // model-specific), so the phone hides the slider instead of one that does nothing.
+                .put("brightness_ok", !p.js.paired() ? JSONObject.NULL : (Object) (b != null))
                 .put("hidden", p.settings.hiddenStyles());
     }
 

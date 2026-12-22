@@ -31,7 +31,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/gen/com/odin/tvpanel" "$OUT/classes" "$OUT/assets/web" "$OUT/assets/debloat"
 cp "$APP"/web/* "$OUT/assets/web/"
 cp "$ROOT"/debloat/*.txt "$OUT/assets/debloat/"
-# ODIN_UPDATE_TEST_BASE (testing only, never for releases): the update check asks this server
+# ODIN_UPDATE_TEST_BASE (testing only, never for releases): the update check (and the opt-in report) go to this server
 # (<base>/latest.json, assets under <base>/) instead of GitHub, and plain HTTP is allowed for it.
 UPDATE_TEST_BASE="${ODIN_UPDATE_TEST_BASE:-}"
 case "$UPDATE_TEST_BASE" in *'"'*|*'\\'*) echo "bad ODIN_UPDATE_TEST_BASE" >&2; exit 1;; esac

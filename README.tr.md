@@ -4,7 +4,8 @@
 
 **Odin TV Magic, herhangi bir telefon tarayıcısını Android TV ve Google TV için hızlı bir kumandaya çevirir,
 TV'nin belleğini tek dokunuşla boşaltır ve ön yüklü gereksiz uygulamaları kapatır. Telefona uygulama yok,
-root yok, bulut yok; ev ağının dışına giden tek istek, kapatabileceğin günlük güncelleme denetimi.**
+root yok, bulut yok; ev ağının dışına giden tek istek, kapatabileceğin günlük güncelleme denetimi ve yalnızca
+sen açarsan anonim rapor.**
 
 [English](README.md)
 
@@ -57,8 +58,8 @@ Panel Türkçe ya da İngilizce (telefonun diline göre, değiştirilebilir).
 
 Uygulama, TV'nin kendi hata ayıklama köprüsüyle (ADB) bir bilgisayarın yaptığı gibi, ama TV'nin içinden
 (loopback) konuşur. Böylece root gerekmeden tuşlara basabilir, uygulama açabilir ve durumu okuyabilir.
-Philips TV'lerde TV'nin yerel JointSpace API'sini de kullanır. Güncelleme denetimi (aşağıda) dışında hiçbir
-şey ağının dışına çıkmaz.
+Philips TV'lerde TV'nin yerel JointSpace API'sini de kullanır. Güncelleme denetimi ve yalnızca sen açarsan
+anonim rapor (ikisi de aşağıda) dışında hiçbir şey ağının dışına çıkmaz.
 
 ## Kurulum
 
@@ -116,9 +117,26 @@ sürümünden indirir, sürümdeki `odin-tv-magic.apk.sha256` dosyasıyla karş�
 anahtarla imzalı olduğunu kontrol eder ve kendi ADB bağlantısıyla kurar (`adb install -r` gibi). Eşleşmiş
 telefonlar ve ayarlar kalır; panel yaklaşık bir dakika sonra kendiliğinden yenilenir.
 
-- **Kapatmak için:** panelde *Ayarlar › Güncellemeler › Otomatik güncelleme kontrolü*. Kapalıyken GitHub'a hiç istek gitmez.
+- **Kapatmak için:** panelde *Ayarlar › Güncellemeler ve gizlilik › Otomatik güncelleme kontrolü*. Kapalıyken GitHub'a hiç istek gitmez.
 - **ADB kurulumu yoksa** (temel mod) panel kuramaz: TV'de *Downloader*'ı aç, `odinozlen.com/tv` yaz ve eski
   sürümün üzerine kur (ayarlar ve eşleşmiş telefonlar kalır). Bilgisayardan: `adb install -r odin-tv-magic.apk`.
+
+## Anonim rapor (varsayılan kapalı)
+
+Panelin daha çok TV'de çalışması için *Ayarlar › Güncellemeler ve gizlilik › Anonim rapor gönder*
+anahtarını açabilirsin. Sen açana kadar **kapalıdır**. Açıkken TV günde en fazla bir kez
+`https://odinozlen.com/tv/report` adresine yalnızca şu alanları içeren küçük bir JSON gönderir:
+
+- rastgele bir kimlik (anahtarı açınca üretilir, kapatınca silinir; seninle bağı yoktur),
+- uygulama sürümü, TV'nin üreticisi, markası, modeli ve Android sürümü, TV türü (Android TV / Google TV),
+  TV'nin dili,
+- kurulum adımı ve panelin TV bağlantısının (ADB) çalışıp çalışmadığı,
+- hangi hızlandırma listesinin seçildiği ve **panelin kendi listelerindeki** paketlerden hangilerinin kapalı olduğu,
+- Philips'te panelin parlaklık ayarını okuyup okuyamadığı.
+
+İsim, IP adresi (sunucu saklamaz), yüklediğin uygulamalar, telefonlar ya da izlediğin hiçbir şey gitmez.
+Raporlar 12 ay sonra silinir. TV'nin ne gönderdiği
+[`Reporter.java`](app/src/com/odin/tvpanel/Reporter.java) içinde; anahtarı kapatınca hemen durur.
 
 ## Güvenlik
 

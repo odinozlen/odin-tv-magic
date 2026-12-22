@@ -259,6 +259,10 @@ final class HttpServer implements Runnable {
                 case "update":
                     json(out, 200, panel.updater.json(lang));
                     return;
+                case "report":
+                    // Exactly what the anonymous report would send now (shown in the panel's settings).
+                    json(out, 200, panel.reporter.body());
+                    return;
                 case "addons": {
                     JSONObject a = panel.addons.json();
                     String ek = panel.addons.errorKey();
@@ -305,6 +309,7 @@ final class HttpServer implements Runnable {
             else if ("adb/pair".equals(p)) res = PanelService.pairWireless(panel, body.optString("code"), body.optInt("port", 0));
             else if ("settings".equals(p)) {
                 panel.settings.update(body);
+                if (body.optBoolean("report", false)) panel.reporter.nudge();
                 res = new Panel.Result(200, "settings.saved");
             } else if ("devices/revoke".equals(p)) {
                 res = panel.auth.revoke(body.optString("id"))

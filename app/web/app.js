@@ -105,6 +105,8 @@ const I18N = {
     "pic.applying": "Applying %s… the TV shows its quick menu for a few seconds",
     "pic.read": "Read styles from TV", "pic.none": "List not read yet",
     "pic.no_menu": "On this TV the picture style is changed with the TV's remote; brightness works here.",
+    "pic.no_menu.nob": "On this TV the picture style is changed with the TV's remote.",
+    "pic.no_bright": "On this TV model the panel cannot change the brightness: use the TV's remote (Settings › Picture).",
     "scene": "Cinema", "scene.desc": "%s + Ambilight", "scene.busy": "Setting up cinema mode…", "scene.ok": "Cinema mode ready",
     lang: "Language", favs: "Apps on the home tab", "styles.show": "Picture styles to show",
     party: "Party mode", "party.name": "Surprise",
@@ -138,7 +140,9 @@ const I18N = {
     "upd.dl": "Downloading… %s%", "upd.verifying": "Checking the download…", "upd.installing": "Installing… the panel comes back by itself in a moment.",
     "upd.restarting": "The TV is installing the update. The panel reloads by itself when it is back.",
     "upd.failed": "The update failed. Nothing was changed.", "upd.done": "Updated to %s",
-    "upd.section": "Updates", "upd.auto": "Automatic update check",
+    "upd.section": "Updates and privacy", "upd.auto": "Automatic update check",
+    "rep.show": "What is sent", "rep.show.text": "This is the report as the TV would send it now (once a day, only while the switch is on). The id is random and changes when you turn the switch off and on.",
+    "rep.name": "Send anonymous report", "rep.desc": "Off by default. Once a day: TV maker and model, Android version, setup step and which suggested apps are off. No names, no IP, nothing you watch. Helps make the panel work on more TVs.",
     "upd.check": "Check now", "upd.off": "Update check is off", "upd.never": "Not checked yet",
     "upd.current": "Up to date (%s) · checked %s", "upd.avail": "%s is available",
   },
@@ -241,6 +245,8 @@ const I18N = {
     "pic.applying": "%s uygulanıyor… TV'de hızlı menü birkaç saniye görünecek",
     "pic.read": "Tarzları TV'den oku", "pic.none": "Liste henüz okunmadı",
     "pic.no_menu": "Bu TV'de görüntü tarzı TV kumandasıyla değiştirilir; parlaklık buradan çalışır.",
+    "pic.no_menu.nob": "Bu TV'de görüntü tarzı TV kumandasıyla değiştirilir.",
+    "pic.no_bright": "Bu TV modelinde parlaklığı panel değiştiremiyor: TV kumandasıyla ayarla (Ayarlar › Görüntü).",
     "scene": "Sinema", "scene.desc": "%s + Ambilight", "scene.busy": "Sinema modu hazırlanıyor…", "scene.ok": "Sinema modu hazır",
     lang: "Dil", favs: "Ana sekmedeki uygulamalar", "styles.show": "Gösterilecek görüntü tarzları",
     party: "Sürpriz modu", "party.name": "Sürpriz",
@@ -274,7 +280,9 @@ const I18N = {
     "upd.dl": "İndiriliyor, yüzde %s", "upd.verifying": "İndirilen dosya doğrulanıyor…", "upd.installing": "Kuruluyor… panel birazdan kendiliğinden geri gelir.",
     "upd.restarting": "TV güncellemeyi kuruyor. Panel geri gelince sayfa kendiliğinden yenilenir.",
     "upd.failed": "Güncelleme başarısız oldu. Hiçbir şey değişmedi.", "upd.done": "%s sürümüne güncellendi",
-    "upd.section": "Güncellemeler", "upd.auto": "Otomatik güncelleme kontrolü",
+    "upd.section": "Güncellemeler ve gizlilik", "upd.auto": "Otomatik güncelleme kontrolü",
+    "rep.show": "Ne gönderiliyor", "rep.show.text": "TV'nin şu an göndereceği rapor tam olarak bu (günde bir kez, yalnızca anahtar açıkken). Kimlik rastgeledir; anahtarı kapatıp açınca değişir.",
+    "rep.name": "Anonim rapor gönder", "rep.desc": "Varsayılan kapalı. Günde bir kez: TV markası ve modeli, Android sürümü, kurulum adımı ve önerilen uygulamalardan hangilerinin kapalı olduğu. İsim, IP ya da izlediğin hiçbir şey gitmez. Panelin daha çok TV'de çalışmasına yardım eder.",
     "upd.check": "Şimdi denetle", "upd.off": "Güncelleme denetimi kapalı", "upd.never": "Henüz denetlenmedi",
     "upd.current": "Güncel (%s) · son denetim %s", "upd.avail": "%s hazır",
   },
@@ -1117,7 +1125,7 @@ function renderPicture(p) {
   $("picNow").textContent = "";
   if (p.menu === false) {
     $("picNow").append("—");
-    $("picNow").appendChild(el("small", "", t("pic.no_menu")));
+    $("picNow").appendChild(el("small", "", t(p.brightness_ok === false ? "pic.no_menu.nob" : "pic.no_menu")));
   } else if (!all.length) {
     $("picNow").append("—");
     $("picNow").appendChild(el("small", "", t("pic.none")));
@@ -1139,6 +1147,9 @@ function renderPicture(p) {
     const n = box.children.length, rest = n % 3;
     if (rest) box.lastChild.style.gridColumn = "span " + (4 - rest);
   }
+  // false: paired, but this model does not let the panel read or change the backlight.
+  $("brightBox").hidden = p.brightness_ok === false;
+  $("brightNo").hidden = p.brightness_ok !== false;
   if (p.brightness !== null && p.brightness !== undefined && !$("bright").matches(":active")) {
     $("bright").value = p.brightness;
     paintBright();
@@ -1297,6 +1308,7 @@ async function loadSettings() {
     renderDevices(settings.devices || []);
     $("partyTog").classList.toggle("on", !!settings.partyMode);
     $("updTog").classList.toggle("on", settings.updateCheck !== false);
+    $("repTog").classList.toggle("on", !!settings.report);
   } catch (e) {}
   if (!allApps.length) await loadApps();
   renderFavList();
@@ -1693,6 +1705,17 @@ $("updTog").addEventListener("click", async () => {
   $("updTog").classList.toggle("on", on);
   await saveSettings({ updateCheck: on });
   loadUpdate();
+});
+$("repShow").addEventListener("click", e => busy(e.currentTarget, async () => {
+  const r = await api("/api/report");
+  if (!r.id) delete r.id;  // switch off: no id exists yet
+  $("repJson").textContent = JSON.stringify(r, null, 2);
+  showSheet("repSheet");
+}));
+$("repTog").addEventListener("click", async () => {
+  const on = !$("repTog").classList.contains("on");
+  $("repTog").classList.toggle("on", on);
+  await saveSettings({ report: on });
 });
 $("updCheck").addEventListener("click", e => busy(e.currentTarget, async () => {
   toast((await api("/api/update/check", "POST")).msg);

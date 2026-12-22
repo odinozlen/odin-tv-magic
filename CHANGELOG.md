@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.6
+
+- **Anonymous report, off by default.** *Settings › Updates and privacy › Send anonymous report* sends, at most
+  once a day, the TV's maker, model and Android version, the setup step, whether ADB works and which packages
+  from the panel's lists are turned off, to help support more TVs. No names, no IP, no usage; README lists
+  every field. Off means no request.
+- **Brightness** on Philips models where the panel cannot read the backlight setting: the slider is hidden and
+  the Picture tab says to use the TV's remote, instead of a slider that does nothing.
+
 ## 1.0.5
 
 Setup on the phone, and fixes from user reports.

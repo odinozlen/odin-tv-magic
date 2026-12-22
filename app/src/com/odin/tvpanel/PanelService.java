@@ -60,6 +60,7 @@ public final class PanelService extends Service {
                     p.log("panel started " + Panel.VERSION + ", port " + port);
                     p.startWatchdog();
                     p.updater.start();
+                    p.reporter.start();
                     warmUp(p);
                     http.run();
                 } catch (Exception e) {

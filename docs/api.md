@@ -35,8 +35,9 @@ A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, ret
 | POST | /api/key/{del,enter} | | |
 | GET/POST | /api/volume | `{value?, muted?}` | |
 | GET | /api/screenshot | | JPEG |
-| GET | /api/settings | | party mode, `updateCheck`, hidden styles, paired phones |
-| POST | /api/settings | `{partyMode?, updateCheck?, hiddenStyles?, favorites?}` | `updateCheck: false` stops all requests to GitHub |
+| GET | /api/report | | exactly what the anonymous report would send now (`id` is empty while the switch is off) |
+| GET | /api/settings | | party mode, `updateCheck`, `report`, hidden styles, paired phones |
+| POST | /api/settings | `{partyMode?, updateCheck?, report?, hiddenStyles?, favorites?}` | `updateCheck: false` stops all requests to GitHub; `report: true` turns on the anonymous daily report (README, *Anonymous report*), `false` stops it and deletes its random id |
 | GET | /api/update | | `{enabled, current, latest, available, notes_url, checked, state, percent, error?}`; `state`: idle, downloading, verifying, installing, error |
 | POST | /api/update/check | | ask GitHub now (otherwise at most once a day); 409 when the check is off |
 | POST | /api/update/install | | download, verify (SHA-256 file + same signing certificate + newer version) and install over ADB; 409 without ADB (`msg` explains the Downloader route), without a checksum file or when nothing is newer. The app restarts; poll `/api/hello` until `version` changes |

@@ -55,6 +55,7 @@ final class Panel {
     final Debloat debloat;
     final Addons addons;
     final Updater updater;
+    final Reporter reporter;
     final Picture picture;
     final Surprise surprise;
     final boolean philips;
@@ -75,6 +76,7 @@ final class Panel {
         this.debloat = new Debloat(ctx, this);
         this.addons = new Addons(ctx, this);
         this.updater = new Updater(ctx, this, dir);
+        this.reporter = new Reporter(ctx, this);
         this.log = new File(dir, "panel.log");
         this.philips = detectPhilips();
         this.picture = new Picture(this, new TvUi(adb), dir);
