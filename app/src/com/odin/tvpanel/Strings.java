@@ -18,38 +18,51 @@ final class Strings {
     static {
         // generic
         put("ok", "Done", "Tamam");
-        put("error", "Something went wrong: %s", "Bir şeyler ters gitti: %s");
+        put("internal", "Something went wrong on the TV. Try again.", "TV'de bir şeyler ters gitti. Tekrar dene.");
         put("not_found", "Not found", "Bulunamadı");
         put("bad_request", "Invalid request", "Geçersiz istek");
         put("too_large", "Request too large", "İstek çok büyük");
+        put("storage", "The TV's storage is full or cannot be written. Free some space and try again.",
+                "TV'nin depolama alanı dolu ya da yazılamıyor. Biraz yer açıp tekrar dene.");
         put("forbidden_host", "Open the panel with the TV's IP address", "Paneli TV'nin IP adresiyle aç");
 
         // auth / pairing of phones
         put("auth.required", "This phone is not paired. Open Odin TV Magic on the TV and scan the QR code.",
                 "Bu telefon eşleşmemiş. TV'de Odin TV Magic'i açıp karekodu okut.");
-        put("auth.locked", "Too many failed attempts. Try again in %d min.", "Çok fazla hatalı deneme. %d dk sonra tekrar dene.");
         put("auth.clock", "Clock mismatch, retrying", "Saat farkı, tekrar deneniyor");
         put("pair.ok", "Paired", "Eşleşti");
         put("pair.bad_code", "Wrong or expired code. Open Odin TV Magic on the TV for a new one.",
                 "Kod yanlış ya da süresi doldu. TV'de Odin TV Magic'i açınca yeni kod çıkar.");
+        put("pair.wait", "Wait a second and try again", "Bir saniye bekleyip tekrar dene");
+        put("pair.blocked", "Too many wrong codes from this phone. Close and reopen Odin TV Magic on the TV for a new code.",
+                "Bu telefondan çok fazla yanlış kod girildi. Yeni kod için TV'de Odin TV Magic'i kapatıp tekrar aç.");
+        put("pair.locked", "Too many wrong codes were tried. The TV shows a new code in 10 minutes.",
+                "Çok fazla yanlış kod denendi. TV 10 dakika sonra yeni bir kod gösterir.");
+        put("pair.reload", "The TV app was updated. Reload this page.", "TV'deki uygulama güncellendi. Bu sayfayı yenile.");
         put("device.revoked", "Phone removed", "Telefon kaldırıldı");
 
         // adb
         put("adb.not_connected", "Not connected yet", "Henüz bağlanılmadı");
+        put("adb.timeout", "The TV did not answer in time. Try again.", "TV zamanında yanıt vermedi. Tekrar dene.");
         put("adb.connected", "Connected", "Bağlı");
         put("adb.waiting_approval", "Approve \"Allow debugging?\" on the TV", "TV'de \"Hata ayıklamaya izin verilsin mi?\" kutusunu onayla");
         put("adb.not_approved", "Debugging was not approved on the TV. Use \"Check again\" to show the prompt again.",
                 "TV'de hata ayıklama onaylanmadı. Pencereyi tekrar göstermek için \"Tekrar kontrol et\"e bas.");
-        put("tv.burned", "Too many wrong codes were tried. Close and reopen this screen for a new code.",
-                "Çok fazla yanlış kod denendi. Yeni kod için bu ekranı kapatıp tekrar aç.");
+        put("tv.update", "Update %s is available: open the panel on your phone and tap Update.",
+                "%s güncellemesi hazır: telefondaki panelde Güncelle'ye dokun.");
+        put("tv.locked", "Too many wrong codes were tried. A new code appears here in 10 minutes.",
+                "Çok fazla yanlış kod denendi. Yeni kod 10 dakika sonra burada görünür.");
         put("tv.forget_confirm", "Remove every paired phone? They will need to scan the QR code again.",
                 "Eşleşmiş bütün telefonlar kaldırılsın mı? Tekrar karekodu okutmaları gerekir.");
         put("tv.cancel", "Cancel", "Vazgeç");
-        put("adb.rejected", "The TV rejected the debugging key", "TV hata ayıklama anahtarını reddetti");
+        put("adb.rejected", "The TV refused the connection. Turn USB debugging off and on in Developer options, then tap \"Check again\".",
+                "TV bağlantıyı reddetti. Geliştirici seçeneklerinde USB hata ayıklamayı kapatıp aç, sonra \"Tekrar kontrol et\"e dokun.");
         put("adb.refused", "ADB is off. Turn on network/wireless debugging (see setup).",
                 "ADB kapalı. Ağ ya da kablosuz hata ayıklamayı aç (kuruluma bak).");
-        put("adb.wireless_off", "Wireless debugging is off", "Kablosuz hata ayıklama kapalı");
-        put("adb.failed", "Could not connect to ADB", "ADB'ye bağlanılamadı");
+        put("adb.wireless_off", "Wireless debugging is off. Turn it on in the TV's Developer options.",
+                "Kablosuz hata ayıklama kapalı. TV'nin Geliştirici seçeneklerinden aç.");
+        put("adb.failed", "Could not connect to the TV's ADB. Tap \"Check again\".",
+                "TV'nin ADB'sine bağlanılamadı. \"Tekrar kontrol et\"e dokun.");
         put("debloat.not_allowed", "Only apps from the suggestion list can be turned off here.",
                 "Buradan yalnızca öneri listesindeki uygulamalar kapatılabilir.");
         put("adb.paired", "Paired with wireless debugging", "Kablosuz hata ayıklama ile eşleşti");
@@ -60,7 +73,8 @@ final class Strings {
         put("pair.failed", "Pairing failed, try again", "Eşleştirme başarısız, tekrar dene");
         put("pair.no_port", "Pairing port not found. Keep the \"Pair device with pairing code\" window open on the TV.",
                 "Eşleştirme portu bulunamadı. TV'de \"Eşleştirme koduyla cihaz eşle\" penceresini açık tut.");
-        put("mdns.not_found", "Wireless debugging port not found", "Kablosuz hata ayıklama portu bulunamadı");
+        put("mdns.not_found", "The TV's wireless debugging was not found. Check in Developer options that it is on.",
+                "TV'nin kablosuz hata ayıklaması bulunamadı. Geliştirici seçeneklerinde açık olduğunu kontrol et.");
 
         // actions
         put("act.home", "Home", "Ana ekran");
@@ -71,7 +85,6 @@ final class Strings {
         put("launch.unknown", "App not installed", "Uygulama yüklü değil");
         put("source.ok", "Switching to %s", "%s açılıyor");
         put("source.unknown", "Unknown input", "Bilinmeyen giriş");
-        put("clean.ok", "+%d MB freed", "+%d MB boşaldı");
         put("clean.nothing", "Nothing was waiting in the background. Memory is fine as it is", "Arkada bekleyen uygulama yoktu. Bellek zaten iyi durumda");
         put("clean.closed", "+%d MB freed · closed %s", "+%d MB boşaldı · kapatılanlar: %s");
 
@@ -82,21 +95,23 @@ final class Strings {
         put("kb.sent", "Sent", "Gönderildi");
         put("kb.ascii_only", "Sent (special characters need the Philips pairing)", "Gönderildi (özel karakterler için Philips eşleştirmesi gerekir)");
         put("vol.muted", "Muted", "Ses kapalı");
-        put("vol.up", "Volume up", "Ses açıldı");
-        put("vol.down", "Volume down", "Ses kısıldı");
+        put("vol.up", "Volume up", "Ses artırıldı");
+        put("vol.down", "Volume down", "Ses azaltıldı");
         put("vol.set", "Volume %d", "Ses %d");
         put("vol.unavailable", "This TV does not report its volume; use the − and + buttons.", "Bu TV ses seviyesini bildirmiyor; − ve + düğmelerini kullan.");
 
         // screenshot
         put("shot.protected", "Protected content (e.g. Netflix) is on screen; the TV returns no image",
                 "Ekranda korumalı içerik var (Netflix gibi); TV görüntü vermiyor");
-        put("shot.decode", "Could not decode the screenshot", "Ekran görüntüsü çözülemedi");
+        put("shot.decode", "Could not read the picture from the TV. Try again.",
+                "TV'den görüntü alınamadı. Tekrar dene.");
 
         // Philips
         put("philips.not_paired", "Pair with the Philips TV first", "Önce Philips TV ile eşleştir");
         put("philips.pin", "Enter the PIN shown on the TV", "TV ekranındaki PIN'i gir");
         put("philips.paired", "Philips features connected", "Philips özellikleri bağlandı");
-        put("philips.pin_wrong", "PIN not accepted", "PIN kabul edilmedi");
+        put("philips.pin_wrong", "The TV did not accept this PIN. Check the PIN on the TV and enter it again.",
+                "TV bu PIN'i kabul etmedi. TV'deki PIN'e bakıp tekrar gir.");
         put("philips.unsupported", "Only available on Philips Android TVs", "Yalnızca Philips Android TV'lerde var");
         put("philips.unreachable", "This TV's Philips interface (JointSpace) does not answer, so Ambilight and picture can only be set with the TV's remote.",
                 "Bu TV'nin Philips arayüzü (JointSpace) yanıt vermiyor; Ambilight ve görüntü yalnızca TV kumandasıyla ayarlanabilir.");
@@ -113,11 +128,14 @@ final class Strings {
         put("pic.style", "Picture style: %s", "Görüntü tarzı: %s");
         put("pic.style_missing", "\"%s\" is not available for the current content, list updated",
                 "Şu anki içerikte \"%s\" yok, liste güncellendi");
-        put("pic.style_failed", "Could not change the picture style", "Görüntü tarzı değiştirilemedi");
-        put("pic.menu_failed", "Could not open the quick menu", "Hızlı menü açılamadı");
+        put("pic.style_failed", "Could not change the picture style. Try again, or use the TV's remote.",
+                "Görüntü tarzı değiştirilemedi. Tekrar dene ya da TV kumandasını kullan.");
+        put("pic.menu_failed", "The TV's quick menu did not open. Try again, or use the TV's remote.",
+                "TV'nin hızlı menüsü açılmadı. Tekrar dene ya da TV kumandasını kullan.");
         put("pic.menu_missing", "This TV has no quick menu the panel can open, so picture styles are changed with the TV's remote. Brightness works.",
                 "Bu TV'de panelin açabileceği bir hızlı menü yok; görüntü tarzı TV kumandasıyla değiştirilir. Parlaklık çalışır.");
-        put("pic.list_failed", "Could not read the picture styles", "Görüntü tarzları okunamadı");
+        put("pic.list_failed", "Could not read the picture styles. Try again, or use the TV's remote.",
+                "Görüntü tarzları okunamadı. Tekrar dene ya da TV kumandasını kullan.");
         put("pic.brightness", "Brightness %d", "Parlaklık %d");
         put("pic.brightness_denied", "The TV did not accept the brightness change (now %d)",
                 "TV parlaklık değişikliğini kabul etmedi (şu an %d)");
@@ -144,7 +162,8 @@ final class Strings {
         put("addon.installed", "Already installed", "Zaten yüklü");
         put("addon.busy", "Installation is already running", "Kurulum zaten sürüyor");
         put("addon.started", "Downloading…", "İndiriliyor…");
-        put("addon.failed", "Installation failed", "Kurulum başarısız oldu");
+        put("addon.failed", "Installation failed. Check the TV's free space and internet connection, then try again.",
+                "Kurulum başarısız oldu. TV'nin boş alanını ve internet bağlantısını kontrol edip tekrar dene.");
         put("addon.verify", "The download did not match the expected file; nothing was installed",
                 "İndirilen dosya beklenenle eşleşmedi; hiçbir şey kurulmadı");
         put("airplay.started", "AirPlay is on: the TV now appears on iPhone, iPad and Mac",
@@ -158,6 +177,7 @@ final class Strings {
                 "1 uygulama kapatıldı. Kaynakları, sesi ve kumandayı bir dene.");
         put("debloat.disabled", "%d apps turned off. Check inputs, sound and the remote.",
                 "%d uygulama kapatıldı. Kaynakları, sesi ve kumandayı bir dene.");
+        put("debloat.enabled.1", "1 app turned back on", "1 uygulama tekrar açıldı");
         put("debloat.enabled", "%d apps turned back on", "%d uygulama tekrar açıldı");
         put("settings.saved", "Saved", "Kaydedildi");
 
@@ -181,8 +201,6 @@ final class Strings {
         put("update.failed", "The TV did not install the update. Nothing was changed.", "TV güncellemeyi kurmadı. Hiçbir şey değişmedi.");
         put("update.needs_adb", "Updating from the panel needs the setup on the TV. Without it: open Downloader on the TV and type odinozlen.com/tv.",
                 "Panelden güncellemek için TV'deki kurulum gerekir. Kurulum olmadan: TV'de Downloader'ı açıp odinozlen.com/tv yaz.");
-        put("tv.update", "Update %s is available: open the panel on your phone and tap Update.",
-                "%s güncellemesi hazır: telefondaki panelde Güncelle'ye dokun.");
 
         // TV screen (MainActivity)
         put("tv.title", "Odin TV Magic", "Odin TV Magic");
@@ -202,8 +220,6 @@ final class Strings {
         put("tv.code", "Pairing code", "Eşleştirme kodu");
         put("tv.code_valid", "valid while this screen is open", "bu ekran açıkken geçerli");
         put("tv.adb", "ADB: %s", "ADB: %s");
-        put("tv.approve_hint", "(not visible? press Back once; still nothing: turn USB debugging off and on again)",
-                "(görünmüyorsa bir kez Geri'ye bas; yine çıkmazsa USB hata ayıklamayı kapatıp tekrar aç)");
         put("tv.philips", "Philips features: %s", "Philips özellikleri: %s");
         put("tv.philips_on", "connected", "bağlı");
         put("tv.philips_off", "not paired (pair from the panel)", "eşleşmedi (panelden eşleştir)");

@@ -11,8 +11,8 @@ import java.security.SecureRandom;
  * "Wireless debugging" pairing uses. Written from the BoringSSL source; plain
  * BigInteger arithmetic is fine here because pairing runs once.
  *
- * Not constant time. The secret is a one-time 6-digit pairing code that is
- * useless after pairing, and this code runs on the TV itself.
+ * Not constant time, and the difference can be measured from outside: whoever answers a peer
+ * with this must count every started exchange as a guess (Auth does; adbd does it on its side).
  */
 final class Spake2 {
     static final int ALICE = 0, BOB = 1;

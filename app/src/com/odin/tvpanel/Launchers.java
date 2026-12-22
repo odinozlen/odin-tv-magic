@@ -22,7 +22,8 @@ import java.util.regex.Pattern;
  *  - the stock Android TV launcher (com.google.android.tvlauncher) is disabled only when the TV
  *    ignores the choice (Philips gives it priority); this is recorded and undone by "restore",
  *  - the Google TV home (launcherx) is NEVER disabled: on some devices that requires a factory reset,
- *  - every change is verified by resolving HOME again; on failure the previous state is restored.
+ *  - every change is verified by resolving HOME again; on failure the previous state is restored,
+ *  - when the chosen launcher is removed or turned off later, the stock one comes back (ensureHome).
  */
 final class Launchers {
     static final String ATV_STOCK = "com.google.android.tvlauncher";
@@ -133,7 +134,7 @@ final class Launchers {
                 .put("changed", !isStock(Panel.pkgOf(cur)) || (isInstalled(ATV_STOCK) && !isEnabled(ATV_STOCK)));
     }
 
-    Panel.Result set(String component) throws Exception {
+    synchronized Panel.Result set(String component) throws Exception {
         String before = current();
         Home target = null;
         for (Home h : installed(Panel.pkgOf(before))) if (h.component.equals(component)) target = h;
@@ -180,8 +181,22 @@ final class Launchers {
         return new Panel.Result(200, "home.ok", target.label);
     }
 
+    /**
+     * The TV must never be left without a home screen: with the stock launcher off, removing the chosen one
+     * leaves only Android's empty fallback. Called when an app is removed or turned off, and now and then.
+     */
+    synchronized void ensureHome() throws Exception {
+        if (!isInstalled(ATV_STOCK) || isEnabled(ATV_STOCK) || isInstalled(GTV_STOCK)) return;
+        for (Home h : installed("")) {
+            if (!h.pkg.equals(ATV_STOCK) && isEnabled(h.pkg)) return;
+        }
+        p.adb.shell("pm enable " + ATV_STOCK);
+        p.settings.setLauncherState(new JSONObject());
+        p.log("no home screen left: stock launcher turned on again");
+    }
+
     /** Back to the TV's factory home screen: turn the stock launcher on again and make it the default. */
-    Panel.Result restore() throws Exception {
+    synchronized Panel.Result restore() throws Exception {
         String stockPkg = isInstalled(GTV_STOCK) ? GTV_STOCK : isInstalled(ATV_STOCK) ? ATV_STOCK : null;
         if (stockPkg != null && !isEnabled(stockPkg)) p.adb.shell("pm enable " + stockPkg);
         String target = null;

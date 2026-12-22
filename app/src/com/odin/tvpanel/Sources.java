@@ -125,6 +125,7 @@ final class Sources {
                 else if (t.startsWith("sessionToken: ") && t.substring(14).trim().equals(token)) return tileFor(inputId);
             }
         } catch (Exception ignored) {
+            // unknown: no input is highlighted
         }
         return null;
     }
@@ -181,6 +182,7 @@ final class Sources {
             int id = r.getIdentifier("MAIN_LABEL_WATCH_TV_LOCAL", "string", "org.droidtv.playtv");
             if (id != 0) return r.getString(id);
         } catch (Exception ignored) {
+            // not a Philips TV: the plain name below
         }
         return "TV";
     }

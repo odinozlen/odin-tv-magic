@@ -21,6 +21,7 @@ else echo "adb not found. Install Android platform-tools or run scripts/setup-to
 
 cmd="${1:-}"; ip="${2:-}"
 [ -n "$cmd" ] && [ -n "$ip" ] || { sed -n '2,15p' "$0"; exit 1; }
+case "$ip" in -*|*..*|*[!A-Za-z0-9.:_-]*) echo "Not an address: $ip" >&2; exit 1 ;; esac  # it also names a folder in local/
 case "$ip" in *:*) target="$ip" ;; *) target="$ip:5555" ;; esac
 LOCAL="$ROOT/local/$(echo "$ip" | tr ':' '_')"
 mkdir -p "$LOCAL"

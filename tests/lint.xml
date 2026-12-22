@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Lint for scripts/lint.sh. Everything ignored here is on purpose; the reason is next to it. -->
+<lint>
+    <!-- Granted once over ADB, only to switch wireless debugging back on after a restart (manifest). -->
+    <issue id="ProtectedPermissions" severity="ignore" />
+    <!-- Both trust managers are for connections to 127.0.0.1 only: the TV's own adbd and JointSpace use
+         self-signed certificates. Nothing that leaves the TV goes through them. -->
+    <issue id="TrustAllX509TrustManager" severity="ignore" />
+    <issue id="CustomX509TrustManager" severity="ignore" />
+    <!-- KeyInjector runs as the shell user through app_process, outside the app. -->
+    <issue id="PrivateApi" severity="ignore" />
+    <!-- Looks up a label in another app's resources (Philips "Watch TV"). -->
+    <issue id="DiscouragedApi" severity="ignore" />
+    <!-- One panel for the whole process, holding the application context. -->
+    <issue id="StaticFieldLeak" severity="ignore" />
+    <!-- Texts live in Strings.java, in both languages (tests/static_checks.py checks them). -->
+    <issue id="SetTextI18n" severity="ignore" />
+    <!-- 37 needs the local-network permission and a round of tests of its own. -->
+    <issue id="OldTargetApi" severity="ignore" />
+    <issue id="all"><ignore path="**/io/nayuki/**" /></issue>
+</lint>

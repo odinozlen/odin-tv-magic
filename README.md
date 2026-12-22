@@ -4,8 +4,8 @@
 
 **Odin TV Magic turns any phone browser into a fast remote for Android TV and Google TV, frees the TV's
 memory in one tap and switches off the pre-installed bloat. No app on the phone, no root, no cloud;
-the only request outside your home is a daily update check you can turn off, plus an anonymous report only
-if you turn it on.**
+by itself it only asks GitHub once a day for updates, and you can turn that off
+([every request](SECURITY.md#requests-outside-your-network)).**
 
 [Türkçe](README.tr.md)
 
@@ -58,8 +58,9 @@ The phone UI is English or Turkish (follows the phone, switchable).
 
 The app talks to the TV's own debugging bridge (ADB) over loopback, the same way a computer would,
 so it can press keys, open apps and read state without root. On Philips TVs it also uses the TV's
-local JointSpace API. Nothing leaves your network except the update check and, only if you turn it on, the
-anonymous report (both below).
+local JointSpace API. The TV goes outside your network only for the update check, the usage report if you turn
+it on (both below), and downloads you start yourself (an update, the AirPlay receiver):
+[the full list](SECURITY.md#requests-outside-your-network).
 
 ## Install
 
@@ -109,7 +110,7 @@ After a reboot the app starts by itself. On Google TV it switches wireless debug
 
 ## Updates
 
-Once a day the TV asks GitHub for the latest release
+Once a day (every hour while GitHub cannot be reached) the TV asks GitHub for the latest release
 (`https://api.github.com/repos/odinozlen/odin-tv-magic/releases/latest`, with the User-Agent
 `OdinTVMagic/<version>` and nothing else about you or the TV). When there is a newer version the panel shows
 *"1.0.x is ready – Update"* and the TV screen shows a line. Nothing is installed until you tap **Update**.
@@ -123,21 +124,24 @@ by itself after about a minute.
   `odinozlen.com/tv` and install over the old version (settings and paired phones stay). From a computer:
   `adb install -r odin-tv-magic.apk`.
 
-## Anonymous report (off by default)
+## Usage report (off by default)
 
-To make the panel work on more TVs, you can turn on *Settings › Updates and privacy › Send anonymous report*.
+To make the panel work on more TVs, you can turn on *Settings › Updates and privacy › Send usage report*.
 It is **off** until you turn it on. While it is on, the TV sends one small JSON at most once a day to
 `https://odinozlen.com/tv/report` with exactly these fields:
 
-- a random id (made when you turn the switch on, deleted when you turn it off; it is not linked to you),
+- a random id (made when you turn the switch on, deleted when you turn it off). It ties the reports of one TV
+  together, but says nothing about who you are,
 - the app version, the TV's maker, brand, model and Android version, the kind of TV (Android TV / Google TV),
   the TV's language,
 - the setup step and whether the panel's TV connection (ADB) works,
 - which speed-up list was picked and which packages **from the panel's own lists** are turned off,
 - on Philips, whether the panel can read the brightness setting.
 
-No names, no IP address (the server does not store it), no apps you installed, no phones, nothing you watch.
-Reports are deleted after 12 months. What the TV sends is built in
+No names, no apps you installed, no phones, nothing you watch. Your IP address is not written into the
+report; like for any web request, the server's host (Cloudflare) sees it and may keep it for a while in its logs.
+Reports are deleted after 12 months, or earlier if you send me the id from *What is sent* (before you turn the
+switch off). Privacy page: [odinozlen.com/gizlilik](https://odinozlen.com/gizlilik/) (Turkish). What the TV sends is built in
 [`Reporter.java`](app/src/com/odin/tvpanel/Reporter.java); turning the switch off stops it at once.
 
 ## Security
@@ -145,9 +149,14 @@ Reports are deleted after 12 months. What the TV sends is built in
 Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 - **Pairing:** only a phone that saw the TV screen can pair. The 6-digit code is single-use, valid only
-  while the TV screen is open, and burns after 5 wrong tries.
-- **Signed requests:** each paired phone gets a random 256-bit key. Requests are signed with HMAC-SHA256 plus a
-  timestamp and a nonce, so the key never travels over the network and recorded requests cannot be replayed.
+  while the TV screen is open. After 5 wrong tries a phone is locked out until the screen is
+  reopened; after 20 in total nobody can pair for 10 minutes.
+- **Signed requests:** phone and TV work out a 256-bit key from the code (SPAKE2); neither the code nor the key
+  is sent over the network. Requests are signed with it (HMAC-SHA256) plus a timestamp and a nonce, so recorded
+  requests cannot be replayed.
+- **What it does not protect against:** the panel is plain HTTP. Someone who can record your network's traffic can
+  read what the TV answers and what you type with the panel's keyboard (so no passwords there, if in doubt), and an
+  attacker who can change the traffic could change the page itself.
 - **Browser protections:** DNS-rebinding protection (IP-only Host), no CORS, strict Content-Security-Policy.
 - **Keep it at home.** Network/wireless debugging gives every device on your LAN a way to *ask* for control of
   the TV. **Never accept an "Allow debugging?" prompt you did not trigger.** Do not use this on public or
@@ -191,7 +200,7 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 Removing pre-installed apps frees memory and stops tracking. The panel's *Speed up the TV* does this with a
 short reviewed list: the common Android TV one plus the maker's own, picked automatically:
-[Philips](debloat/philips-android11.txt) (tested on a 50PUS8507, with a [keep list](debloat/philips-keep.txt)
+[Philips](debloat/philips-android11.txt) (Android TV 11 only; tested on a 50PUS8507, with a [keep list](debloat/philips-keep.txt)
 of packages that break the TV when disabled), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
 [Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) and [Xiaomi](debloat/xiaomi.txt). The maker lists
 take only what was turned off on several sets in [cleanyourtv](https://github.com/Gathin23/cleanyourtv)'s
@@ -217,6 +226,7 @@ No Android Studio or Gradle needed. Linux or macOS:
 ```bash
 scripts/setup-toolchain.sh   # pinned JDK 17 + Android SDK in .toolchain/ (checksums verified)
 scripts/build.sh             # -> build/odin-tv-magic.apk
+scripts/test.sh              # tests that need no TV (Node 20+)
 ```
 
 `setup-toolchain.sh` asks you to accept Google's Android SDK license. Releases upload two files:
@@ -226,18 +236,22 @@ created in `~/.odin-tv-magic/` (keep it: Android only accepts updates signed wit
 
 ## Compatibility
 
-Every release is run through an end-to-end test (install, ADB approval, phone pairing, security
-checks, apps, remote, volume, screenshot, keyboard, cleanup, launchers, speed-up and undo, port
-fallback, start after reboot) on these systems:
+An end-to-end test runs on emulators before a release: install, ADB approval, phone pairing, security checks,
+apps, remote, volume, screenshot, keyboard, cleanup, launchers, speed-up and undo, port fallback, start after
+reboot. Results for 1.0.7:
 
 | System | Result |
 |---|---|
-| Philips 50PUS8507 (Android TV 11, real TV) | All features, used daily |
-| Android TV 16 (emulator) | 39/39 |
-| Google TV 14 (emulator) | 39/39 |
-| Android TV 13 (emulator) | 39/39 |
-| Android TV 12 (emulator) | 39/39, also when the TV forgets "Always allow" |
-| Android 11, 9 and 8 (system images; no TV images exist for these on Apple silicon) | All panel functions; volume keys not testable without audio hardware |
+| Android TV 12, 13, 14 and 16 (emulator) | every check passes (97–98) |
+| Google TV 12, 13, 14 and 16, also with 16 KB memory pages (emulator) | every check passes (97–98) |
+| Android 11, 9 and 8 (phone images; no TV images exist for these on Apple silicon) | everything but the volume keys, which need audio hardware |
+| Other makers' lists and a stand-in Philips TV (emulator) | 50 of 50 |
+| Philips 50PUS8507 (Android TV 11, real TV) | all features, last checked with 1.0.4 |
+
+When "Allow debugging?" was closed unanswered, Android does not always show it again until *USB debugging* is turned off
+and on; the TV screen and the phone say so. Not covered by emulators: HDMI inputs, Ambilight and
+picture settings, sound over HDMI ARC. If you try the app on another TV, an
+[issue](https://github.com/odinozlen/odin-tv-magic/issues) with the model and what works helps a lot.
 
 Notes:
 

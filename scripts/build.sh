@@ -32,9 +32,14 @@ mkdir -p "$OUT/gen/com/odin/tvpanel" "$OUT/classes" "$OUT/assets/web" "$OUT/asse
 cp "$APP"/web/* "$OUT/assets/web/"
 cp "$ROOT"/debloat/*.txt "$OUT/assets/debloat/"
 # ODIN_UPDATE_TEST_BASE (testing only, never for releases): the update check (and the opt-in report) go to this server
-# (<base>/latest.json, assets under <base>/) instead of GitHub, and plain HTTP is allowed for it.
+# (<base>/latest.json, assets under <base>/) instead of GitHub. Plain HTTP also needs
+# android:usesCleartextTraffic="true" in the manifest of that test copy.
 UPDATE_TEST_BASE="${ODIN_UPDATE_TEST_BASE:-}"
-case "$UPDATE_TEST_BASE" in *'"'*|*'\\'*) echo "bad ODIN_UPDATE_TEST_BASE" >&2; exit 1;; esac
+case "$UPDATE_TEST_BASE" in *\"*|*\\*) echo "bad ODIN_UPDATE_TEST_BASE" >&2; exit 1;; esac
+if [ -n "$UPDATE_TEST_BASE" ] && [ -n "${ODIN_KEYSTORE:-}" ] && [ "${ODIN_TEST_KEY:-0}" != 1 ]; then
+  echo "ODIN_UPDATE_TEST_BASE with ODIN_KEYSTORE: a test build must not get the release key (ODIN_TEST_KEY=1 if it is a test key)." >&2
+  exit 1
+fi
 [ -z "$UPDATE_TEST_BASE" ] || echo "WARNING: test build, updates come from $UPDATE_TEST_BASE (do not release this APK)"
 printf 'package com.odin.tvpanel;\nfinal class BuildInfo {\n    static final String VERSION = "%s";\n    static final String UPDATE_TEST_BASE = "%s";\n    private BuildInfo() { }\n}\n' "$VERSION" "$UPDATE_TEST_BASE" \
   > "$OUT/gen/com/odin/tvpanel/BuildInfo.java"
@@ -46,9 +51,7 @@ echo "[1/6] resources"
 
 echo "[2/6] java"
 find "$APP/src" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
-javac -encoding UTF-8 --release 8 -classpath "$JAR" -Xlint:-options -d "$OUT/classes" @"$OUT/sources.txt" 2>&1 \
-  | grep -v "^Note:" || true
-[ -n "$(find "$OUT/classes" -name 'PanelService.class')" ] || { echo "javac failed" >&2; exit 1; }
+javac -encoding UTF-8 --release 8 -classpath "$JAR" -Xlint:all,-options,-deprecation,-serial -XDsuppressNotes -Werror -d "$OUT/classes" @"$OUT/sources.txt"
 
 echo "[3/6] dex"
 (cd "$OUT/classes" && jar cf ../classes.jar .)
@@ -71,14 +74,15 @@ else
     LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32 > "$KDIR/local.pass"
     chmod 600 "$KDIR/local.pass"
     keytool -genkeypair -keystore "$KS" -alias odintv -keyalg RSA -keysize 3072 -validity 36500 \
-      -storepass "$(cat "$KDIR/local.pass")" -keypass "$(cat "$KDIR/local.pass")" \
+      -storepass:file "$KDIR/local.pass" -keypass:file "$KDIR/local.pass" \
       -dname "CN=Odin TV Magic (local build)" >/dev/null 2>&1
     chmod 600 "$KS"
     echo "Created a personal signing key in $KS (keep it to be able to update)."
   fi
   PASS="$(cat "$KDIR/local.pass")"
 fi
-"$BT/apksigner" sign --ks "$KS" --ks-pass "pass:$PASS" --out "$OUT/odin-tv-magic.apk" "$OUT/aligned.apk"
+# Through the environment: a password on the command line shows up in the process list.
+ODIN_SIGN_PASS="$PASS" "$BT/apksigner" sign --ks "$KS" --ks-pass env:ODIN_SIGN_PASS --out "$OUT/odin-tv-magic.apk" "$OUT/aligned.apk"
 
 echo "[6/6] verify"
 "$BT/apksigner" verify --print-certs "$OUT/odin-tv-magic.apk" | grep -E "Signer #1 certificate (DN|SHA-256)"

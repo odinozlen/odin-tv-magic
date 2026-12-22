@@ -10,7 +10,6 @@ import android.os.SystemClock;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,6 +30,8 @@ final class Addons {
     static final String AIRPLAY = "io.github.jqssun.airplay";
     private static final String AIRPLAY_URL = "https://f-droid.org/repo/io.github.jqssun.airplay_36.apk";
     private static final String AIRPLAY_SHA256 = "b8c7c595ed93f91562feedce92c27800f08f9c84df424f6ac2045e82324cf2a4";
+    /** SHA-256 of its signing certificate; stays the same when the version above changes. */
+    private static final String AIRPLAY_CERT = "64ca1fa39ddf9e0e89c57d73fb681d2a5b35ae20f071771e2eb401b5032ef1a9";
     private static final long AIRPLAY_SIZE = 27_335_496L;
 
     private final Context ctx;
@@ -104,6 +105,12 @@ final class Addons {
      * foreground-service notice. Both are what the user would grant in Settings, given through ADB.
      */
     private void grantPermissions() throws Exception {
+        permissionsChecked = true;
+        // Only for the app this panel installs, not for anything that calls itself by its name.
+        if (!Updater.signers(ctx, AIRPLAY).contains(AIRPLAY_CERT)) {
+            p.log("AirPlay receiver: signed by somebody else, no permissions given");
+            return;
+        }
         if (!p.adb.shell("appops get " + AIRPLAY + " SYSTEM_ALERT_WINDOW").contains(": allow")) {
             p.adb.shell("appops set " + AIRPLAY + " SYSTEM_ALERT_WINDOW allow");
             p.log("AirPlay receiver: allowed to show its screen on connect");
@@ -111,7 +118,6 @@ final class Addons {
         if (Build.VERSION.SDK_INT >= 33) {
             p.adb.shell("pm grant " + AIRPLAY + " android.permission.POST_NOTIFICATIONS 2>/dev/null");
         }
-        permissionsChecked = true;
     }
 
     /** Receivers installed by 1.0.3 or earlier lack the permissions: give them once ADB works. */
@@ -228,25 +234,10 @@ final class Addons {
     }
 
     private void install(File apk) throws Exception {
-        AdbClient.Stream s = p.adb.openStream("exec:cmd package install -S " + apk.length());
-        try {
-            FileInputStream in = new FileInputStream(apk);
-            try {
-                byte[] buf = new byte[32 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) {
-                    byte[] chunk = n == buf.length ? buf : java.util.Arrays.copyOf(buf, n);
-                    s.write(chunk);
-                }
-            } finally {
-                in.close();
-            }
-            String result = s.awaitOutput(120_000);
-            if (!result.contains("Success")) {
-                throw new IOException(result.contains("NO_MATCHING_ABIS") ? "addon.abi" : "addon.failed");
-            }
-        } finally {
-            s.close();
+        String result = p.adb.install(apk, false, 120_000);
+        if (!result.contains("Success")) {
+            p.log("AirPlay install: " + result.trim());
+            throw new IOException(result.contains("NO_MATCHING_ABIS") ? "addon.abi" : "addon.failed");
         }
     }
 }

@@ -4,10 +4,20 @@ The web panel is a thin client over this API. Everything is served by the app on
 
 ## Authentication
 
-Unauthenticated: `GET /`, static files, `GET /api/hello` (returns `{time, version}`), `POST /api/pair`.
+Unauthenticated: `GET /`, static files, `GET /api/hello` (returns `{time, boot, version}`), `POST /api/pair/start`
+and `POST /api/pair/finish`.
 
-`POST /api/pair {"code": "123456", "name": "iPhone Safari"}` → `{id, key}` (key = 32 random bytes,
-base64url). The code is the one shown by the app on the TV.
+Pairing turns the 6-digit code on the TV into a key without sending either. It is SPAKE2 over edwards25519, the
+same as BoringSSL's (`SPAKE2_CTX`), phone = Alice with the name `odintv phone`, TV = Bob with the name `odintv tv`,
+password = the 6 digits in ASCII:
+
+1. `POST /api/pair/start {"msg": <hex, 32 bytes>}` → `{sid, msg}`. Both sides now have the 64-byte key `K`.
+2. `POST /api/pair/finish {"sid", "name", "confirm": hex HMAC-SHA256(K, "odintv pair phone\n" + name)}` →
+   `{id, confirm}`. Check `confirm` = hex HMAC-SHA256(K, `"odintv pair tv\n" + id`) before trusting the TV.
+3. Both keep `key` = HMAC-SHA256(K, `"odintv device key"`).
+
+One start per second and device (429 `pair.wait`); after 5 starts the address gets 429 until the TV screen is
+reopened, after 20 in total everybody does for 10 minutes. A right code does not count. An exchange must finish within a minute and allows one try. `POST /api/pair` (up to 1.0.6) answers 410.
 
 Every other request carries:
 
@@ -17,8 +27,9 @@ message = METHOD "\n" PATH "\n" timestamp "\n" nonce "\n" hex(SHA-256(body))
 ```
 
 `PATH` is the raw request path without query string. Timestamp within ±120 s of the TV clock
-(`/api/hello` gives it); nonce 8–64 chars, single use. Optional `X-Lang: tr|en` for messages.
-A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, retry once).
+(`/api/hello` gives it); nonce = the `boot` value from `/api/hello` + random characters, at most 64 in all, single
+use. `boot` changes whenever the app starts. Optional `X-Lang: tr|en` for messages.
+A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time` and `boot`: take both over and retry once).
 
 ## Endpoints
 
@@ -35,9 +46,9 @@ A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, ret
 | POST | /api/key/{del,enter} | | |
 | GET/POST | /api/volume | `{value?, muted?}` | |
 | GET | /api/screenshot | | JPEG |
-| GET | /api/report | | exactly what the anonymous report would send now (`id` is empty while the switch is off) |
+| GET | /api/report | | exactly what the usage report would send now (`id` is empty while the switch is off) |
 | GET | /api/settings | | party mode, `updateCheck`, `report`, hidden styles, paired phones |
-| POST | /api/settings | `{partyMode?, updateCheck?, report?, hiddenStyles?, favorites?}` | `updateCheck: false` stops all requests to GitHub; `report: true` turns on the anonymous daily report (README, *Anonymous report*), `false` stops it and deletes its random id |
+| POST | /api/settings | `{partyMode?, updateCheck?, report?, hiddenStyles?, favorites?}` | `updateCheck: false` stops all requests to GitHub; `report: true` turns on the daily usage report (README, *Usage report*), `false` stops it and deletes its random id |
 | GET | /api/update | | `{enabled, current, latest, available, notes_url, checked, state, percent, error?}`; `state`: idle, downloading, verifying, installing, error |
 | POST | /api/update/check | | ask GitHub now (otherwise at most once a day); 409 when the check is off |
 | POST | /api/update/install | | download, verify (SHA-256 file + same signing certificate + newer version) and install over ADB; 409 without ADB (`msg` explains the Downloader route), without a checksum file or when nothing is newer. The app restarts; poll `/api/hello` until `version` changes |
@@ -66,11 +77,22 @@ A 401 has `reason: "pair"` (unknown/invalid) or `reason: "clock"` (+ `time`, ret
 | POST | /api/picture/refresh | | re-read the style list |
 | POST | /api/picture/brightness | `{value}` 0–100 | |
 
-Responses: `{ok, msg}` for actions; messages are localized via `X-Lang`.
+Responses: `{ok, msg}` for actions; messages are localized via `X-Lang`. Unexpected errors are a 500 with a general
+`msg`; paired phones also get the technical `detail`.
 
 ## Update check
 
 `GET https://api.github.com/repos/odinozlen/odin-tv-magic/releases/latest` with `User-Agent: OdinTVMagic/<version>`
-and nothing else: at most once a day while `updateCheck` is on, and on `POST /api/update/check`. Only assets
+and nothing else: once a day while `updateCheck` is on (every hour while GitHub cannot be reached), and on `POST /api/update/check`. Only assets
 named `odin-tv-magic.apk` and `odin-tv-magic.apk.sha256` under
 `https://github.com/odinozlen/odin-tv-magic/releases/download/` are used.
+
+## Usage report
+
+`POST https://odinozlen.com/tv/report` with the JSON that `GET /api/report` shows, at most once a day and only while
+`report` is on. README, *Usage report*, says what they mean for the user.
+
+Fields: `id`, `version`, `manufacturer`, `brand`, `model`, `sdk`, `kind`, `lang`, `setup`, `adb`, `philips`, `maker`
+(only when a maker's list was picked), `off`, `brightness` (only on a paired Philips TV). `setup` is one of `dev_off`,
+`adb_off`, `net_off`, `checking`, `approve`, `done`. The server drops values it does not know, so a new field or step
+must be added there first.

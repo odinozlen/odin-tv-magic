@@ -91,6 +91,7 @@ final class MdnsFinder implements AdbClient.PortFinder {
             try {
                 nsd.stopServiceDiscovery(l);
             } catch (RuntimeException ignored) {
+                // it had not started, or stopped by itself
             }
         }
         throw new IOException("mdns.not_found");
@@ -117,6 +118,7 @@ final class MdnsFinder implements AdbClient.PortFinder {
                 }
             }
         } catch (Exception ignored) {
+            // no addresses: the caller tries the others
         }
         return out;
     }

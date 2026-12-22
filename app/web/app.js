@@ -8,13 +8,14 @@ const AUTHOR = { name: "Odin Enes Özlen", handle: "odinozlen", email: "hi@odino
 const I18N = {
   en: {
     connecting: "connecting…", online: "online", offline: "unreachable", restarting: "restarting", sleeping: "asleep",
+    "a.close": "Close", "a.voldown": "Volume down", "a.volup": "Volume up", "a.mute": "Mute", "a.playpause": "Play or pause", "a.rewind": "Rewind", "a.forward": "Fast forward", "a.dim": "Darker", "a.bright": "Brighter", "a.up": "Up", "a.down": "Down", "a.left": "Left", "a.right": "Right", "a.red": "Red", "a.orange": "Orange", "a.warm": "Warm white", "a.green": "Green", "a.cyan": "Cyan", "a.blue": "Blue", "a.purple": "Purple", "a.pink": "Pink", "a.code": "6-digit code", "a.pin": "PIN shown on the TV",
     "now": "Now: ", "tv.off": "TV is off or not on this network", home_screen: "Home screen",
     "setup.title": "Finish the setup",
     "setup.basic": "Volume and play/pause already work. For the remote, apps, cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
     "setup.basic.ph": "The remote, volume, apps and Ambilight already work. For cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
     "needs.setup": "Needs the setup: Home tab › Finish the setup",
     "basic.remote": "The other remote keys need the setup: Home tab › Finish the setup.",
-    "setup.wireless": "Option B · Wireless debugging (if Option A does not connect)",
+    "setup.wireless": "Connect with wireless debugging",
     "setup.pair": "Pair", "setup.retry": "Check again",
     "wz.step": "Step %s of 3", "wz.open": "Open this screen on the TV", "wz.open.prompt": "Show the window again on the TV",
     "wz.tv_closed": "First bring Odin TV Magic back on the TV (Back on the remote, or open it from the apps), then tap the button.",
@@ -35,13 +36,13 @@ const I18N = {
     "wz.p.dev.android_tv": "Settings › Device Preferences › Developer options", "wz.p.dev.google_tv": "Settings › System › Developer options",
     "wz.p.dev.fire_tv": "Settings › My Fire TV › Developer options",
     "wz.done": "Setup done: everything is unlocked",
-    uptime: "TV on for", free: "%s MB free of %s MB", used: "used", logger: "Philips logger",
+    uptime: "TV on for", free: "%s MB free of %s MB", logger: "Philips logger",
     clean: "Free up memory", "fl.val": "%s / 500", "ram.title": "Memory",
     "vol.ext": "TV / soundbar", "np.home": "Home", "np.label": "On screen now", "pad.buttons": "Buttons", "pad.touch": "Touchpad", "tpad.hint": "Swipe to move · tap for OK",
     "favs.lead": "Drag ≡ to change the order.", "favs.more": "More apps", "favs.none": "No apps on the home tab yet.",
     "ob.skipall": "Skip", "ob.next": "Continue", "ob.later": "Not now", "ob.done": "Start",
     "ob.tv.title": "Unlock everything", "ob.tv.text": "Three switches on the TV, about a minute with the remote. Follow the steps here; you can also do it later.",
-   
+
     "ob.ph.title": "Ambilight and Philips features", "ob.ph.text": "Ambilight, picture style, brightness and an instant remote need a one-time pairing. Tap the button: the TV shows a 4-digit PIN, type it here.",
     "ob.home.title": "Add the remote to your phone", "ob.home.why": "Next time it opens with one tap, full screen like an app, no QR code needed.",
     "ob.apps.title": "Your apps", "ob.apps.text": "Tap the apps you want on the home tab.",
@@ -49,8 +50,8 @@ const I18N = {
     "src.home": "TV home", "src.home.sub": "Back to apps", "src.home.ok": "Home screen",
     "src.tv.sub": "Live TV", "clean.hint": "Closes apps waiting in the background. What is on screen keeps playing.",
     "src.back": "\"TV home\" takes you back",
-    "a2hs.title": "Add the remote to your phone", "a2hs.why": "Next time it opens with one tap, full screen like an app, no QR code needed.",
-    "a2hs.ios": "<li>In Safari, tap <b>Share</b> <span class=\"ios-share\"></span> (bottom of the screen).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>",
+
+    "a2hs.inapp": "You opened this inside another app, which may forget the pairing. Open <b>http://%s</b> in your phone's own browser (Safari or Chrome) and pair there.", "a2hs.ios": "<li>In Safari, tap <b>Share</b> <span class=\"ios-share\"></span> (bottom of the screen).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>",
     "a2hs.android": "<li>In Chrome, tap <b>⋮</b> (top right).</li><li>Choose <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li>",
     "desk.title": "This panel is made for your phone",
     "desk.text": "Odin TV Magic is a TV remote and settings panel <b>for your phone</b>. The computer was only needed to install it.",
@@ -58,7 +59,7 @@ const I18N = {
     "desk.s2": "Scan the QR code on the TV with your <b>phone camera</b>.",
     "desk.s3": "On the phone, add it to the home screen: it then opens like an app.",
     "desk.anyway": "Continue on this computer anyway",
-    "a2hs.ok": "Got it",
+
     "made.by": "Made by %s",
     "upgrade.title": "Upgrade your TV", "upgrade.sub": "Add features your TV doesn't have.",
     "speed.lead": "Pre-installed apps you never open still run in the background and use memory.",
@@ -66,7 +67,7 @@ const I18N = {
     "airplay.builtin": "Built into this TV", "airplay.add": "Add",
     "home.atv": "Android TV home (original)", "home.gtv": "Google TV home (original)",
     "home.note": "On some TVs (e.g. Philips) the original home screen is turned off so your choice sticks. \"Restore\" turns it back on.",
-    "speed.title": "Speed up your TV", "speed.sub": "Turn off pre-installed apps you don't use",
+    "speed.title": "Speed up your TV", 
     "speed.intro": "Turn off pre-installed apps you don't use. Nothing is deleted: you can turn every app back on here.",
     "speed.go": "Turn off selected", "speed.go.n": "Turn off %s apps", "speed.go.1": "Turn off 1 app", "speed.off": "Turned off", "speed.on": "Turn on",
     "speed.none": "Nothing left to suggest.", "speed.confirm.1": "Turn off 1 app? Afterwards check inputs, sound and the remote. You can turn it back on here.", "speed.confirm": "Turn off %s apps? Afterwards check inputs, sound and the remote. You can turn them back on here.",
@@ -76,12 +77,12 @@ const I18N = {
     "g.telemetry": "Tracking & logging", "g.ads": "Ads & promotions", "g.unused": "Rarely used", "g.online": "Philips online services",
     "g.regional": "Pre-installed regional apps", "g.preinstalled": "Pre-installed apps", "g.launcher": "Old home screen parts",
     "look.title": "Change your TV's look", "look.sub": "Switch to a clean home screen without ads and recommendations.",
-    "home.install": "Install", "launcher.projectivy": "Customizable, fast, no ads. Most popular choice.",
-    "launcher.flauncher": "Open source, minimal and free.",
-    addons: "Extras", "airplay.desc": "Show your iPhone, iPad or Mac screen on the TV. ~%s MB.",
+    "home.install": "Install", 
+
+    "airplay.desc": "Show your iPhone, iPad or Mac screen on the TV. ~%s MB.",
     "airplay.title": "AirPlay (screen mirroring)",
-    "airplay.installed": "Installed", "airplay.dl": "Downloading %s%", "airplay.installing": "Installing…", "airplay.open": "Open",
-    "airplay.starting": "Starting…", "airplay.on": "On", "airplay.start": "Turn on",
+    "airplay.dl": "Downloading %s%", "airplay.installing": "Installing…", 
+    "airplay.starting": "Starting…", "airplay.start": "Turn on",
     "ap.ready": "On · ready to connect", "ap.mirroring": "Connected · a device is showing its screen",
     "ap.off": "Off · iPhones cannot see the TV", "ap.missing": "Not installed", "ap.busy": "Being set up…",
     "ap.what": "Shows your iPhone, iPad or Mac screen on the TV, or plays a video from it on the TV.",
@@ -91,7 +92,7 @@ const I18N = {
     "ap.off.why": "Turn it on and the TV shows up on iPhones again.",
     apps: "Apps", sources: "Sources", tools: "Tools", keyboard: "Keyboard", screen: "Screen", sleep: "Sleep", restart: "Restart",
     "no.apps": "No apps selected. Pick some in Settings.",
-    volume: "Volume", muted: "Muted", "pad.hint": "Tap, swipe or hold", back: "Back", home: "Home", menu: "Menu", type: "Type with keyboard",
+    volume: "Volume", muted: "Muted", "pad.hint": "Tap, swipe or hold", back: "Back", home: "Home", menu: "Menu", 
     "philips.title": "Pair once for Ambilight",
     "philips.intro": "Ambilight, picture style, brightness and an instant remote need a one-time pairing with the TV: tap the button, the TV shows a 4-digit PIN, type it here.",
     "philips.unreachable": "This TV's Philips interface (JointSpace) does not answer, so Ambilight and picture can only be set with the TV's remote.",
@@ -115,7 +116,7 @@ const I18N = {
     "party.msg": "This TV is under Odin's control 😎", "party.label": "> SURPRISE_", "party.running": "> RUNNING… STOP", "party.stop": "tap to put everything back",
     "party.go": "START", "party.started": "Show started", "party.stopped": "Back to normal",
     phones: "Paired phones", "this.phone": "this phone", remove: "Remove", adb: "TV connection",
-    "adb.via": "Status: %s · transport: %s", about: "About",
+    "adb.via": "Status: %s", "adb.via.classic": "through network debugging", "adb.via.tls": "through wireless debugging", about: "About",
     security: "Only phones paired on the TV screen can use the panel. Requests are signed; the key never leaves this phone. Use it only on your home network.",
     unpair: "Unpair this phone", "unpair.confirm": "Unpair this phone? You will need the TV screen to pair again.",
     "tab.home": "Home", "tab.remote": "Remote", "tab.picture": "Picture", "tab.settings": "Settings",
@@ -123,14 +124,14 @@ const I18N = {
     "shot.title": "Screenshot", "shot.hint": "Press and hold the image to save it. Protected content (e.g. Netflix) gives no image.", refresh: "Refresh",
     "pair.title": "Pair this phone",
     "pair.how": "On the TV open <b>Odin TV Magic</b> and scan the QR code with your phone camera, or enter the 6-digit code shown there.",
-    "pair.go": "Pair", "pair.short": "Enter the 6-digit code", "paired": "Paired",
+    "pair.go": "Pair", "pair.short": "Enter the 6-digit code", "pair.old": "This browser is too old to pair. Update it or use another one.", "pair.fake": "The answer did not come from your TV. Check the address on the TV screen and try again.", "paired": "Paired",
     "confirm.reboot": "Restart the TV?", "confirm.sleep": "Put the TV to sleep? The panel is unavailable until the TV is on again.",
     "hours": "%s h %s min", "days": "%s d %s h", "mins": "%s min",
-    "philips.need": "Pair Philips features first (Picture tab)",
+
     "styles.hint": "Hidden styles stay available on the TV remote.",
-    "home.title": "Home screen", "home.stock": "Also turn off the stock launcher",
-    "home.stock.desc": "Needed on some TVs (e.g. Philips) so the Home button opens your choice. \"Restore\" turns it back on.",
-    "home.restore": "Restore original home screen", "home.use": "Use", "home.current": "Current", "home.stockname": "Original",
+
+
+    "launcher.projectivy": "Customizable, fast, no ads. Most popular choice.", "launcher.flauncher": "Open source, minimal and free.", "home.restore": "Restore original home screen", "home.use": "Use", "home.current": "Current", 
     "home.none": "Only the stock home screen is installed. Install Projectivy Launcher or FLauncher from the Play Store, then choose it here.",
     "home.gtvnote": "Google TV: the original home stays on (turning it off can require a factory reset). If the Home button still opens Google TV, enable the \"override\" option inside your launcher's settings.",
     "home.confirm": "Make %s the home screen?", "home.restore.confirm": "Go back to the original home screen?",
@@ -141,20 +142,21 @@ const I18N = {
     "upd.restarting": "The TV is installing the update. The panel reloads by itself when it is back.",
     "upd.failed": "The update failed. Nothing was changed.", "upd.done": "Updated to %s",
     "upd.section": "Updates and privacy", "upd.auto": "Automatic update check",
-    "rep.show": "What is sent", "rep.show.text": "This is the report as the TV would send it now (once a day, only while the switch is on). The id is random and changes when you turn the switch off and on.",
-    "rep.name": "Send anonymous report", "rep.desc": "Off by default. Once a day: TV maker and model, Android version, setup step and which suggested apps are off. No names, no IP, nothing you watch. Helps make the panel work on more TVs.",
+    "rep.show": "What is sent", "rep.show.text": "This is the report as the TV would send it now (at most once a day, only while the switch is on). The id is random and changes when you turn the switch off and on.",
+    "rep.name": "Send usage report", "rep.desc": "Off by default. At most once a day: TV maker and model, Android version, setup step and which suggested apps are off, with a random id for this TV. No names, nothing you watch. Helps make the panel work on more TVs.", "rep.policy": "Privacy (odinozlen.com, Turkish)",
     "upd.check": "Check now", "upd.off": "Update check is off", "upd.never": "Not checked yet",
     "upd.current": "Up to date (%s) · checked %s", "upd.avail": "%s is available",
   },
   tr: {
     connecting: "bağlanıyor…", online: "çevrimiçi", offline: "ulaşılamıyor", restarting: "yeniden başlıyor", sleeping: "uykuda",
+    "a.close": "Kapat", "a.voldown": "Sesi azalt", "a.volup": "Sesi artır", "a.mute": "Sessiz", "a.playpause": "Oynat ya da duraklat", "a.rewind": "Geri sar", "a.forward": "İleri sar", "a.dim": "Karart", "a.bright": "Aydınlat", "a.up": "Yukarı", "a.down": "Aşağı", "a.left": "Sol", "a.right": "Sağ", "a.red": "Kırmızı", "a.orange": "Turuncu", "a.warm": "Sıcak beyaz", "a.green": "Yeşil", "a.cyan": "Camgöbeği", "a.blue": "Mavi", "a.purple": "Mor", "a.pink": "Pembe", "a.code": "6 haneli kod", "a.pin": "TV'de görünen PIN",
     "now": "Şu an: ", "tv.off": "TV kapalı ya da bu ağda değil", home_screen: "Ana ekran",
     "setup.title": "Kurulumu tamamla",
     "setup.basic": "Ses ve oynat/duraklat şimdiden çalışıyor. Kumanda, uygulamalar, temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
     "setup.basic.ph": "Kumanda, ses, uygulamalar ve Ambilight şimdiden çalışıyor. Temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
     "needs.setup": "Kurulum gerekli: Ana sekme › Kurulumu tamamla",
     "basic.remote": "Diğer kumanda tuşları için kurulumu tamamla: Ana sekme › Kurulumu tamamla.",
-    "setup.wireless": "Seçenek B · Kablosuz hata ayıklama (A ile bağlanmazsa)",
+    "setup.wireless": "Kablosuz hata ayıklama ile bağlan",
     "setup.pair": "Eşle", "setup.retry": "Tekrar kontrol et",
     "wz.step": "Adım %s/3", "wz.open": "Bu ekranı TV'de aç", "wz.open.prompt": "Pencereyi TV'de tekrar göster",
     "wz.tv_closed": "Önce TV'de Odin TV Magic'e dön (kumandada Geri ya da uygulamalardan aç), sonra düğmeye dokun.",
@@ -175,13 +177,13 @@ const I18N = {
     "wz.p.dev.android_tv": "Ayarlar › Cihaz Tercihleri › Geliştirici seçenekleri", "wz.p.dev.google_tv": "Ayarlar › Sistem › Geliştirici seçenekleri",
     "wz.p.dev.fire_tv": "Ayarlar › Fire TV'm › Geliştirici seçenekleri",
     "wz.done": "Kurulum tamam: her şeyin kilidi açıldı",
-    uptime: "TV açık kalma süresi", free: "%s / %s MB boş", used: "dolu", logger: "Philips logger",
+    uptime: "TV açık kalma süresi", free: "%s / %s MB boş", logger: "Philips logger",
     clean: "Belleği boşalt", "fl.val": "%s / 500", "ram.title": "Bellek",
     "vol.ext": "TV / soundbar", "np.home": "Ana ekran", "np.label": "Şu an açık", "pad.buttons": "Tuşlar", "pad.touch": "Touchpad", "tpad.hint": "Kaydır: yön · Dokun: OK",
     "favs.lead": "Sırayı değiştirmek için ≡ tutup sürükle.", "favs.more": "Diğer uygulamalar", "favs.none": "Ana sekmede henüz uygulama yok.",
     "ob.skipall": "Geç", "ob.next": "Devam", "ob.later": "Şimdi değil", "ob.done": "Başla",
     "ob.tv.title": "Her şeyin kilidini aç", "ob.tv.text": "TV'de üç ayar, kumandayla yaklaşık bir dakika. Adımları buradan izle; istersen sonra da yapabilirsin.",
-   
+
     "ob.ph.title": "Ambilight ve Philips özellikleri", "ob.ph.text": "Ambilight, görüntü tarzı, parlaklık ve anında tepki veren kumanda için bir kez eşleşmen gerekir. Düğmeye bas: TV 4 haneli bir PIN gösterir, onu buraya yaz.",
     "ob.home.title": "Kumandayı telefonuna ekle", "ob.home.why": "Bir dahaki sefere karekod okutmadan, tek dokunuşla ve uygulama gibi tam ekran açılır.",
     "ob.apps.title": "Uygulamaların", "ob.apps.text": "Ana sekmede görmek istediğin uygulamalara dokun.",
@@ -189,8 +191,8 @@ const I18N = {
     "src.home": "TV ana ekranı", "src.home.sub": "Uygulamalara dön", "src.home.ok": "Ana ekran",
     "src.tv.sub": "Canlı yayın", "clean.hint": "Arkada bekleyen uygulamaları kapatır. Ekranda açık olan oynamaya devam eder.",
     "src.back": "geri dönmek için \"TV ana ekranı\"",
-    "a2hs.title": "Kumandayı telefonuna ekle", "a2hs.why": "Bir dahaki sefere karekod okutmadan, tek dokunuşla ve uygulama gibi tam ekran açılır.",
-    "a2hs.ios": "<li>Safari'de <b>Paylaş</b> <span class=\"ios-share\"></span> düğmesine dokun (ekranın altında).</li><li><b>Ana Ekrana Ekle</b>'yi, sonra <b>Ekle</b>'yi seç.</li>",
+
+    "a2hs.inapp": "Bu sayfayı başka bir uygulamanın içinde açtın; o uygulama eşleşmeyi unutabilir. Telefonunun kendi tarayıcısında (Safari ya da Chrome) <b>http://%s</b> adresini açıp orada eşleştir.", "a2hs.ios": "<li>Safari'de <b>Paylaş</b> <span class=\"ios-share\"></span> düğmesine dokun (ekranın altında).</li><li><b>Ana Ekrana Ekle</b>'yi, sonra <b>Ekle</b>'yi seç.</li>",
     "a2hs.android": "<li>Chrome'da <b>⋮</b> menüsüne dokun (sağ üstte).</li><li><b>Ana ekrana ekle</b>'yi (ya da <b>Uygulamayı yükle</b>), sonra <b>Ekle</b>'yi seç.</li>",
     "desk.title": "Bu panel telefonun için yapıldı",
     "desk.text": "Odin TV Magic, <b>telefonundan</b> kullanılan bir TV kumandası ve ayar panelidir. Bilgisayar yalnızca kurulum içindi.",
@@ -198,7 +200,7 @@ const I18N = {
     "desk.s2": "TV'deki karekodu <b>telefonunun kamerasıyla</b> okut.",
     "desk.s3": "Telefonda ana ekrana ekle: sonra uygulama gibi açılır.",
     "desk.anyway": "Yine de bu bilgisayardan devam et",
-    "a2hs.ok": "Tamam",
+
     "made.by": "Yapan: %s",
     "upgrade.title": "TV'ni yükselt", "upgrade.sub": "TV'nde olmayan özellikleri ekle.",
     "speed.lead": "Hiç açmadığın ön yüklü uygulamalar arka planda çalışıp bellek harcar.",
@@ -206,7 +208,7 @@ const I18N = {
     "airplay.builtin": "Bu TV'de zaten var", "airplay.add": "Ekle",
     "home.atv": "Android TV ana ekranı (orijinal)", "home.gtv": "Google TV ana ekranı (orijinal)",
     "home.note": "Bazı TV'lerde (ör. Philips) seçiminin geçerli olması için orijinal ana ekran kapatılır. \"Geri getir\" tekrar açar.",
-    "speed.title": "TV'yi hızlandır", "speed.sub": "Kullanmadığın ön yüklü uygulamaları kapat",
+    "speed.title": "TV'yi hızlandır", 
     "speed.intro": "Kullanmadığın ön yüklü uygulamaları kapat. Hiçbir şey silinmez; hepsini buradan tekrar açabilirsin.",
     "speed.go": "Seçilenleri kapat", "speed.go.n": "%s uygulamayı kapat", "speed.go.1": "1 uygulamayı kapat", "speed.off": "Kapatılanlar", "speed.on": "Aç",
     "speed.none": "Önerilecek bir şey kalmadı.", "speed.confirm.1": "1 uygulama kapatılsın mı? Sonra kaynakları, sesi ve kumandayı dene. Buradan tekrar açabilirsin.", "speed.confirm": "%s uygulama kapatılsın mı? Sonra kaynakları, sesi ve kumandayı dene. Buradan tekrar açabilirsin.",
@@ -216,12 +218,12 @@ const I18N = {
     "g.telemetry": "Takip ve kayıt", "g.ads": "Reklam ve tanıtım", "g.unused": "Az kullanılanlar", "g.online": "Philips çevrimiçi servisleri",
     "g.regional": "Ön yüklü bölgesel uygulamalar", "g.preinstalled": "Ön yüklü uygulamalar", "g.launcher": "Eski ana ekran parçaları",
     "look.title": "TV görünümünü değiştir", "look.sub": "Reklamsız, öneri satırları olmayan sade bir ana ekrana geç.",
-    "home.install": "Yükle", "launcher.projectivy": "Özelleştirilebilir, hızlı, reklamsız. En popüler seçenek.",
-    "launcher.flauncher": "Açık kaynak, sade ve ücretsiz.",
-    addons: "Ekstralar", "airplay.desc": "iPhone, iPad ya da Mac ekranını TV'de göster. ~%s MB.",
+    "home.install": "Yükle", 
+
+    "airplay.desc": "iPhone, iPad ya da Mac ekranını TV'de göster. ~%s MB.",
     "airplay.title": "AirPlay (ekran yansıtma)",
-    "airplay.installed": "Yüklü", "airplay.dl": "İndiriliyor, yüzde %s", "airplay.installing": "Kuruluyor…", "airplay.open": "Aç",
-    "airplay.starting": "Başlatılıyor…", "airplay.on": "Açık", "airplay.start": "Aç",
+    "airplay.dl": "İndiriliyor, yüzde %s", "airplay.installing": "Kuruluyor…", 
+    "airplay.starting": "Başlatılıyor…", "airplay.start": "Aç",
     "ap.ready": "Açık · bağlanmaya hazır", "ap.mirroring": "Bağlı · bir cihaz ekranını gösteriyor",
     "ap.off": "Kapalı · iPhone'lar TV'yi göremez", "ap.missing": "Yüklü değil", "ap.busy": "Hazırlanıyor…",
     "ap.what": "iPhone, iPad ya da Mac ekranını TV'de gösterir ya da oradaki videoyu TV'de oynatır.",
@@ -231,7 +233,7 @@ const I18N = {
     "ap.off.why": "Açınca TV iPhone'larda yeniden görünür.",
     apps: "Uygulamalar", sources: "Kaynaklar", tools: "Araçlar", keyboard: "Klavye", screen: "Ekran", sleep: "Uyku", restart: "Yeniden başlat",
     "no.apps": "Uygulama seçilmedi. Ayarlar'dan seç.",
-    volume: "Ses", muted: "Sessiz", "pad.hint": "Dokun, kaydır ya da basılı tut", back: "Geri", home: "Ana", menu: "Menü", type: "Klavye ile yaz",
+    volume: "Ses", muted: "Sessiz", "pad.hint": "Dokun, kaydır ya da basılı tut", back: "Geri", home: "Ana", menu: "Menü", 
     "philips.title": "Ambilight için bir kez eşleştir",
     "philips.intro": "Ambilight, görüntü tarzı, parlaklık ve anında tepki veren kumanda için TV ile bir kez eşleşmen gerekir: düğmeye bas, TV 4 haneli bir PIN gösterir, onu buraya yaz.",
     "philips.unreachable": "Bu TV'nin Philips arayüzü (JointSpace) yanıt vermiyor; Ambilight ve görüntü yalnızca TV kumandasıyla ayarlanabilir.",
@@ -255,7 +257,7 @@ const I18N = {
     "party.msg": "Bu TV Odin'in kontrolünde 😎", "party.label": "> SÜRPRİZ_", "party.running": "> ÇALIŞIYOR… DURDUR", "party.stop": "dokun ve her şeyi normale döndür",
     "party.go": "BAŞLAT", "party.started": "Gösteri başladı", "party.stopped": "Her şey normale döndü",
     phones: "Eşleşmiş telefonlar", "this.phone": "bu telefon", remove: "Kaldır", adb: "TV bağlantısı",
-    "adb.via": "Durum: %s · bağlantı: %s", about: "Hakkında",
+    "adb.via": "Durum: %s", "adb.via.classic": "ağ üzerinden hata ayıklama ile", "adb.via.tls": "kablosuz hata ayıklama ile", about: "Hakkında",
     security: "Paneli yalnızca TV ekranında eşleştirilen telefonlar kullanabilir. İstekler imzalanır; anahtar bu telefondan çıkmaz. Yalnızca ev ağında kullan.",
     unpair: "Bu telefonun eşleşmesini kaldır", "unpair.confirm": "Bu telefonun eşleşmesi kaldırılsın mı? Tekrar eşlemek için TV ekranı gerekir.",
     "tab.home": "Ana", "tab.remote": "Kumanda", "tab.picture": "Görüntü", "tab.settings": "Ayarlar",
@@ -263,14 +265,14 @@ const I18N = {
     "shot.title": "Ekran görüntüsü", "shot.hint": "Kaydetmek için görsele basılı tut. Netflix gibi korumalı içerik açıkken TV görüntü vermez.", refresh: "Yenile",
     "pair.title": "Bu telefonu eşle",
     "pair.how": "TV'de <b>Odin TV Magic</b>'i aç ve karekodu telefonunun kamerasıyla okut ya da orada yazan 6 haneli kodu gir.",
-    "pair.go": "Eşle", "pair.short": "6 haneli kodu gir", "paired": "Eşleşti",
+    "pair.go": "Eşle", "pair.short": "6 haneli kodu gir", "pair.old": "Bu tarayıcı eşleştirme için çok eski. Güncelle ya da başka bir tarayıcı kullan.", "pair.fake": "Yanıt senin TV'nden gelmedi. TV ekranındaki adresi kontrol edip tekrar dene.", "paired": "Eşleşti",
     "confirm.reboot": "TV yeniden başlatılsın mı?", "confirm.sleep": "TV uykuya alınsın mı? TV açılana kadar panel çalışmaz.",
     "hours": "%s sa %s dk", "days": "%s gün %s sa", "mins": "%s dk",
-    "philips.need": "Önce Philips özelliklerini eşleştir (Görüntü sekmesi)",
+
     "styles.hint": "Gizlenen tarzlar TV kumandasından kullanılmaya devam eder.",
-    "home.title": "Ana ekran", "home.stock": "Orijinal ana ekranı da kapat",
-    "home.stock.desc": "Bazı TV'lerde (ör. Philips) Ana tuşunun seçtiğin ekranı açması için gerekir. \"Geri al\" tekrar açar.",
-    "home.restore": "Orijinal ana ekranı geri getir", "home.use": "Kullan", "home.current": "Şu anki", "home.stockname": "Orijinal",
+
+
+    "launcher.projectivy": "Özelleştirilebilir, hızlı, reklamsız. En popüler seçenek.", "launcher.flauncher": "Açık kaynak, sade ve ücretsiz.", "home.restore": "Orijinal ana ekranı geri getir", "home.use": "Kullan", "home.current": "Şu anki", 
     "home.none": "Yalnızca orijinal ana ekran yüklü. Play Store'dan Projectivy Launcher ya da FLauncher kur, sonra buradan seç.",
     "home.gtvnote": "Google TV: orijinal ana ekran açık kalır (kapatmak fabrika ayarı gerektirebilir). Ana tuşu hâlâ Google TV'yi açıyorsa, seçtiğin ana ekranın kendi ayarlarındaki \"override\" seçeneğini aç.",
     "home.confirm": "%s ana ekran yapılsın mı?", "home.restore.confirm": "Orijinal ana ekrana dönülsün mü?",
@@ -281,8 +283,8 @@ const I18N = {
     "upd.restarting": "TV güncellemeyi kuruyor. Panel geri gelince sayfa kendiliğinden yenilenir.",
     "upd.failed": "Güncelleme başarısız oldu. Hiçbir şey değişmedi.", "upd.done": "%s sürümüne güncellendi",
     "upd.section": "Güncellemeler ve gizlilik", "upd.auto": "Otomatik güncelleme kontrolü",
-    "rep.show": "Ne gönderiliyor", "rep.show.text": "TV'nin şu an göndereceği rapor tam olarak bu (günde bir kez, yalnızca anahtar açıkken). Kimlik rastgeledir; anahtarı kapatıp açınca değişir.",
-    "rep.name": "Anonim rapor gönder", "rep.desc": "Varsayılan kapalı. Günde bir kez: TV markası ve modeli, Android sürümü, kurulum adımı ve önerilen uygulamalardan hangilerinin kapalı olduğu. İsim, IP ya da izlediğin hiçbir şey gitmez. Panelin daha çok TV'de çalışmasına yardım eder.",
+    "rep.show": "Ne gönderiliyor", "rep.show.text": "TV'nin şu an göndereceği rapor tam olarak bu (günde en fazla bir kez, yalnızca anahtar açıkken). Kimlik rastgeledir; anahtarı kapatıp açınca değişir.",
+    "rep.name": "Kullanım raporu gönder", "rep.desc": "Varsayılan kapalı. Günde en fazla bir kez: TV markası ve modeli, Android sürümü, kurulum adımı, önerilen uygulamalardan hangilerinin kapalı olduğu ve bu TV için rastgele bir kimlik. İsim ya da izlediğin hiçbir şey gitmez. Panelin daha çok TV'de çalışmasına yardım eder.", "rep.policy": "Gizlilik (odinozlen.com)",
     "upd.check": "Şimdi denetle", "upd.off": "Güncelleme denetimi kapalı", "upd.never": "Henüz denetlenmedi",
     "upd.current": "Güncel (%s) · son denetim %s", "upd.avail": "%s hazır",
   },
@@ -300,9 +302,10 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   // Only our own constant strings go through innerHTML (they contain <b>).
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   $("surMsg").placeholder = t("party.msg");
   $("surGo").textContent = t("party.go");
-  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll("[data-lang]").forEach(b => mark(b, b.dataset.lang === lang));
   if (lastStatus) renderStatus(lastStatus);
   if (lastPicture) renderPicture(lastPicture);
 }
@@ -312,68 +315,10 @@ function setLang(l) {
   applyI18n();
 }
 
-/* ---------------- SHA-256 / HMAC (crypto.subtle is unavailable on plain http) ---------------- */
-const K256 = new Uint32Array([
-  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
-  0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,
-  0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
-  0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
-function sha256(bytes) {
-  const l = bytes.length, bitLen = l * 8;
-  const n = ((l + 9 + 63) >> 6) << 6;
-  const m = new Uint8Array(n);
-  m.set(bytes); m[l] = 0x80;
-  const dv = new DataView(m.buffer);
-  dv.setUint32(n - 8, Math.floor(bitLen / 0x100000000)); dv.setUint32(n - 4, bitLen >>> 0);
-  const h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
-  const w = new Uint32Array(64);
-  const rotr = (x, k) => (x >>> k) | (x << (32 - k));
-  for (let off = 0; off < n; off += 64) {
-    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
-    for (let i = 16; i < 64; i++) {
-      const s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3);
-      const s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10);
-      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
-    }
-    let [a, b, c, d, e, f, g, hh] = h;
-    for (let i = 0; i < 64; i++) {
-      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-      const t1 = (hh + S1 + ((e & f) ^ (~e & g)) + K256[i] + w[i]) >>> 0;
-      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-      const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
-      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-    }
-    h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
-  }
-  const out = new Uint8Array(32), odv = new DataView(out.buffer);
-  for (let i = 0; i < 8; i++) odv.setUint32(i * 4, h[i]);
-  return out;
-}
-function hmac256(key, msg) {
-  if (key.length > 64) key = sha256(key);
-  const k = new Uint8Array(64); k.set(key);
-  const ip = new Uint8Array(64 + msg.length), op = new Uint8Array(64 + 32);
-  for (let i = 0; i < 64; i++) { ip[i] = k[i] ^ 0x36; op[i] = k[i] ^ 0x5c; }
-  ip.set(msg, 64);
-  op.set(sha256(ip), 64);
-  return sha256(op);
-}
-const enc = new TextEncoder();
-const hex = b => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
-function b64urlDecode(s) {
-  s = s.replace(/-/g, "+").replace(/_/g, "/");
-  while (s.length % 4) s += "=";
-  const bin = atob(s), out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-function randomHex(n) { const b = new Uint8Array(n); crypto.getRandomValues(b); return hex(b); }
-
 /* ---------------- credentials & API ---------------- */
 const $ = id => document.getElementById(id);
 let cred = null, keyBytes = null, clockOffset = 0;
+let boot = "";  // the TV app's run id, the start of every nonce: a recorded request dies with a restart
 try { cred = JSON.parse(localStorage.getItem("odintv-cred") || "null"); } catch (e) {}
 if (cred && cred.id && cred.key) keyBytes = b64urlDecode(cred.key); else cred = null;
 
@@ -384,6 +329,7 @@ async function syncClock() {
   const r = await fetch("/api/hello", { cache: "no-store" });
   const d = await r.json();
   clockOffset = d.time - Math.round((t0 + Date.now()) / 2);
+  boot = d.boot || "";
   return d;
 }
 
@@ -392,17 +338,20 @@ async function rawApi(path, method, body, retried) {
   const bodyStr = body === undefined ? "" : JSON.stringify(body);
   const headers = { "X-Lang": lang };
   if (cred) {
-    const ts = String(Date.now() + clockOffset), nonce = randomHex(12);
+    const ts = String(Date.now() + clockOffset), nonce = boot + randomHex(12);
     const msg = method + "\n" + path + "\n" + ts + "\n" + nonce + "\n" + hex(sha256(enc.encode(bodyStr)));
     headers["X-Auth"] = cred.id + "." + ts + "." + nonce + "." + hex(hmac256(keyBytes, enc.encode(msg)));
   }
   if (bodyStr) headers["Content-Type"] = "application/json";
-  const r = await fetch(path, { method, headers, body: bodyStr || undefined, cache: "no-store" });
+  let r;
+  try { r = await fetch(path, { method, headers, body: bodyStr || undefined, cache: "no-store" }); }
+  catch (e) { setOnline(false); throw new ApiError(t("tv.off"), 0); }  // the browser's own text ("Load failed") says nothing to a person
   if (r.status === 401) {
     let d = {};
     try { d = await r.json(); } catch (e) {}
     if (d.reason === "clock" && !retried) {
       clockOffset = d.time - Date.now();
+      boot = d.boot || "";
       return rawApi(path, method, body, true);
     }
     if (d.reason === "pair") { forgetCred(); showPairing(d.msg); }
@@ -445,13 +394,37 @@ async function busy(el, fn) {
   finally { el.classList.remove("busy"); }
 }
 let openSheet = null;
-function showSheet(id) { closeSheet(); openSheet = $(id); openSheet.classList.add("show"); $("scrim").classList.add("show"); }
-function closeSheet() { if (openSheet) openSheet.classList.remove("show"); $("scrim").classList.remove("show"); openSheet = null; }
+let sheetFrom = null;  // where the keyboard or screen reader was, to go back there
+function showSheet(id) {
+  closeSheet();
+  sheetFrom = document.activeElement;
+  openSheet = $(id); openSheet.classList.add("show"); $("scrim").classList.add("show");
+  coverPage();
+  openSheet.focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (!openSheet) return;
+  openSheet.classList.remove("show"); $("scrim").classList.remove("show");
+  openSheet = null;
+  coverPage();
+  if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus({ preventScroll: true });
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+// While something covers the page, the page behind it is out of reach for keyboards and screen readers too.
+function coverPage() {
+  const covered = !!openSheet || ["pairScreen", "onboard", "deskScreen"].some(id => !$(id).hidden);
+  document.querySelectorAll(".wrap, .tabbar").forEach(e => { e.inert = covered; });
+}
+new MutationObserver(coverPage).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
 $("scrim").addEventListener("click", closeSheet);
 // Every sheet gets a close button, and can be dragged down by its top area.
 document.querySelectorAll(".sheet").forEach(sh => {
   const x = el("button", "sheet-x");
-  x.setAttribute("aria-label", "close");
+  x.dataset.i18nAria = "a.close";
+  sh.tabIndex = -1;
+  sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+  const title = sh.querySelector("h3");
+  if (title) { title.id = sh.id + "Title"; sh.setAttribute("aria-labelledby", title.id); }
   x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   x.addEventListener("click", closeSheet);
   sh.insertBefore(x, sh.firstChild);
@@ -470,6 +443,18 @@ document.querySelectorAll(".sheet").forEach(sh => {
 });
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
+/** On/off look and, for screen readers, the same state. */
+function mark(e, on) {
+  e.classList.toggle("on", on);
+  e.setAttribute(e.getAttribute("role") === "switch" ? "aria-checked" : e.dataset.tab ? "aria-current" : "aria-pressed", on ? "true" : "false");
+}
+function switchEl(label, on) {
+  const b = el("button", "tog");
+  b.setAttribute("role", "switch"); b.setAttribute("aria-label", label);
+  mark(b, on);
+  return b;
+}
+
 /* ---------------- pairing screen ---------------- */
 function showPairing(msg) {
   $("pairScreen").hidden = false;
@@ -481,16 +466,39 @@ function deviceName() {
   const br = /CriOS|Chrome/.test(ua) ? "Chrome" : /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "";
   return (dev + " " + br).trim();
 }
+// Pairing (Auth.java has the other half): the code itself is never sent.
+async function pairPost(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-Lang": lang },
+    body: JSON.stringify(body), cache: "no-store" });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new ApiError(d.msg || ("HTTP " + r.status), r.status, d);
+  return d;
+}
+async function pairExchange(code, name) {
+  const p = Pairing.start(code, name);
+  const offer = await pairPost("/api/pair/start", { msg: p.msg });
+  const confirm = p.confirm(offer.msg);
+  if (!confirm) throw new ApiError(t("pair.fake"), 0);
+  const d = await pairPost("/api/pair/finish", { sid: offer.sid, confirm, name });
+  const key = p.key(d.id, d.confirm);
+  if (!key) throw new ApiError(t("pair.fake"), 0);
+  return { id: d.id, key };
+}
+let pairing = false;
 async function pairWith(code) {
+  if (pairing) return;  // autofill can fire twice
   code = (code || "").replace(/\D/g, "");
   if (code.length !== 6) { $("pairErr").textContent = t("pair.short"); return; }
+  if (!Pairing.supported) { $("pairErr").textContent = t("pair.old"); return; }
+  pairing = true;
+  $("pairErr").textContent = "";
   await busy($("pairGo"), async () => {
-    const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json", "X-Lang": lang },
-      body: JSON.stringify({ code, name: deviceName() }), cache: "no-store" });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) { $("pairErr").textContent = d.msg || ("HTTP " + r.status); return; }
-    cred = { id: d.id, key: d.key };
-    keyBytes = b64urlDecode(d.key);
+    let got;
+    try { got = await pairExchange(code, deviceName()); }
+    catch (e) { $("pairErr").textContent = e instanceof ApiError ? e.message : t("tv.off"); return; }
+    finally { pairing = false; }
+    cred = { id: got.id, key: got.key };
+    keyBytes = b64urlDecode(cred.key);
     try { localStorage.setItem("odintv-cred", JSON.stringify(cred)); } catch (e) {}
     $("pairScreen").hidden = true;
     toast(t("paired"));
@@ -506,7 +514,7 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
 function showTab(name) {
   if (name === "picture" && $("tabPicture").hidden) name = "home";
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.dataset.page === name));
-  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  document.querySelectorAll("[data-tab]").forEach(b => mark(b, b.dataset.tab === name));
   try { localStorage.setItem("odintv-tab", name); } catch (e) {}
   window.scrollTo(0, 0);
   if (name === "remote") loadVolume();
@@ -518,7 +526,8 @@ document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",
 function currentTab() { const b = document.querySelector("[data-tab].on"); return b ? b.dataset.tab : "home"; }
 
 /* ---------------- status ---------------- */
-let lastStatus = null, appLabels = {};
+let lastStatus = null;
+const appLabels = {};
 function setOnline(on, label) {
   $("dot").className = "dot " + (on ? "on" : "off");
   $("state").textContent = label || t(on ? "online" : "offline");
@@ -578,14 +587,14 @@ function renderStatus(s) {
   $("ambSeg").classList.toggle("needpair", !pi.paired);
   $("ambSws").classList.toggle("needpair", !pi.paired);
   $("philipsDiag").hidden = !s.philips;
-  $("ambOn").classList.toggle("on", pi.ambilight === "On");
-  $("ambOff").classList.toggle("on", pi.ambilight === "Off");
+  mark($("ambOn"), pi.ambilight === "On");
+  mark($("ambOff"), pi.ambilight === "Off");
   $("styleSettings").hidden = !s.philips;
 
   renderSources(adbOk ? (s.sources || []) : [], s.active_input, s.foreground_home);
   updateNp();
   renderParty(s.party, s.surprise);
-  $("adbInfo").textContent = s.adb ? t("adb.via", s.adb.state, s.adb.transport || "—") : "";
+  $("adbInfo").textContent = s.adb ? t("adb.via", s.adb.state) + (s.adb.transport ? " · " + t("adb.via." + s.adb.transport) : "") : "";
   $("about").textContent = "Odin TV Magic " + s.version + " · " + (s.model || "");
   renderUpdate(s.update);
   renderMadeBy();
@@ -661,7 +670,7 @@ function updateNp() {
     $("tpad").hidden = m !== "touch";
     $("pad").hidden = m === "touch";
     document.querySelector(".pad-hint").hidden = m === "touch";
-    document.querySelectorAll("[data-pad]").forEach(b => b.classList.toggle("on", b.dataset.pad === m));
+    document.querySelectorAll("[data-pad]").forEach(b => mark(b, b.dataset.pad === m));
   }
   document.querySelectorAll("[data-pad]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.pad)));
   setMode(mode);
@@ -702,7 +711,7 @@ function onboardingDone() {
   try { return localStorage.getItem("odintv-onboard") === "1"; } catch (e) { return true; }
 }
 function finishOnboarding() {
-  try { localStorage.setItem("odintv-onboard", "1"); localStorage.setItem("odintv-a2hs", "1"); } catch (e) {}
+  try { localStorage.setItem("odintv-onboard", "1"); } catch (e) {}
   $("onboard").hidden = true;
   if (obFavs) { saveSettings({ favorites: obFavs }, true).then(loadApps); obFavs = null; }
   refresh();
@@ -757,19 +766,22 @@ function renderOb() {
     body.append(start, row);
   } else if (step === "home") {
     const ic = el("div", "a2hs-icon"); const img = el("img"); img.src = "/icon-magic.png"; ic.appendChild(img);
-    const ol = el("ol", "a2hs-steps"); ol.innerHTML = t(/iPhone|iPad|iPod/.test(navigator.userAgent) ? "a2hs.ios" : "a2hs.android");  // our own constant strings
+    const ol = el("ol", "a2hs-steps");
+    if (insideApp()) { ol.className = "hint"; ol.innerHTML = t("a2hs.inapp", esc(location.host)); }
+    else ol.innerHTML = t(/iPhone|iPad|iPod/.test(navigator.userAgent) ? "a2hs.ios" : "a2hs.android");  // our own constant strings
     body.append(ic, h("ob.home.title"), p("ob.home.why"), ol);
   } else if (step === "apps") {
     body.append(h("ob.apps.title"), p("ob.apps.text"));
     const grid = el("div", "ob-apps");
     allApps.filter(a => a.tv || a.fav).forEach(a => {
-      const b = el("button", "app" + (obFavs.includes(a.pkg) ? " on" : ""));
+      const b = el("button", "app");
+      mark(b, obFavs.includes(a.pkg));
       const ic = el("span", "ic"), img = el("img"); img.alt = ""; ic.appendChild(img); iconFor(a.pkg, img);
       b.append(ic, el("span", "lbl", a.label));
       b.addEventListener("click", () => {
         const i = obFavs.indexOf(a.pkg);
         if (i >= 0) obFavs.splice(i, 1); else if (obFavs.length < 16) obFavs.push(a.pkg);
-        b.classList.toggle("on", obFavs.includes(a.pkg));
+        mark(b, obFavs.includes(a.pkg));
       });
       grid.appendChild(b);
     });
@@ -837,7 +849,7 @@ function renderWizard(box) {
   if (w.step === "net_off" && w.sdk >= 30) {
     const h = el("div", "hint"); h.innerHTML = t("wz.wireless");
     const row = el("div", "codeRow");
-    const inp = el("input", "field code"); inp.inputMode = "numeric"; inp.maxLength = 6; inp.placeholder = "000000"; inp.autocomplete = "off";
+    const inp = el("input", "field code"); inp.inputMode = "numeric"; inp.maxLength = 6; inp.placeholder = "000000"; inp.autocomplete = "off"; inp.setAttribute("aria-label", t("a.code"));
     const pb = el("button", "btn fill", t("setup.pair"));
     pb.addEventListener("click", () => adbPairCode(inp, pb));
     row.append(inp, pb);
@@ -942,7 +954,7 @@ function renderSources(list, activeId, atHome) {
   // Rebuild only when the list itself changes; otherwise just move the highlight.
   const sig = lang + "|" + active.map(s => s.id + "=" + s.name).join(",");
   if (sig === srcSig && box.children.length) {
-    [...box.children].forEach(b => b.classList.toggle("on", b._id ? b._id === activeId : !!atHome));
+    [...box.children].forEach(b => mark(b, b._id ? b._id === activeId : !!atHome));
     lockSources();
     return;
   }
@@ -958,7 +970,7 @@ function renderSources(list, activeId, atHome) {
     const tx = el("span", "t");
     tx.append(el("b", "", t("src.home")), el("small", "", t("src.home.sub")));
     h.append(ic, tx);
-    h.classList.toggle("on", !!atHome);
+    mark(h, !!atHome);
     srcTap(h, async () => { await api("/api/remote/home", "POST"); toast(t("src.home.ok")); setTimeout(refresh, 1200); });
     box.appendChild(h);
   }
@@ -972,7 +984,7 @@ function renderSources(list, activeId, atHome) {
     if (src.tuner) tx.append(el("small", "", t("src.tv.sub")));
     else if (src.name !== src.label) tx.append(el("small", "", src.label));
     b.append(ic, tx);
-    b.classList.toggle("on", src.id === activeId);
+    mark(b, src.id === activeId);
     srcTap(b, async () => {
       const r = await api("/api/source", "POST", { id: src.id });
       toast(r.msg + " · " + t("src.back"));
@@ -1025,6 +1037,8 @@ function sendKey(k) {
     if (k) { flash(k); sendKey(k); }
   });
   pad.addEventListener("pointercancel", () => { stop(); start = null; });
+  // Fingers and mice land on the pad itself (above); a click on a button here comes from a keyboard or a screen reader.
+  pad.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const d = b.dataset.dir || "ok"; flash(d); sendKey(d); }));
 })();
 document.querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => sendKey(b.dataset.r)));
 
@@ -1035,7 +1049,7 @@ function paintVol() {
   v.style.setProperty("--p", (100 * (v.value - v.min) / Math.max(1, v.max - v.min)) + "%");
   const muted = volState && volState.muted;
   v.classList.toggle("muted", !!muted);
-  $("mute").classList.toggle("on", !!muted);
+  mark($("mute"), !!muted);
   $("volVal").textContent = muted ? t("muted") : v.value;
 }
 // "steps" mode: the TV does not report a usable level (HDMI stick, soundbar over ARC, unknown
@@ -1137,7 +1151,8 @@ function renderPicture(p) {
     $("picNow").append(p.current || "—");
     $("picNow").appendChild(el("small", "", p.current ? styleDesc(p.current) : ""));
     all.filter(n => n === p.current || hidden.indexOf(styleBase(n)) < 0).forEach(name => {
-      const tl = el("button", "tile" + (name === p.current ? " on" : ""));
+      const tl = el("button", "tile");
+    mark(tl, name === p.current);
       tl.style.setProperty("--g", styleGrad(name));
       tl.append(el("i"), el("b", "", styleBase(name)), el("span", "", styleDesc(name)));
       tl.addEventListener("click", () => applyStyle(name, tl, p.current));
@@ -1187,7 +1202,7 @@ function paintBright() {
   const v = $("bright").value;
   $("bright").style.setProperty("--p", v + "%");
   $("brightVal").textContent = v;
-  document.querySelectorAll(".presets .chip").forEach(c => c.classList.toggle("on", Number(c.dataset.b) === Number(v)));
+  document.querySelectorAll(".presets .chip").forEach(c => mark(c, Number(c.dataset.b) === Number(v)));
 }
 async function loadPicture() {
   if ($("tabPicture").hidden) return;
@@ -1284,7 +1299,7 @@ function renderParty(enabled, running) {
   $("openSurprise").classList.toggle("running", surpriseRunning);
   $("surpriseLabel").textContent = t(surpriseRunning ? "party.running" : "party.label");
   $("surpriseSub").textContent = surpriseRunning ? t("party.stop") : "";
-  $("partyTog").classList.toggle("on", !!enabled);
+  mark($("partyTog"), !!enabled);
 }
 $("openSurprise").addEventListener("click", async () => {
   if (surpriseRunning) {
@@ -1306,9 +1321,9 @@ async function loadSettings() {
   try {
     settings = await api("/api/settings");
     renderDevices(settings.devices || []);
-    $("partyTog").classList.toggle("on", !!settings.partyMode);
-    $("updTog").classList.toggle("on", settings.updateCheck !== false);
-    $("repTog").classList.toggle("on", !!settings.report);
+    mark($("partyTog"), !!settings.partyMode);
+    mark($("updTog"), settings.updateCheck !== false);
+    mark($("repTog"), !!settings.report);
   } catch (e) {}
   if (!allApps.length) await loadApps();
   renderFavList();
@@ -1339,7 +1354,7 @@ function renderFavList() {
     const hd = el("span", "handle", "≡");
     const img = el("img"); img.alt = ""; iconFor(a.pkg, img);
     const g = el("div", "grow", a.label);
-    const tog = el("button", "tog on"); tog.setAttribute("aria-label", a.label);
+    const tog = switchEl(a.label, true);
     tog.addEventListener("click", toggle(a, false));
     li.append(hd, img, g, tog);
     order.appendChild(li);
@@ -1374,7 +1389,7 @@ function renderFavList() {
   others.forEach(a => {
     const li = el("div", "row");
     const img = el("img"); img.alt = ""; iconFor(a.pkg, img);
-    const tog = el("button", "tog"); tog.setAttribute("aria-label", a.label);
+    const tog = switchEl(a.label, false);
     tog.addEventListener("click", toggle(a, true));
     li.append(img, el("div", "grow", a.label), tog);
     rest.appendChild(li);
@@ -1388,11 +1403,10 @@ function renderStyleList() {
   const bases = [...new Set(lastPicture.styles.map(styleBase))];
   bases.forEach(b => {
     const li = el("div", "row");
-    const tog = el("button", "tog" + (hidden.has(b) ? "" : " on"));
-    tog.setAttribute("aria-label", b);
+    const tog = switchEl(b, !hidden.has(b));
     tog.addEventListener("click", async () => {
       if (hidden.has(b)) hidden.delete(b); else hidden.add(b);
-      tog.classList.toggle("on", !hidden.has(b));
+      mark(tog, !hidden.has(b));
       lastPicture.hidden = [...hidden];
       await saveSettings({ hiddenStyles: [...hidden] }, true);
       renderPicture(lastPicture);
@@ -1438,6 +1452,12 @@ async function loadDebloatCount() {
     $("speedSub").textContent = t("speed.sub.n", n, off);
   } catch (e) {}
 }
+/** Many of these have no name a person would know: then what it does comes first, and the package below. */
+function speedText(i) {
+  const named = i.label !== i.pkg, d = el("div", "grow", named ? i.label : i.reason);
+  d.appendChild(el("small", "", named ? i.reason : i.pkg));
+  return d;
+}
 function renderSpeed() {
   const box = $("speedList");
   box.innerHTML = "";
@@ -1452,15 +1472,15 @@ function renderSpeed() {
     const list = el("div", "list");
     groups[g].forEach(i => {
       const row = el("div", "row");
-      const txt = el("div", "grow", i.label);
-      txt.appendChild(el("small", "", i.reason));
-      const c = el("button", "check" + (speedSel.has(i.pkg) ? " on" : ""));
-      c.setAttribute("aria-label", i.label);
+      const txt = speedText(i);
+      const c = el("button", "check");
+      mark(c, speedSel.has(i.pkg));
+      c.setAttribute("aria-label", txt.firstChild.textContent);
       c.addEventListener("click", () => {
         if (speedSel.has(i.pkg)) speedSel.delete(i.pkg);
         else if (speedSel.size >= speedMax) { toast(t("speed.max", speedMax), true); return; }
         else speedSel.add(i.pkg);
-        c.classList.toggle("on", speedSel.has(i.pkg));
+        mark(c, speedSel.has(i.pkg));
         paintSpeedGo();
       });
       row.append(txt, c);
@@ -1474,8 +1494,7 @@ function renderSpeed() {
   ol.innerHTML = "";
   off.forEach(i => {
     const row = el("div", "row");
-    const txt = el("div", "grow", i.label);
-    txt.appendChild(el("small", "", i.reason));
+    const txt = speedText(i);
     const b = el("button", "link", t("speed.on"));
     b.addEventListener("click", () => busy(b, async () => {
       toast((await api("/api/debloat/enable", "POST", { packages: [i.pkg] })).msg);
@@ -1633,7 +1652,7 @@ $("homeRestore").addEventListener("click", e => {
 });
 $("partyTog").addEventListener("click", async () => {
   const on = !$("partyTog").classList.contains("on");
-  $("partyTog").classList.toggle("on", on);
+  mark($("partyTog"), on);
   await saveSettings({ partyMode: on });
   refresh();
 });
@@ -1659,7 +1678,7 @@ function renderUpdate(u) {
   }
   const working = /^(downloading|verifying|installing)$/.test(u.state);
   const show = !!u.available || working || updGone;
-  $("updTog").classList.toggle("on", !!u.enabled);
+  mark($("updTog"), !!u.enabled);
   $("updCheck").disabled = !u.enabled;
   $("updState").textContent = !u.enabled ? t("upd.off") : u.available ? t("upd.avail", u.latest)
     : u.checked ? t("upd.current", u.current, fmtDay(u.checked)) : t("upd.never");
@@ -1702,7 +1721,7 @@ $("updGo").addEventListener("click", e => {
 });
 $("updTog").addEventListener("click", async () => {
   const on = !$("updTog").classList.contains("on");
-  $("updTog").classList.toggle("on", on);
+  mark($("updTog"), on);
   await saveSettings({ updateCheck: on });
   loadUpdate();
 });
@@ -1714,7 +1733,7 @@ $("repShow").addEventListener("click", e => busy(e.currentTarget, async () => {
 }));
 $("repTog").addEventListener("click", async () => {
   const on = !$("repTog").classList.contains("on");
-  $("repTog").classList.toggle("on", on);
+  mark($("repTog"), on);
   await saveSettings({ report: on });
 });
 $("updCheck").addEventListener("click", e => busy(e.currentTarget, async () => {
@@ -1738,28 +1757,19 @@ function renderMadeBy() {
   box.append(mail, " · ", gh);
 }
 
-/* ---------------- add to home screen hint ---------------- */
 function isComputer() {
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1) return false;
   return !window.matchMedia("(pointer: coarse)").matches;
 }
-function maybeA2hs() {
-  const standalone = window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
-  let seen = false;
-  try { seen = localStorage.getItem("odintv-a2hs") === "1"; } catch (e) {}
-  if (standalone || seen || isComputer()) return;
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  $("a2hsText").innerHTML = t(ios ? "a2hs.ios" : "a2hs.android");
-  showSheet("a2hsSheet");
+/** Opened inside another app (a chat or a QR scanner): that keeps no pairing and has no "add to home screen". */
+function insideApp() {
+  try { localStorage.setItem("odintv-test", "1"); localStorage.removeItem("odintv-test"); } catch (e) { return true; }
+  return /; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat/.test(navigator.userAgent);
 }
-$("a2hsOk").addEventListener("click", () => {
-  try { localStorage.setItem("odintv-a2hs", "1"); } catch (e) {}
-  closeSheet();
-});
 
 /* ---------------- start ---------------- */
 let started = false;
-async function start() {  // eslint-disable-line
+async function start() {
   try { await syncClock(); } catch (e) { setOnline(false); $("now").textContent = t("tv.off"); }
   if (!cred) { showPairing(); return; }
   let tab = "home";

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -21,8 +21,9 @@
     --line: rgba(255,255,255,.08);
     --text: #f5f6f8;
     --dim: #9b9ea8;
-    --faint: #63666f;
+    --faint: #888c97;   /* the faintest text that still has 4.5:1 on every surface */
     --accent: #5b8cff;
+    --accent-fill: #3f6de4;  /* behind white text: 4.6:1 */
     --accent-soft: rgba(91,140,255,.16);
     --accent-text: #a8c1ff;
     --ok: #34d17a;
@@ -40,7 +41,9 @@
     font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
     -webkit-user-select: none; user-select: none; overflow-x: hidden;
   }
-  button { font: inherit; color: inherit; cursor: pointer; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .sheet:focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
   [hidden] { display: none !important; }
   svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -71,16 +74,15 @@
   h3 { margin: 0; font-size: 17px; font-weight: 700; }
 
   /* buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 12px; border: 0; font-size: 14.5px; font-weight: 650; flex: none; transition: transform .1s, opacity .1s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 12px; border: 0; font-size: 14.5px; font-weight: 650; flex: none; transition: transform .1s, opacity .1s; }
   .btn:active, .primary:active, .tool:active, .app:active, .src:active, .tile:active, .row.tap:active { transform: scale(.97); }
-  .btn.fill, .primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px -8px rgba(91,140,255,.9); }
+  .btn.fill, .primary { background: var(--accent-fill); color: #fff; box-shadow: 0 6px 18px -8px rgba(91,140,255,.9); }
   .btn.tint { background: var(--accent-soft); color: var(--accent-text); }
-  .btn.gray { background: var(--surface-3); color: var(--text); }
   .btn.ok { background: rgba(52,209,122,.15); color: #7fe3a9; }
   .primary { border: 0; border-radius: 14px; height: 48px; padding: 0 16px; font-weight: 700; font-size: 16px; width: 100%; }
   .primary:disabled { opacity: .4; box-shadow: none; }
   .ghost { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; height: 46px; font-weight: 650; }
-  .link { color: var(--accent-text); background: none; border: 0; padding: 12px 0; margin: -12px 0; font-size: 14.5px; font-weight: 650; flex: none; }
+  .link { color: var(--accent-text); background: none; border: 0; padding: 12px 0; margin: -12px 0; font-size: 14.5px; font-weight: 650; flex: none; min-width: 44px; }
   .link.bad { color: #ff8a8a; }
   .busy { opacity: .55; pointer-events: none; }
   .btn.busy::after, .primary.busy::after, .link.busy::after, .chip.busy::after, .spin::after {
@@ -114,7 +116,7 @@
   .sheet-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--dim); display: grid; place-items: center; z-index: 2; }
   .sheet-x svg { width: 16px; height: 16px; stroke-width: 2.4; }
   /* bigger touch area than the drawing (Apple/Google: about 44px) */
-  .sheet-x::before, .tog::before, .sw::before { content: ""; position: absolute; inset: -8px; }
+  .sheet-x::before, .tog::before, .sw::before, .check::before { content: ""; position: absolute; inset: -9px; }
   /* mini player: floats just above the tab bar while an app or input is on screen (never moves the page) */
   .np { position: fixed; z-index: 14; left: 50%; transform: translateX(-50%); width: min(calc(100% - 20px), 500px);
     bottom: calc(env(safe-area-inset-bottom) + var(--tabh) + 8px);
@@ -132,7 +134,7 @@
   .npt b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .npb { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--surface-3); display: grid; place-items: center; flex: none; }
   .npb svg { width: 18px; height: 18px; }
-  .npb.main { width: 44px; height: 44px; background: var(--accent); color: #fff; }
+  .npb.main { width: 44px; height: 44px; background: var(--accent-fill); color: #fff; }
   .npb:active { transform: scale(.92); }
   .src.on { border-color: var(--accent); background: rgba(91,140,255,.12); box-shadow: 0 0 0 1px var(--accent) inset; }
   .src.on .ic { background: var(--accent); color: #fff; }
@@ -199,7 +201,6 @@
   .c-red { background: linear-gradient(160deg, #ff7a6e, #e5483d); }
   .c-green { background: linear-gradient(160deg, #4fe08f, #22b463); }
   .c-orange { background: linear-gradient(160deg, #ffb35c, #f08a24); }
-  .c-gray { background: linear-gradient(160deg, #8a8f99, #5f636c); }
   .c-teal { background: linear-gradient(160deg, #4fd6e0, #1fa3b3); }
 
   .surprise {
@@ -235,12 +236,12 @@
   .codeRow .btn { height: auto; }
   input.field, textarea.field {
     width: 100%; font: inherit; font-size: 17px; color: var(--text); background: var(--bg);
-    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; outline: none; resize: none;
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; resize: none;
     -webkit-user-select: text; user-select: text;
   }
   input.field:focus, textarea.field:focus { border-color: var(--accent); }
   input.code { font-size: 22px; letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums; }
-  details summary { cursor: pointer; font-weight: 650; font-size: 14px; list-style: none; }
+  details summary { padding: 13px 0; cursor: pointer; font-weight: 650; font-size: 14px; list-style: none; }
   details summary::-webkit-details-marker { display: none; }
   details summary::before { content: "› "; color: var(--dim); }
   details[open] summary::before { content: "⌄ "; }
@@ -268,15 +269,15 @@
   .pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-text); flex: none; }
 
   .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); }
-  .seg button { border: 0; background: transparent; border-radius: 10px; height: 36px; font-size: 14px; font-weight: 650; color: var(--dim); }
+  .seg button { border: 0; background: transparent; border-radius: 10px; height: 44px; font-size: 14px; font-weight: 650; color: var(--dim); }
   .seg button.on { background: var(--surface-3); color: var(--text); box-shadow: 0 2px 8px -2px rgba(0,0,0,.6); }
-  .chip { border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; font-weight: 650; height: 40px; border-radius: 11px; }
-  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip { border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; font-weight: 650; height: 44px; border-radius: 11px; }
+  .chip.on { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
   .tog { position: relative; width: 51px; height: 31px; border-radius: 99px; border: 0; background: #3a3c44; flex: none; transition: background .2s; }
   .tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
   .tog.on { background: var(--ok); }
   .tog.on::after { transform: translateX(20px); }
-  .check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--faint); background: none; flex: none; padding: 0; }
+  .check { position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--faint); background: none; flex: none; padding: 0; }
   .check.on { border-color: var(--accent); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/15px no-repeat; }
   .sws { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
   .sw { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); background: var(--c); box-shadow: 0 0 12px -3px var(--c); }
@@ -304,13 +305,17 @@
   .vhead .k { color: var(--dim); font-size: 13.5px; font-weight: 600; }
   .vhead .val { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .slide { display: flex; align-items: center; gap: 10px; }
-  .step { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface-3); display: grid; place-items: center; }
+  .step { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface-3); display: grid; place-items: center; }
   .step:active { transform: scale(.92); }
   .step svg { width: 19px; height: 19px; }
-  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 8px; border-radius: 8px; outline: none;
+  .presets { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  /* 44px to touch, 8px to see */
+  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; border-radius: 8px; background: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 8px;
     background: linear-gradient(90deg, var(--accent) var(--p, 50%), var(--surface-3) var(--p, 50%)); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent) var(--p, 50%), var(--surface-3) var(--p, 50%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
   #vol.muted { --accent: #5a5d66; }
 
   /* remote */
@@ -318,7 +323,8 @@
   .pad { position: relative; width: min(74vw, 280px); aspect-ratio: 1; border-radius: 50%; touch-action: none;
     background: radial-gradient(circle at 50% 30%, #2a2c34, #1c1d23 70%); border: 1px solid var(--line);
     box-shadow: 0 18px 40px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }
-  .pad .ar { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; color: #c9ccd4; pointer-events: none; transition: color .1s, transform .1s; }
+  .pad button { padding: 0; }
+  .pad .ar { border: 0; background: none; position: absolute; width: 48px; height: 48px; display: grid; place-items: center; color: #c9ccd4; pointer-events: none; transition: color .1s, transform .1s; }
   .pad .ar svg { width: 28px; height: 28px; stroke-width: 2.2; }
   .pad .ar.up { top: 6%; left: 50%; transform: translateX(-50%); }
   .pad .ar.down { bottom: 6%; left: 50%; transform: translateX(-50%) rotate(180deg); }
@@ -363,8 +369,8 @@
   .scrim.show { opacity: 1; pointer-events: auto; }
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-width: 520px; margin: 0 auto; background: #17181d;
     border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 8px 16px calc(env(safe-area-inset-bottom) + 16px);
-    transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.9,.3,1); max-height: 90vh; overflow-y: auto; }
-  .sheet.show { transform: none; }
+    transform: translateY(105%); transition: transform .28s cubic-bezier(.2,.9,.3,1), visibility 0s .3s; visibility: hidden;  /* closed: not there for keyboards and screen readers either */ max-height: 90vh; overflow-y: auto; }
+  .sheet.show { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.9,.3,1); }
   .grab { width: 38px; height: 5px; border-radius: 5px; background: #3a3c44; margin: 0 auto 14px; }
   .sheet h3 { font-size: 20px; margin-bottom: 4px; }
   .sheet p { margin: 0 0 14px; color: var(--dim); font-size: 13.5px; line-height: 1.45; }
@@ -390,7 +396,12 @@
   #pairScreen .err { color: var(--bad); min-height: 20px; font-size: 14px; }
   .lang { position: absolute; top: calc(env(safe-area-inset-top) + 14px); right: 16px; width: 104px; }
   /* small phones (iPhone SE 1st gen, 320–350px) */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
   @media (max-width: 350px) {
+    .sws { grid-template-columns: repeat(4, 1fr); justify-items: center; }
+    .sws .sw { width: 44px; }
     h1 { font-size: 25px; }
     .np { gap: 6px; }
     .np .ic { width: 40px; height: 40px; }
@@ -414,10 +425,10 @@
   <section class="np" id="npBar" hidden>
     <span class="ic"><img id="npIcon" alt=""><span class="glyph" id="npGlyph" hidden></span></span>
     <div class="npt"><small data-i18n="np.label">On screen now</small><b id="npName">—</b></div>
-    <button class="npb" data-r="voldown" aria-label="volume down"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4"/></svg></button>
-    <button class="npb main" data-r="playpause" aria-label="play/pause"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
-    <button class="npb" data-r="volup" aria-label="volume up"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4M17.5 10v4"/></svg></button>
-    <button class="npb" data-r="home" aria-label="home" data-cap="nav"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="npb" data-r="voldown" data-i18n-aria="a.voldown"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4"/></svg></button>
+    <button class="npb main" data-r="playpause" data-i18n-aria="a.playpause"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
+    <button class="npb" data-r="volup" data-i18n-aria="a.volup"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4M17.5 10v4"/></svg></button>
+    <button class="npb" data-r="home" data-i18n-aria="home" data-cap="nav"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
   </section>
 
   <!-- ================= HOME ================= -->
@@ -450,7 +461,7 @@
     </section>
 
 
-    <section class="card" id="stats">
+    <section class="card">
       <div class="ramcard">
         <div class="ring">
           <svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="32"/><circle class="fg" id="ramRing" cx="38" cy="38" r="32" stroke-dasharray="201" stroke-dashoffset="201"/></svg>
@@ -496,34 +507,34 @@
     <section class="card stack" id="volCard" data-cap="volume">
       <div class="vhead"><span class="k" data-i18n="volume">Volume</span><span class="val" id="volVal">—</span></div>
       <div class="slide">
-        <button class="step" data-vol="-1" aria-label="-"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4"/></svg></button>
-        <input type="range" id="vol" min="0" max="60" step="1" value="0">
-        <button class="step" data-vol="1" aria-label="+"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4M17.5 10v4"/></svg></button>
-        <button class="step mute" id="mute" aria-label="mute"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
+        <button class="step" data-vol="-1" data-i18n-aria="a.voldown"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4"/></svg></button>
+        <input type="range" id="vol" data-i18n-aria="volume" min="0" max="60" step="1" value="0">
+        <button class="step" data-vol="1" data-i18n-aria="a.volup"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 12h4M17.5 10v4"/></svg></button>
+        <button class="step mute" id="mute" data-i18n-aria="a.mute"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
       </div>
     </section>
 
     <section class="card stack" id="basicMedia" hidden style="margin-top:10px">
       <div class="bm-row">
-        <button class="npb" data-r="rewind" aria-label="rewind"><svg class="i" viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z" fill="currentColor"/></svg></button>
-        <button class="npb main" data-r="playpause" aria-label="play/pause"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
-        <button class="npb" data-r="forward" aria-label="forward"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/></svg></button>
+        <button class="npb" data-r="rewind" data-i18n-aria="a.rewind"><svg class="i" viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z" fill="currentColor"/></svg></button>
+        <button class="npb main" data-r="playpause" data-i18n-aria="a.playpause"><svg class="i" viewBox="0 0 24 24"><path d="M6 5l7 7-7 7z" fill="currentColor"/><path d="M16 5v14M20 5v14"/></svg></button>
+        <button class="npb" data-r="forward" data-i18n-aria="a.forward"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/></svg></button>
       </div>
       <div class="hint" style="text-align:center" data-i18n="basic.remote">The other remote keys need the setup on the TV: open Odin TV Magic there.</div>
     </section>
 
     <section class="card remote" style="margin-top:10px">
-      <div class="seg" id="padMode" style="width:100%">
+      <div class="seg" style="width:100%">
         <button data-pad="buttons" data-i18n="pad.buttons">Buttons</button>
         <button data-pad="touch" data-i18n="pad.touch">Touchpad</button>
       </div>
       <div class="tpad" id="tpad" hidden data-cap="nav"><span class="tdot" id="tdot"></span><span class="thint" data-i18n="tpad.hint">Swipe to move · tap for OK</span></div>
       <div class="pad" id="pad" data-cap="nav">
-        <div class="ar up" data-dir="up"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
-        <div class="ar down" data-dir="down"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
-        <div class="ar left" data-dir="left"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
-        <div class="ar right" data-dir="right"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
-        <div class="okb" id="okb">OK</div>
+        <button class="ar up" data-dir="up" data-i18n-aria="a.up"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="ar down" data-dir="down" data-i18n-aria="a.down"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="ar left" data-dir="left" data-i18n-aria="a.left"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="ar right" data-dir="right" data-i18n-aria="a.right"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="okb" id="okb">OK</button>
       </div>
       <div class="pad-hint" data-i18n="pad.hint">Tap, swipe or hold</div>
       <div class="rkeys">
@@ -555,9 +566,9 @@
       <div id="brightBox">
       <div class="vhead"><span class="k" data-i18n="brightness">Brightness</span><span class="val" id="brightVal">—</span></div>
       <div class="slide">
-        <button class="step" data-step="-5" aria-label="-"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20"/></svg></button>
-        <input type="range" id="bright" min="0" max="100" step="1" value="50">
-        <button class="step" data-step="5" aria-label="+"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+        <button class="step" data-step="-5" data-i18n-aria="a.dim"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20"/></svg></button>
+        <input type="range" id="bright" data-i18n-aria="brightness" min="0" max="100" step="1" value="50">
+        <button class="step" data-step="5" data-i18n-aria="a.bright"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
       </div>
       <div class="presets">
         <button class="chip" data-b="20" data-i18n="b.night">Night</button>
@@ -582,14 +593,14 @@
         <button data-amb="music" data-i18n="amb.music">Music</button>
       </div>
       <div class="sws" id="ambSws">
-        <button class="sw" style="--c:#ff2a2a" data-rgb="255,0,0" aria-label="red"></button>
-        <button class="sw" style="--c:#ff8a1a" data-rgb="255,110,0" aria-label="orange"></button>
-        <button class="sw" style="--c:#ffd9a8" data-rgb="255,170,90" aria-label="warm white"></button>
-        <button class="sw" style="--c:#2bff6a" data-rgb="0,255,60" aria-label="green"></button>
-        <button class="sw" style="--c:#20e4ff" data-rgb="0,210,255" aria-label="cyan"></button>
-        <button class="sw" style="--c:#2c5bff" data-rgb="0,40,255" aria-label="blue"></button>
-        <button class="sw" style="--c:#a33dff" data-rgb="140,0,255" aria-label="purple"></button>
-        <button class="sw" style="--c:#ff3dbb" data-rgb="255,0,150" aria-label="pink"></button>
+        <button class="sw" style="--c:#ff2a2a" data-rgb="255,0,0" data-i18n-aria="a.red"></button>
+        <button class="sw" style="--c:#ff8a1a" data-rgb="255,110,0" data-i18n-aria="a.orange"></button>
+        <button class="sw" style="--c:#ffd9a8" data-rgb="255,170,90" data-i18n-aria="a.warm"></button>
+        <button class="sw" style="--c:#2bff6a" data-rgb="0,255,60" data-i18n-aria="a.green"></button>
+        <button class="sw" style="--c:#20e4ff" data-rgb="0,210,255" data-i18n-aria="a.cyan"></button>
+        <button class="sw" style="--c:#2c5bff" data-rgb="0,40,255" data-i18n-aria="a.blue"></button>
+        <button class="sw" style="--c:#a33dff" data-rgb="140,0,255" data-i18n-aria="a.purple"></button>
+        <button class="sw" style="--c:#ff3dbb" data-rgb="255,0,150" data-i18n-aria="a.pink"></button>
       </div>
     </section>
     <button class="link" id="philipsDiag" hidden style="margin:14px 4px 0" data-i18n="diag.open">Philips diagnostics</button>
@@ -630,7 +641,7 @@
     </div>
 
     <h2 data-i18n="lang">Language</h2>
-    <div class="seg" id="langSeg">
+    <div class="seg">
       <button data-lang="en">English</button>
       <button data-lang="tr">Türkçe</button>
     </div>
@@ -639,7 +650,7 @@
     <div class="list">
       <div class="row">
         <div class="grow"><span data-i18n="party.name">Surprise</span><small data-i18n="party.desc"></small></div>
-        <button class="tog" id="partyTog" aria-label="party mode"></button>
+        <button class="tog" id="partyTog" role="switch" aria-checked="false" data-i18n-aria="party.name"></button>
       </div>
     </div>
 
@@ -647,15 +658,15 @@
     <div class="list">
       <div class="row">
         <div class="grow"><span data-i18n="upd.auto">Automatic update check</span></div>
-        <button class="tog" id="updTog" aria-label="automatic update check"></button>
+        <button class="tog" id="updTog" role="switch" aria-checked="false" data-i18n-aria="upd.auto"></button>
       </div>
       <div class="row">
         <div class="grow"><span id="updState"></span></div>
         <button class="btn tint" id="updCheck" data-i18n="upd.check">Check now</button>
       </div>
       <div class="row">
-        <div class="grow"><span data-i18n="rep.name">Send anonymous report</span><small data-i18n="rep.desc"></small></div>
-        <button class="tog" id="repTog" aria-label="anonymous report"></button>
+        <div class="grow"><span data-i18n="rep.name">Send usage report</span><small data-i18n="rep.desc"></small></div>
+        <button class="tog" id="repTog" role="switch" aria-checked="false" data-i18n-aria="rep.name"></button>
       </div>
       <div class="row">
         <div class="grow"></div>
@@ -672,7 +683,7 @@
       <details>
         <summary data-i18n="setup.wireless"></summary>
         <div class="codeRow" style="margin-top:10px">
-          <input class="field code" id="adbCode2" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000">
+          <input class="field code" id="adbCode2" data-i18n-aria="a.code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000">
           <button class="btn fill" id="adbPair2" data-i18n="setup.pair">Pair</button>
         </div>
       </details>
@@ -688,7 +699,7 @@
   </main>
 </div>
 
-<nav class="tabbar" id="tabbar">
+<nav class="tabbar">
   <button data-tab="home"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="tab.home">Home</span></button>
   <button data-tab="remote"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="5"/><circle cx="12" cy="8" r="2"/><path d="M12 14v.01M12 17.5v.01"/></svg><span data-i18n="tab.remote">Remote</span></button>
   <button data-tab="picture" id="tabPicture" hidden><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="tab.picture">Picture</span></button>
@@ -721,13 +732,14 @@
   <h3 data-i18n="rep.show">What is sent</h3>
   <div class="hint" data-i18n="rep.show.text"></div>
   <pre class="rep-json" id="repJson"></pre>
+  <a class="link" href="https://odinozlen.com/gizlilik/" target="_blank" rel="noopener noreferrer" data-i18n="rep.policy"></a>
 </div>
 
 <div class="sheet" id="kbSheet">
   <div class="grab"></div>
   <h3 data-i18n="keyboard">Keyboard</h3>
   <p data-i18n="kb.hint"></p>
-  <textarea class="field" id="kbText" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <textarea class="field" id="kbText" data-i18n-aria="keyboard" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
   <div class="actions">
     <button class="ghost" data-key="del">⌫</button>
     <button class="ghost" data-key="enter">↵</button>
@@ -747,7 +759,7 @@
   <div class="grab"></div>
   <h3 data-i18n="philips.title">Connect Philips features</h3>
   <p data-i18n="philips.enter">Enter the PIN shown on the TV.</p>
-  <input class="field code" id="philipsPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+  <input class="field code" id="philipsPin" data-i18n-aria="a.pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
   <div class="actions one"><button class="primary" id="philipsPinDone" data-i18n="philips.connect">Connect</button></div>
 </div>
 
@@ -755,7 +767,7 @@
   <div class="grab"></div>
   <h3 data-i18n="diag.open">Philips diagnostics</h3>
   <p data-i18n="diag.hint"></p>
-  <textarea class="field" id="diagText" rows="9" readonly spellcheck="false" style="font:12px/1.4 ui-monospace,Menlo,monospace"></textarea>
+  <textarea class="field" id="diagText" data-i18n-aria="diag.open" rows="9" readonly spellcheck="false" style="font:12px/1.4 ui-monospace,Menlo,monospace"></textarea>
   <div class="actions one"><button class="primary" id="diagCopy" data-i18n="diag.copy">Copy</button></div>
 </div>
 
@@ -763,17 +775,8 @@
   <div class="grab"></div>
   <h3 style="font-family:ui-monospace,Menlo,monospace;color:var(--hack)">&gt; surprise.exe</h3>
   <p data-i18n="party.sheet"></p>
-  <input class="field" id="surMsg" type="text" maxlength="60" autocomplete="off">
+  <input class="field" id="surMsg" data-i18n-aria="party.msg" type="text" maxlength="60" autocomplete="off">
   <div class="actions one" style="margin-top:12px"><button class="primary hack" id="surGo">START</button></div>
-</div>
-
-<div class="sheet" id="a2hsSheet">
-  <div class="grab"></div>
-  <div class="a2hs-icon"><img src="/icon-magic.png" alt=""></div>
-  <h3 style="text-align:center" data-i18n="a2hs.title">Add the remote to your phone</h3>
-  <p style="text-align:center" data-i18n="a2hs.why">Next time it opens with one tap, no QR code needed.</p>
-  <ol class="a2hs-steps" id="a2hsText"></ol>
-  <div class="actions one"><button class="primary" id="a2hsOk" data-i18n="a2hs.ok">Got it</button></div>
 </div>
 
 <div id="onboard" hidden>
@@ -782,21 +785,21 @@
   <div class="ob-actions"><button class="primary" id="obNext" data-i18n="ob.next">Continue</button><button class="link" id="obLater" data-i18n="ob.later">Not now</button></div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <div id="pairScreen" hidden>
-  <div class="seg lang" id="langSeg2"><button data-lang="en">EN</button><button data-lang="tr">TR</button></div>
+  <div class="seg lang"><button data-lang="en">EN</button><button data-lang="tr">TR</button></div>
   <div class="box">
     <h3 data-i18n="pair.title">Pair this phone</h3>
     <div class="hint" data-i18n-html="pair.how"></div>
-    <input class="field code" id="pairCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+    <input class="field code" id="pairCode" data-i18n-aria="a.code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000">
     <button class="primary" id="pairGo" data-i18n="pair.go">Pair</button>
-    <div class="err" id="pairErr"></div>
+    <div class="err" id="pairErr" role="alert"></div>
   </div>
 </div>
 
 <div id="deskScreen" hidden>
-  <div class="seg lang" id="langSeg3"><button data-lang="en">EN</button><button data-lang="tr">TR</button></div>
+  <div class="seg lang"><button data-lang="en">EN</button><button data-lang="tr">TR</button></div>
   <div class="box">
     <div class="a2hs-icon"><img src="/icon-magic.png" alt=""></div>
     <h3 data-i18n="desk.title">This panel is made for your phone</h3>
@@ -810,6 +813,7 @@
   </div>
 </div>
 
+<script src="/crypto.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

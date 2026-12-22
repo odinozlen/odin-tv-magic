@@ -15,14 +15,15 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Anonymous report, only when the user turns it on (Settings › Anonymous report; off by default).
+ * Usage report, only when the user turns it on (Settings › Send usage report; off by default).
  *
  * At most once a day the TV sends one small JSON to https://odinozlen.com/tv/report: a random id
  * (made when the switch is turned on, deleted when it is turned off), the app version, the TV's maker,
  * brand, model and Android version, the setup step, whether ADB works, which speed-up list was picked,
  * which packages from the panel's own lists are turned off, and on Philips whether the panel can read
- * the brightness. Nothing else: no IP is stored, no names, no apps the user installed, no phones, no
- * usage. README.md lists the same fields; keep both in step.
+ * the brightness. Nothing else: no names, no apps the user installed, no phones, nothing that was watched.
+ * The id ties the days of one TV together, so do not call the report anonymous. README.md and
+ * odinozlen.com/gizlilik/ list the same fields; keep all of them in step.
  */
 final class Reporter {
     /** Test builds (scripts/build.sh with ODIN_UPDATE_TEST_BASE) send to that local server instead. */
@@ -32,41 +33,44 @@ final class Reporter {
 
     private final Context ctx;
     private final Panel p;
-    private volatile long lastSent;
 
     Reporter(Context ctx, Panel p) {
         this.ctx = ctx;
         this.p = p;
     }
 
-    /** Hourly tick: sends when the switch is on and the last report is a day old. */
+    /** Hourly look; due() decides. */
     void start() {
         ScheduledExecutorService ex = Executors.newSingleThreadScheduledExecutor();
         ex.scheduleWithFixedDelay(new Runnable() {
             @Override
             public void run() {
-                sendIfDue(false);
+                sendIfDue();
             }
         }, 120, 3600, TimeUnit.SECONDS);
     }
 
-    /** Right after the user turns it on: one report soon, so it shows up without waiting a day. */
+    /** Right after the user turns it on: the first report goes out now instead of within the hour. */
     void nudge() {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                sendIfDue(true);
+                sendIfDue();
             }
         }, "report-now").start();
     }
 
-    private synchronized void sendIfDue(boolean now) {
+    /** At most one a day, across restarts. Also not while the TV clock is up to a day behind the last report. */
+    static boolean due(long now, long lastSent) {
+        return Math.abs(now - lastSent) >= DAY;
+    }
+
+    private synchronized void sendIfDue() {
         if (!p.settings.report() || p.settings.reportId().isEmpty()) return;
         long t = System.currentTimeMillis();
-        if (!now && t - lastSent < DAY && lastSent <= t) return;
+        if (!due(t, p.settings.reportSent())) return;
         try {
-            post(body().toString());
-            lastSent = t;
+            send(body().toString(), t);
         } catch (Exception e) {
             p.log("report failed: " + e);
         }
@@ -101,7 +105,7 @@ final class Reporter {
         return o;
     }
 
-    private static void post(String json) throws IOException {
+    private void send(String json, long t) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(URL_REPORT).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(15000);
@@ -113,6 +117,9 @@ final class Reporter {
         byte[] b = json.getBytes("UTF-8");
         c.setFixedLengthStreamingMode(b.length);
         try {
+            c.connect();  // no network: nothing was sent, the next hourly look tries again
+            // From here on it counts as sent, whatever the answer: never a second one the same day.
+            p.settings.setReportSent(t);
             OutputStream out = c.getOutputStream();
             out.write(b);
             out.close();

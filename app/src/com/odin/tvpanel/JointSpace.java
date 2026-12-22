@@ -9,7 +9,6 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -162,16 +161,11 @@ final class JointSpace {
 
     /** Makes the TV show a PIN. */
     synchronized void pairStart() throws IOException, JSONException {
-        byte[] idBytes = new byte[16];
-        new SecureRandom().nextBytes(idBytes);
-        StringBuilder id = new StringBuilder();
-        for (byte b : idBytes) id.append(String.format(Locale.ROOT, "%02x", b));
-
         JSONObject device = new JSONObject()
                 .put("device_name", "Odin TV Magic")
                 .put("device_os", "Android")
                 .put("type", "native")
-                .put("id", id.toString())
+                .put("id", Auth.randomHex(16))
                 .put("app_id", "com.odin.tvpanel")
                 .put("app_name", "Odin TV Magic");
 
@@ -271,7 +265,28 @@ final class JointSpace {
             u = user;
             p = password;
         }
-        Resp r = request(method, path, body, u, p);
+        Resp r;
+        try {
+            r = request(method, path, body, u, p);
+        } catch (IOException e) {  // no connection, or no answer in time
+            synchronized (this) {
+                lastError = path + ": " + e.getClass().getSimpleName();
+            }
+            throw new IOException("philips.unreachable");
+        }
+        if (r.code == 401) {
+            // The TV forgot this pairing (factory reset, "delete paired devices"). Forget it too, so the panel offers
+            // to pair again instead of failing for ever.
+            synchronized (this) {
+                if (u.equals(user)) {
+                    user = null;
+                    password = null;
+                    lastError = "the TV no longer accepts the pairing";
+                    if (!credFile.delete()) lastError += " (file not deleted)";
+                }
+            }
+            throw new IOException("philips.not_paired");
+        }
         if (r.code >= 300) throw new IOException("JointSpace " + path + ": HTTP " + r.code);
         return r.body;
     }
@@ -343,10 +358,7 @@ final class JointSpace {
 
     private static String md5(String s) {
         try {
-            byte[] d = MessageDigest.getInstance("MD5").digest(s.getBytes(UTF8));
-            StringBuilder b = new StringBuilder();
-            for (byte x : d) b.append(String.format(Locale.ROOT, "%02x", x));
-            return b.toString();
+            return Auth.hex(MessageDigest.getInstance("MD5").digest(s.getBytes(UTF8)));
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
         }

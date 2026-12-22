@@ -4,6 +4,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.Charset;
 
 /** Panel preferences stored on the TV, shared by every paired phone. */
@@ -31,7 +32,7 @@ final class Prefs {
     }
 
     /**
-     * Anonymous daily report (off by default). The random id exists only while it is on, so turning it
+     * Daily usage report (off by default). The random id exists only while it is on, so turning it
      * off and on again gives a new one that cannot be linked to the old reports.
      */
     synchronized boolean report() {
@@ -40,6 +41,16 @@ final class Prefs {
 
     synchronized String reportId() {
         return o.optString("reportId", "");
+    }
+
+    /** When the last report went out. Kept when the report is turned off, so off and on again sends no extra one. */
+    synchronized long reportSent() {
+        return o.optLong("reportSent", 0);
+    }
+
+    synchronized void setReportSent(long t) throws Exception {
+        o.put("reportSent", t);
+        save();
     }
 
     synchronized JSONArray favorites() {
@@ -79,13 +90,7 @@ final class Prefs {
             boolean on = in.getBoolean("report");
             o.put("report", on);
             if (!on) o.remove("reportId");
-            else if (o.optString("reportId", "").isEmpty()) {
-                byte[] b = new byte[16];
-                new java.security.SecureRandom().nextBytes(b);
-                StringBuilder h = new StringBuilder();
-                for (byte x : b) h.append(String.format(java.util.Locale.ROOT, "%02x", x & 0xff));
-                o.put("reportId", h.toString());
-            }
+            else if (o.optString("reportId", "").isEmpty()) o.put("reportId", Auth.randomHex(16));
         }
         if (in.has("hiddenStyles")) o.put("hiddenStyles", strings(in.getJSONArray("hiddenStyles"), 30, 40));
         if (in.has("favorites")) o.put("favorites", packages(in.getJSONArray("favorites")));
@@ -110,10 +115,12 @@ final class Prefs {
         return out;
     }
 
-    private void save() {
+    /** A setting that would be gone after a restart (the report switched off, say) must not look saved. */
+    private void save() throws HttpError {
         try {
             AdbClient.writeAll(file, o.toString().getBytes(UTF8));
-        } catch (Exception ignored) {
+        } catch (IOException e) {
+            throw new HttpError(500, "storage");
         }
     }
 }

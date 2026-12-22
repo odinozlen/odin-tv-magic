@@ -59,6 +59,7 @@ final class Picture {
             try {
                 b = brightness();
             } catch (Exception ignored) {
+                // null: the phone hides the slider
             }
         }
         String menu = null;
@@ -276,6 +277,7 @@ final class Picture {
             AdbClient.writeAll(cacheFile, new JSONObject().put("styles", new JSONArray(styles))
                     .put("current", current == null ? JSONObject.NULL : current).toString().getBytes(UTF8));
         } catch (Exception ignored) {
+            // only a cache: read from the TV again
         }
     }
 }

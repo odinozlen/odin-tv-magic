@@ -36,8 +36,9 @@ public final class MainActivity extends Activity {
     private static final int BG = Color.rgb(11, 14, 23);
     private static final int CARD = Color.rgb(24, 29, 45);
     private static final int DIM = Color.rgb(139, 147, 167);
-    private static final int FAINT = Color.rgb(100, 106, 122);
+    private static final int FAINT = Color.rgb(134, 140, 157);  // 4.5:1 on the card
     private static final int ACCENT = Color.rgb(107, 133, 255);
+    private static final int FOCUS = Color.rgb(63, 109, 228);  // white text on it: 4.6:1
     private static final int BTN = Color.rgb(40, 44, 60);
 
     private static volatile boolean pairedEvent;
@@ -294,6 +295,7 @@ public final class MainActivity extends Activity {
             getContentResolver().registerContentObserver(Settings.Global.getUriFor("development_settings_enabled"), false, observer);
             getContentResolver().registerContentObserver(Settings.Global.getUriFor("adb_enabled"), false, observer);
         } catch (Exception ignored) {
+            // no live updates then: the screen still looks every second
         }
     }
 
@@ -302,6 +304,7 @@ public final class MainActivity extends Activity {
         try {
             getContentResolver().unregisterContentObserver(observer);
         } catch (Exception ignored) {
+            // was never registered
         }
         super.onDestroy();
     }
@@ -309,6 +312,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (PanelService.panel == null) PanelService.start(this);
         visible = true;
         onScreen = true;
         shownCode = null;
@@ -439,15 +443,15 @@ public final class MainActivity extends Activity {
                 status.setText(Strings.tv("tv.starting"));
             } else {
                 int cs = p.auth.codeState();
-                if (shownCode == null || pairedEvent || (cs == Auth.CODE_EXPIRED && shownCode.length() == 6)) {
+                if (cs != Auth.CODE_LOCKED && (shownCode == null || pairedEvent || cs == Auth.CODE_EXPIRED)) {
                     if (pairedEvent) note.setText("✓ " + Strings.tv("pair.ok"));
                     pairedEvent = false;
                     showCode(p.auth.newPairingCode());
-                } else if (cs == Auth.CODE_BURNED && shownCode.length() == 6) {
-                    shownCode = "burned";
+                } else if (cs == Auth.CODE_LOCKED && !"locked".equals(shownCode)) {
+                    shownCode = "locked";  // a new code comes by itself afterwards
                     code.setText("······");
                     qr.setImageBitmap(null);
-                    note.setText(Strings.tv("tv.burned"));
+                    note.setText(Strings.tv("tv.locked"));
                 }
 
                 Setup.Step step = Setup.step(MainActivity.this, p.adb.state, !fresh);
@@ -589,8 +593,9 @@ public final class MainActivity extends Activity {
         url.setVisibility(setup && hasPhone ? View.GONE : View.VISIBLE);
         codeValid.setVisibility(setup ? View.GONE : View.VISIBLE);
         warning.setVisibility(setup ? View.GONE : View.VISIBLE);
+        forget.setVisibility(hasPhone ? View.VISIBLE : View.GONE);  // nothing to forget, and no room to spare
         code.setTextSize(setup && hasPhone ? 36 : 50);
-        if (shownCode != null && shownCode.length() == 6) url.setText(pairLine());
+        if (shownCode != null && Character.isDigit(shownCode.charAt(0))) url.setText(pairLine());
     }
 
     private String pairLine() {
@@ -639,7 +644,7 @@ public final class MainActivity extends Activity {
         b.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean has) {
-                bg.setColor(has ? ACCENT : primary ? Color.rgb(58, 70, 120) : BTN);
+                bg.setColor(has ? FOCUS : primary ? Color.rgb(58, 70, 120) : BTN);
                 bg.setStroke((int) (2 * getResources().getDisplayMetrics().density), has ? Color.WHITE : Color.TRANSPARENT);
             }
         });

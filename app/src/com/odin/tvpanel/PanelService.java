@@ -24,9 +24,18 @@ public final class PanelService extends Service {
     static volatile String error;
     private static volatile boolean started;
 
+    /**
+     * Android refuses this when the app is not in front. At boot and after an update there is an exception, but
+     * since Android 15 "boot completed" also comes when a stopped app is opened again, without one. Not a reason
+     * to end the app: the TV screen starts the panel as soon as it is visible (MainActivity.onResume).
+     */
     static void start(Context ctx) {
         appContext = ctx.getApplicationContext();
-        ctx.startForegroundService(new Intent(ctx, PanelService.class));
+        try {
+            ctx.startForegroundService(new Intent(ctx, PanelService.class));
+        } catch (IllegalStateException e) {
+            android.util.Log.w("OdinTvMagic", "panel not started from the background: " + e.getMessage());
+        }
     }
 
     @Override
@@ -41,7 +50,12 @@ public final class PanelService extends Service {
                 .setSmallIcon(R.drawable.icon)
                 .setOngoing(true)
                 .build();
-        startForeground(1, n);
+        try {
+            startForeground(1, n);
+        } catch (IllegalStateException e) {
+            // Android restarted the service by itself and does not let it be a foreground one: it runs as long as it may.
+            android.util.Log.w("OdinTvMagic", "not in the foreground: " + e.getMessage());
+        }
 
         if (started) return;
         started = true;
@@ -53,7 +67,7 @@ public final class PanelService extends Service {
                     keepWirelessDebuggingOn(app);
                     AdbClient adb = new AdbClient(getFilesDir(), new MdnsFinder(app));
                     Panel p = new Panel(app, adb, getFilesDir());
-                    HttpServer http = new HttpServer(portOrder(getFilesDir()), p, getAssets());
+                    HttpServer http = new HttpServer(portOrder(getFilesDir()), new Api(p, getAssets()));
                     port = http.port();
                     rememberPort(getFilesDir(), port);
                     panel = p;
@@ -78,6 +92,7 @@ public final class PanelService extends Service {
             java.io.File f = new java.io.File(dir, "port");
             if (f.exists()) last = Integer.parseInt(new String(java.nio.file.Files.readAllBytes(f.toPath()), "UTF-8").trim());
         } catch (Exception ignored) {
+            // start with the first port
         }
         int[] out = new int[PORTS.length + 1];
         out[0] = last > 0 ? last : PORTS[0];
@@ -89,6 +104,7 @@ public final class PanelService extends Service {
         try {
             java.nio.file.Files.write(new java.io.File(dir, "port").toPath(), String.valueOf(p).getBytes("UTF-8"));
         } catch (Exception ignored) {
+            // next start begins with the first port again
         }
     }
 
@@ -164,6 +180,7 @@ public final class PanelService extends Service {
         try {
             p.adb.shell("pm grant " + p.ctx.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS");
         } catch (Exception ignored) {
+            // tried again at the next connection
         }
     }
 

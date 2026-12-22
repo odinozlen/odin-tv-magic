@@ -4,8 +4,8 @@
 
 **Odin TV Magic, herhangi bir telefon tarayıcısını Android TV ve Google TV için hızlı bir kumandaya çevirir,
 TV'nin belleğini tek dokunuşla boşaltır ve ön yüklü gereksiz uygulamaları kapatır. Telefona uygulama yok,
-root yok, bulut yok; ev ağının dışına giden tek istek, kapatabileceğin günlük güncelleme denetimi ve yalnızca
-sen açarsan anonim rapor.**
+root yok, bulut yok; kendiliğinden yaptığı tek dış istek, günde bir kez GitHub'a güncelleme sormaktır ve onu
+kapatabilirsin ([bütün istekler](SECURITY.md#requests-outside-your-network)).**
 
 [English](README.md)
 
@@ -58,8 +58,9 @@ Panel Türkçe ya da İngilizce (telefonun diline göre, değiştirilebilir).
 
 Uygulama, TV'nin kendi hata ayıklama köprüsüyle (ADB) bir bilgisayarın yaptığı gibi, ama TV'nin içinden
 (loopback) konuşur. Böylece root gerekmeden tuşlara basabilir, uygulama açabilir ve durumu okuyabilir.
-Philips TV'lerde TV'nin yerel JointSpace API'sini de kullanır. Güncelleme denetimi ve yalnızca sen açarsan
-anonim rapor (ikisi de aşağıda) dışında hiçbir şey ağının dışına çıkmaz.
+Philips TV'lerde TV'nin yerel JointSpace API'sini de kullanır. TV ağının dışına yalnızca güncelleme denetimi,
+sen açarsan kullanım raporu (ikisi de aşağıda) ve senin başlattığın indirmeler (güncelleme, AirPlay alıcısı) için
+çıkar: [tam liste](SECURITY.md#requests-outside-your-network).
 
 ## Kurulum
 
@@ -109,7 +110,7 @@ Yeniden başlatmadan sonra uygulama kendiliğinden açılır. Google TV'de kablo
 
 ## Güncellemeler
 
-TV günde bir kez GitHub'a en yeni sürümü sorar
+TV günde bir kez (GitHub'a ulaşamazsa saatte bir) en yeni sürümü sorar
 (`https://api.github.com/repos/odinozlen/odin-tv-magic/releases/latest`; User-Agent `OdinTVMagic/<sürüm>`,
 sen ya da TV hakkında başka hiçbir bilgi gitmez). Yeni sürüm varsa panelde *"1.0.x hazır – Güncelle"*, TV
 ekranında da bir satır çıkar. Sen **Güncelle**'ye dokunmadan hiçbir şey kurulmaz. Dokununca TV APK'yı GitHub
@@ -121,21 +122,24 @@ telefonlar ve ayarlar kalır; panel yaklaşık bir dakika sonra kendiliğinden y
 - **ADB kurulumu yoksa** (temel mod) panel kuramaz: TV'de *Downloader*'ı aç, `odinozlen.com/tv` yaz ve eski
   sürümün üzerine kur (ayarlar ve eşleşmiş telefonlar kalır). Bilgisayardan: `adb install -r odin-tv-magic.apk`.
 
-## Anonim rapor (varsayılan kapalı)
+## Kullanım raporu (varsayılan kapalı)
 
-Panelin daha çok TV'de çalışması için *Ayarlar › Güncellemeler ve gizlilik › Anonim rapor gönder*
+Panelin daha çok TV'de çalışması için *Ayarlar › Güncellemeler ve gizlilik › Kullanım raporu gönder*
 anahtarını açabilirsin. Sen açana kadar **kapalıdır**. Açıkken TV günde en fazla bir kez
 `https://odinozlen.com/tv/report` adresine yalnızca şu alanları içeren küçük bir JSON gönderir:
 
-- rastgele bir kimlik (anahtarı açınca üretilir, kapatınca silinir; seninle bağı yoktur),
+- rastgele bir kimlik (anahtarı açınca üretilir, kapatınca silinir). Aynı TV'nin raporlarını birbirine bağlar
+  ama kim olduğunu göstermez,
 - uygulama sürümü, TV'nin üreticisi, markası, modeli ve Android sürümü, TV türü (Android TV / Google TV),
   TV'nin dili,
 - kurulum adımı ve panelin TV bağlantısının (ADB) çalışıp çalışmadığı,
 - hangi hızlandırma listesinin seçildiği ve **panelin kendi listelerindeki** paketlerden hangilerinin kapalı olduğu,
 - Philips'te panelin parlaklık ayarını okuyup okuyamadığı.
 
-İsim, IP adresi (sunucu saklamaz), yüklediğin uygulamalar, telefonlar ya da izlediğin hiçbir şey gitmez.
-Raporlar 12 ay sonra silinir. TV'nin ne gönderdiği
+İsim, yüklediğin uygulamalar, telefonlar ya da izlediğin hiçbir şey gitmez. IP adresin rapora yazılmaz; her web
+isteğinde olduğu gibi sunucuyu barındıran Cloudflare onu görür ve günlüklerinde bir süre tutabilir. Raporlar 12 ay
+sonra silinir; daha önce silinmesini istersen *Ne gönderiliyor* ekranındaki kimliği anahtarı kapatmadan önce bana
+gönder. Gizlilik sayfası: [odinozlen.com/gizlilik](https://odinozlen.com/gizlilik/). TV'nin ne gönderdiği
 [`Reporter.java`](app/src/com/odin/tvpanel/Reporter.java) içinde; anahtarı kapatınca hemen durur.
 
 ## Güvenlik
@@ -143,9 +147,14 @@ Raporlar 12 ay sonra silinir. TV'nin ne gönderdiği
 Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
 - **Eşleştirme:** Yalnızca TV ekranını gören bir telefon eşleşebilir. 6 haneli kod tek kullanımlık,
-  yalnızca o ekran açıkken geçerli, 5 yanlış denemede yanar.
-- **İmzalı istekler:** Her telefon rastgele 256 bitlik bir anahtar alır. İstekler HMAC-SHA256 + zaman damgası
-  + tek kullanımlık değerle imzalanır; anahtar ağda hiç dolaşmaz, kaydedilen istekler tekrar oynatılamaz.
+  yalnızca o ekran açıkken geçerlidir. 5 yanlış denemeden sonra o telefon ekran yeniden açılana
+  kadar engellenir; toplam 20 denemeden sonra 10 dakika kimse eşleşemez.
+- **İmzalı istekler:** Telefon ve TV, koddan 256 bitlik bir anahtar üretir (SPAKE2); ne kod ne anahtar ağdan
+  geçer. İstekler bu anahtarla (HMAC-SHA256), zaman damgası ve tek kullanımlık değerle imzalanır; kaydedilen
+  istekler tekrar oynatılamaz.
+- **Neye karşı korumaz:** Panel düz HTTP kullanır. Ağ trafiğini kaydedebilen biri TV'nin yanıtlarını ve paneldeki
+  klavyeyle yazdıklarını okuyabilir (şüphen varsa şifreleri oradan yazma); trafiği değiştirebilen bir saldırgan
+  sayfanın kendisini de değiştirebilir.
 - **Tarayıcı korumaları:** DNS rebinding koruması (Host yalnızca IP), CORS yok, sıkı Content-Security-Policy.
 - **Evde kullan.** Ağ/kablosuz hata ayıklama, ağdaki her cihaza TV'yi yönetmek için *izin isteme*
   imkânı verir. **Senin başlatmadığın bir "Hata ayıklamaya izin ver" penceresini asla onaylama.**
@@ -190,7 +199,7 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
 Ön yüklü uygulamaları kapatmak bellek açar ve takibi durdurur. Paneldeki *TV'yi hızlandır* bunu kısa,
 gözden geçirilmiş bir listeyle yapar: ortak Android TV listesi ve TV'ne göre kendiliğinden seçilen üretici listesi:
-[Philips](debloat/philips-android11.txt) (50PUS8507'de test edildi; kapatılınca TV'yi bozan paketler:
+[Philips](debloat/philips-android11.txt) (yalnızca Android TV 11; 50PUS8507'de test edildi; kapatılınca TV'yi bozan paketler:
 [philips-keep.txt](debloat/philips-keep.txt)), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
 [Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) ve [Xiaomi](debloat/xiaomi.txt). Üretici listeleri,
 [cleanyourtv](https://github.com/Gathin23/cleanyourtv)'nin test edilmiş listelerinde birkaç TV'de sorunsuz
@@ -217,6 +226,7 @@ Android Studio ya da Gradle gerekmez. Linux veya macOS:
 ```bash
 scripts/setup-toolchain.sh   # sabit sürümlü JDK 17 + Android SDK, sağlamaları doğrulanır
 scripts/build.sh             # -> build/odin-tv-magic.apk
+scripts/test.sh              # TV gerektirmeyen testler (Node 20+)
 ```
 
 Sürümlerde iki dosya yüklenir: `odin-tv-magic.apk` ve `odin-tv-magic.apk.sha256`
@@ -224,21 +234,22 @@ Sürümlerde iki dosya yüklenir: `odin-tv-magic.apk` ve `odin-tv-magic.apk.sha2
 
 ## Uyumluluk
 
-Her sürüm uçtan uca bir testten geçer. Test şu adımları kapsar:
-- Kurulum, ADB onayı ve telefon eşleştirme
-- Güvenlik kontrolleri
-- Uygulamalar, kumanda, ses, ekran görüntüsü, klavye
-- Temizlik, launcher, hızlandırma ve geri alma
-- Yedek port ve yeniden başlatma sonrası açılma
+Bir sürümden önce emülatörlerde uçtan uca bir test çalışır: kurulum, ADB onayı, telefon eşleştirme, güvenlik
+kontrolleri, uygulamalar, kumanda, ses, ekran görüntüsü, klavye, temizlik, launcher, hızlandırma ve geri alma, yedek
+port, yeniden başlatma sonrası açılma. 1.0.7 sonuçları:
 
 | Sistem | Sonuç |
 |---|---|
-| Philips 50PUS8507 (Android TV 11, gerçek TV) | Tüm özellikler, her gün kullanılıyor |
-| Android TV 16 (emülatör) | 39/39 |
-| Google TV 14 (emülatör) | 39/39 |
-| Android TV 13 (emülatör) | 39/39 |
-| Android TV 12 (emülatör) | 39/39, TV "Her zaman izin ver"i unutsa bile |
-| Android 11, 9 ve 8 (sistem imajları) | Tüm panel işlevleri; ses tuşları ses donanımı olmadan test edilemiyor |
+| Android TV 12, 13, 14 ve 16 (emülatör) | bütün denetimler geçti (97–98) |
+| Google TV 12, 13, 14 ve 16, 16 KB bellek sayfalı olan dahil (emülatör) | bütün denetimler geçti (97–98) |
+| Android 11, 9 ve 8 (telefon imajları) | ses donanımı isteyen ses tuşları dışında hepsi |
+| Diğer markaların listeleri ve sahte bir Philips TV (emülatör) | 50 testin 50'si |
+| Philips 50PUS8507 (Android TV 11, gerçek TV) | Tüm özellikler, en son 1.0.4 ile denendi |
+
+"Hata ayıklamaya izin ver" penceresi cevapsız kapatılırsa Android onu bazen *USB hata ayıklama* kapatılıp açılana kadar
+yeniden göstermez; TV ekranı ve telefon bunu söyler. Emülatörde denenemeyenler: HDMI girişleri, Ambilight ve
+görüntü ayarları, HDMI ARC üzerinden ses. Uygulamayı başka bir TV'de denersen modeli ve nelerin çalıştığını yazan bir
+[bildirim](https://github.com/odinozlen/odin-tv-magic/issues) çok işe yarar.
 
 - **Android 8 ve üstü.** Saf Java, yerel kod yok: 32/64 bit ARM ve x86'da çalışır.
 - **Bağlantı:** Çoğu TV'de *USB hata ayıklama*yı açmak yeterli; TV'lerde USB veri bağlantısı olmadığı için ADB ağdan dinler. Bazı TV'lerde ayrıca *Ağ üzerinden hata ayıklama* anahtarı vardır. Android 12+ panelden eşleştirme koduyla *Kablosuz hata ayıklama* da kullanabilir.

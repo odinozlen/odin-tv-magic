@@ -142,7 +142,7 @@ uninstall first (that wipes them and the phones must pair again).
   locally). Explain that the data (paired phones) is lost if they switch, and ask before uninstalling that
   app (it is the person's own app, not a system package; rule 1 is about the TV's packages).
 - The daily check asks only `api.github.com` (no personal data) and can be turned off in *Settings ›
-  Updates*.
+  Updates and privacy*. The usage report there is off unless the person turns it on; do not turn it on for them.
 
 ## Known pitfalls
 
@@ -171,13 +171,18 @@ uninstall first (that wipes them and the phones must pair again).
 ## Working on the code
 
 - Java 8 source, no Gradle, no dependencies: `app/src`. Web UI: `app/web` (no build step).
-- `scripts/build.sh` must stay warning-free. Test on a TV or the Android TV / Google TV emulator.
+- `scripts/build.sh` fails on compiler warnings. Then run `scripts/test.sh` and `scripts/lint.sh` (no TV
+  needed), and test on a TV or the Android TV / Google TV emulator ([docs/testing.md](docs/testing.md)).
+- Pairing exists three times and must stay in step: `Auth.java` + `Spake2.java`, `app/web/crypto.js`,
+  `tests/pairing.py`. `scripts/test.sh` runs the first two against each other.
+- Every request the app makes outside the home network is listed in SECURITY.md; keep the list complete.
 - Security model: [SECURITY.md](SECURITY.md). Do not weaken it (Host check, pairing, request signing,
-  fixed command list). Anything from the network must never reach the shell unvalidated.
+  local-network check, fixed command list). Anything from the network must never reach the shell unvalidated.
 - Every user-facing string exists in English and Turkish (`Strings.java`, `app/web/app.js`).
-- The update check (`Updater.java`) talks only to GitHub over HTTPS. For tests, build with
+- The update check (`Updater.java`) talks only to GitHub, the usage report (`Reporter.java`) only to
+  `odinozlen.com`, both over HTTPS. For tests of either, build with
   `ODIN_UPDATE_TEST_BASE=http://10.0.2.2:8765` (emulator host): it reads `<base>/latest.json` (same shape as
-  GitHub's release JSON) and the assets under `<base>/`; the test copy's manifest also needs
+  GitHub's release JSON) and the assets under `<base>/`, and posts the report to `<base>/tv/report`; the test copy's manifest also needs
   `android:usesCleartextTraffic="true"`. Never release such a build; release builds leave it empty.
 - Never rename or remove the launcher entry `com.odin.tvpanel/.Magic` (activity-alias in the
   manifest) or the package id: launchers remember the exact component of a tile, and existing
@@ -189,6 +194,7 @@ uninstall first (that wipes them and the phones must pair again).
    the new version.
 2. Build with the release key: `K=$HOME/.odin-tv-magic; ODIN_KEYSTORE=$K/release.jks
    ODIN_KEYSTORE_PASS="$(cat $K/release.pass)" sh scripts/build.sh` (warning-free; never commit or move the key).
+   Run the emulator tests with exactly this APK and put the results in both READMEs (*Compatibility*).
 3. `cd build && shasum -a 256 odin-tv-magic.apk > odin-tv-magic.apk.sha256`
 4. Tag `vX.Y.Z` and create the GitHub release with **both** `odin-tv-magic.apk` and
    `odin-tv-magic.apk.sha256` (exactly these names) and the SHA-256 in the notes. Without the `.sha256`

@@ -117,16 +117,19 @@ final class Surprise {
             phase = PHASE_CLOSE;
             try {
                 if (amb) p.ambilightNormal();
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                p.log("party mode: Ambilight not restored: " + e);
             }
             try {
                 if (volume != null) restoreVolume(volume);
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                p.log("party mode: volume not restored: " + e);
             }
             try {
                 SystemClock.sleep(600);
                 key("KEYCODE_HOME", "Home");
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                p.log("party mode: could not go home: " + e);
             }
             p.log("party mode end");
         }
@@ -202,6 +205,7 @@ final class Surprise {
                         Thread.sleep(160);
                     }
                 } catch (Exception ignored) {
+                    // stopped, or no Ambilight: the show goes on without it
                 }
             }
         }, "rainbow");

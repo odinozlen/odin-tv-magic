@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.0.7
+
+Security and reliability. **Please update:** up to 1.0.6 any device on your network could crash the app.
+
+Security
+
+- **Any device on the network could crash the app** with one specially made request, without pairing (it started again by
+  itself). Fixed.
+- **Pairing no longer sends the key over the network.** Up to 1.0.6 the TV answered the 6-digit code with the phone's key,
+  readable for anyone recording the home network at that moment. Now phone and TV derive the key from the code (SPAKE2).
+  Paired phones keep working; if you paired on a network you do not trust, remove the phone and pair again.
+- A recorded request is refused after a restart of the app too; before, one less than 2 minutes old could be sent again.
+- Slow or hostile clients can no longer block the panel, one device can no longer burn the pairing code for the others, and
+  connections from outside the home network are refused (TVs with a public IPv6 address).
+- The AirPlay receiver gets its permissions only when it is the app this panel installs, not any app of that name.
+- SECURITY.md lists every request outside your network and says what plain HTTP does not protect.
+
+Fixes
+
+- **Never without a home screen.** On TVs where the stock launcher had to be turned off (Philips), removing the launcher you
+  chose left the TV with an empty screen. The panel now turns the stock one on again by itself.
+- **Speed up the TV showed only a few of its suggestions on Android 11 and newer.** Android hides packages without a tile
+  from other apps, and those are most of the ones worth turning off; the list is now read over ADB. Turn off a few at a time
+  and check inputs, sound and the remote. A screen reader that is in use (TalkBack) is no longer suggested, and newer Philips
+  sets (Google TV) get only the common list: the Philips one was tested on Android TV 11.
+- **Android 15 and newer:** opening the app after it had been stopped could end it at once when another screen was in front.
+- **Philips:** when the TV forgot the pairing (factory reset), the panel offers to pair again instead of failing.
+- When the TV's storage is full, pairing and settings say so instead of looking saved and being gone after a restart.
+- The TV's setup screen fits on 1080p again.
+
+Better to use
+
+- **Accessibility:** the D-pad, switches and sheets work with TalkBack, screen readers in general and a keyboard, and every
+  button has a name in both languages. Texts and buttons have enough contrast (4.5:1), controls are at least 44 px high,
+  pinch zoom works, *reduce motion* is respected.
+- Clearer texts: in *Speed up the TV* apps without a readable name show what they do; error messages say what to do next; a TV
+  that is off is named as such instead of "Load failed". Opened inside another app (a chat, a QR scanner), the page asks to
+  continue in the phone's own browser, because such apps may forget the pairing.
+- **Usage report** (was "anonymous report", still off by default): really at most once a day now, also across restarts and
+  switching it off and on. The new name is the honest one: its random id ties the reports of one TV together. Privacy text:
+  odinozlen.com/gizlilik.
+
 ## 1.0.6
 
 - **Anonymous report, off by default.** *Settings › Updates and privacy › Send anonymous report* sends, at most

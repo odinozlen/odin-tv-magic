@@ -11,14 +11,12 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -147,31 +145,13 @@ final class Updater {
         } catch (Exception e) {
             throw new IOException("update.net");
         }
-        String tag = r.optString("tag_name");
-        Matcher m = TAG.matcher(tag);
-        if (!m.matches() || r.optBoolean("draft") || r.optBoolean("prerelease")) throw new IOException("update.net");
-        String version = m.group(1) + "." + m.group(2) + "." + m.group(3);
-        String apk = null, sha = null;
-        long size = 0;
-        JSONArray assets = r.optJSONArray("assets");
-        for (int i = 0; assets != null && i < assets.length(); i++) {
-            JSONObject a = assets.getJSONObject(i);
-            String url = a.optString("browser_download_url");
-            if (!url.startsWith(ASSETS)) continue;
-            if (APK.equals(a.optString("name"))) {
-                apk = url;
-                size = a.optLong("size");
-            } else if (SHA.equals(a.optString("name"))) {
-                sha = url;
-            }
-        }
-        String html = r.optString("html_url");
+        Release found = release(r);
         synchronized (this) {
-            latest = version;
-            notesUrl = html.startsWith(NOTES) ? html : NOTES + "latest";
-            apkUrl = apk;
-            shaUrl = sha;
-            apkSize = size;
+            latest = found.version;
+            notesUrl = found.notes;
+            apkUrl = found.apk;
+            shaUrl = found.sha;
+            apkSize = found.size;
             lastCheck = System.currentTimeMillis();
             save();
             if ("error".equals(state)) {  // a fresh check starts over
@@ -179,7 +159,35 @@ final class Updater {
                 errorKey = null;
             }
         }
-        if (available()) p.log("update available: " + version);
+        if (available()) p.log("update available: " + found.version);
+    }
+
+    static final class Release {
+        String version, notes, apk, sha;
+        long size;
+    }
+
+    /** What GitHub's answer says about the latest release. Only files of this repository's releases count. */
+    static Release release(JSONObject r) throws IOException {
+        Matcher m = TAG.matcher(r.optString("tag_name"));
+        if (!m.matches() || r.optBoolean("draft") || r.optBoolean("prerelease")) throw new IOException("update.net");
+        Release out = new Release();
+        out.version = m.group(1) + "." + m.group(2) + "." + m.group(3);
+        String html = r.optString("html_url");
+        out.notes = html.startsWith(NOTES) ? html : NOTES + "latest";
+        JSONArray assets = r.optJSONArray("assets");
+        for (int i = 0; assets != null && i < assets.length(); i++) {
+            JSONObject a = assets.optJSONObject(i);
+            String url = a == null ? "" : a.optString("browser_download_url");
+            if (!url.startsWith(ASSETS)) continue;
+            if (APK.equals(a.optString("name"))) {
+                out.apk = url;
+                out.size = a.optLong("size");
+            } else if (SHA.equals(a.optString("name"))) {
+                out.sha = url;
+            }
+        }
+        return out;
     }
 
     private void save() {
@@ -187,7 +195,8 @@ final class Updater {
             JSONObject o = new JSONObject().put("lastCheck", lastCheck).put("latest", latest)
                     .put("notes", notesUrl).put("apk", apkUrl).put("sha", shaUrl).put("size", apkSize);
             AdbClient.writeAll(stateFile, o.toString().getBytes("UTF-8"));
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            p.log("update state not saved: " + e);
         }
     }
 
@@ -341,11 +350,17 @@ final class Updater {
         return Build.VERSION.SDK_INT >= 28 && i.signingInfo != null;
     }
 
+    /** SHA-256 of the certificates an installed app is signed with. */
+    static Set<String> signers(Context ctx, String pkg) throws PackageManager.NameNotFoundException {
+        PackageInfo i = ctx.getPackageManager().getPackageInfo(pkg, signingFlags());
+        return signers(i, hasSigningInfo(i));
+    }
+
     /** SHA-256 of each signing certificate. */
     @SuppressWarnings("deprecation")
     private static Set<String> signers(PackageInfo i, boolean modern) {
         Signature[] s;
-        if (modern) {
+        if (modern && Build.VERSION.SDK_INT >= 28) {
             if (i.signingInfo.hasMultipleSigners()) {
                 s = i.signingInfo.getApkContentsSigners();
             } else {
@@ -368,24 +383,11 @@ final class Updater {
     }
 
     private void adbInstall() throws Exception {
-        AdbClient.Stream s = p.adb.openStream("exec:cmd package install -r -S " + apkFile.length());
-        try {
-            FileInputStream in = new FileInputStream(apkFile);
-            try {
-                byte[] buf = new byte[32 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) s.write(n == buf.length ? buf : Arrays.copyOf(buf, n));
-            } finally {
-                in.close();
-            }
-            // Normally this process is stopped before the answer arrives.
-            String result = s.awaitOutput(180_000);
-            if (!result.contains("Success")) {
-                p.log("update install: " + result.trim());
-                throw new IOException(result.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ? "update.signature" : "update.failed");
-            }
-        } finally {
-            s.close();
+        // Normally this process is stopped before the answer arrives.
+        String result = p.adb.install(apkFile, true, 180_000);
+        if (!result.contains("Success")) {
+            p.log("update install: " + result.trim());
+            throw new IOException(result.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ? "update.signature" : "update.failed");
         }
     }
 

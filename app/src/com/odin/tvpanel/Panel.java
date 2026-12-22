@@ -168,10 +168,12 @@ final class Panel {
             try {
                 out.put("media", mediaState(adb.shell("dumpsys media_session"), fg));
             } catch (Exception ignored) {
+                // unknown: the phone hides the media buttons
             }
             try {
                 out.put("foreground_home", fg.length() > 0 && fg.equals(pkgOf(launchers.current())));
             } catch (Exception ignored) {
+                // unknown: treated as not the home screen
             }
             a.put("ok", true);
         } catch (Exception e) {
@@ -261,6 +263,7 @@ final class Panel {
                 try {
                     d.put(line.substring(0, c).trim(), Long.parseLong(parts[0]));
                 } catch (NumberFormatException ignored) {
+                    // not a number: not one we use
                 }
             }
         } finally {
@@ -321,7 +324,8 @@ final class Panel {
                         SystemClock.sleep(1000);
                         try {
                             adb.reboot();
-                        } catch (Exception ignored) {
+                        } catch (Exception e) {
+                            log("reboot failed: " + e);
                         }
                     }
                 }).start();
@@ -502,7 +506,8 @@ final class Panel {
                     new android.content.Intent("android.media.tv.TvInputService"), PackageManager.GET_META_DATA)) {
                 if (r.serviceInfo != null) out.add(r.serviceInfo.packageName);
             }
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            log("TV inputs unknown: " + e);
         }
         return out;
     }
@@ -514,37 +519,38 @@ final class Panel {
         return slash > 0 ? c.substring(0, slash) : c;
     }
 
-    /** Packages whose media session is playing/buffering (dumpsys media_session). */
+    private static final Pattern SESSION_PKG = Pattern.compile("^\\s+package=(\\S+)");
+    private static final Pattern SESSION_STATE = Pattern.compile("state=PlaybackState \\{state=(\\d+)");
+
+    /** `dumpsys media_session` -> {package, PlaybackState number} of every session that has a state. */
+    private static List<String[]> mediaSessions(String dump) {
+        List<String[]> out = new ArrayList<>();
+        for (String block : dump.split("\\n(?=\\s+package=)")) {
+            Matcher p = SESSION_PKG.matcher(block), s = SESSION_STATE.matcher(block);
+            if (p.find() && s.find()) out.add(new String[]{p.group(1), s.group(1)});
+        }
+        return out;
+    }
+
+    /** 3 playing, 4 fast-forwarding, 5 rewinding, 6 buffering, 8 connecting. */
+    private static boolean playing(String state) {
+        return "34568".contains(state) && state.length() == 1;
+    }
+
+    /** Packages whose media session is playing or about to. */
     static Set<String> playingMedia(String dump) {
         Set<String> out = new HashSet<>();
-        String[] blocks = dump.split("\\n(?=\\s+package=)");
-        Pattern pkg = Pattern.compile("^\\s+package=(\\S+)");
-        Pattern st = Pattern.compile("state=PlaybackState \\{state=(\\d+)");
-        for (String b : blocks) {
-            Matcher p = pkg.matcher(b);
-            Matcher s = st.matcher(b);
-            if (p.find() && s.find()) {
-                int state = Integer.parseInt(s.group(1));
-                // 3 playing, 4 fast-forwarding, 5 rewinding, 6 buffering, 8 connecting
-                if (state == 3 || state == 4 || state == 5 || state == 6 || state == 8) out.add(p.group(1));
-            }
-        }
+        for (String[] s : mediaSessions(dump)) if (playing(s[1])) out.add(s[0]);
         return out;
     }
 
     /** "playing", "paused" or "none": the media session state of one package (dumpsys media_session). */
     static String mediaState(String dump, String pkg) {
         String best = "none";
-        if (pkg == null || pkg.isEmpty()) return best;
-        Pattern pp = Pattern.compile("^\\s+package=(\\S+)");
-        Pattern st = Pattern.compile("state=PlaybackState \\{state=(\\d+)");
-        for (String b : dump.split("\\n(?=\\s+package=)")) {
-            Matcher p = pp.matcher(b);
-            Matcher m = st.matcher(b);
-            if (!p.find() || !pkg.equals(p.group(1)) || !m.find()) continue;
-            int state = Integer.parseInt(m.group(1));
-            if (state == 3 || state == 4 || state == 5 || state == 6 || state == 8) return "playing";
-            if (state == 2) best = "paused";
+        for (String[] s : mediaSessions(dump)) {
+            if (!s[0].equals(pkg)) continue;
+            if (playing(s[1])) return "playing";
+            if ("2".equals(s[1])) best = "paused";
         }
         return best;
     }
@@ -767,6 +773,7 @@ final class Panel {
                 try {
                     if (Integer.parseInt(hex.substring(2), 16) == bit) return true;
                 } catch (NumberFormatException ignored) {
+                    // not a device mask
                 }
             }
         }
@@ -792,6 +799,7 @@ final class Panel {
                 JSONObject v = volume();
                 if (!v.optBoolean("fixed")) return new Result(200, "vol.set", v.getInt("current"));
             } catch (Exception ignored) {
+                // the key was sent; only the new level is unknown
             }
             return new Result(200, step > 0 ? "vol.up" : "vol.down");
         }
@@ -964,11 +972,41 @@ final class Panel {
 
     // ---------------- maintenance ----------------
 
+    private void ensureHome() {
+        try {
+            launchers.ensureHome();
+        } catch (Exception e) {
+            log("home screen check: " + e);  // no ADB right now: the next look tries again
+        }
+    }
+
+    /** Looks after the home screen when an app goes away (removed, or turned off in Settings). */
+    private void watchPackages() {
+        android.content.IntentFilter f = new android.content.IntentFilter(android.content.Intent.ACTION_PACKAGE_REMOVED);
+        f.addAction(android.content.Intent.ACTION_PACKAGE_CHANGED);
+        f.addDataScheme("package");
+        ctx.registerReceiver(new android.content.BroadcastReceiver() {
+            @Override
+            public void onReceive(Context c, android.content.Intent i) {
+                if (i.getBooleanExtra(android.content.Intent.EXTRA_REPLACING, false)) return;  // only an update
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        SystemClock.sleep(2000);
+                        ensureHome();
+                    }
+                }, "home-check").start();
+            }
+        }, f);
+    }
+
     void startWatchdog() {
+        watchPackages();
         ScheduledExecutorService ex = Executors.newSingleThreadScheduledExecutor();
         ex.scheduleWithFixedDelay(new Runnable() {
             @Override
             public void run() {
+                ensureHome();
                 if (!hasLogger()) return;
                 String now = new SimpleDateFormat("HH:mm", Locale.ROOT).format(new Date());
                 try {
@@ -997,6 +1035,7 @@ final class Panel {
             w.write(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(new Date()) + "  " + msg + "\n");
             w.close();
         } catch (IOException ignored) {
+            // no log then (storage full): never stop the panel for it
         }
     }
 

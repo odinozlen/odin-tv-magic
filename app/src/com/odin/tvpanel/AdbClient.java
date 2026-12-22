@@ -4,7 +4,6 @@ import android.util.Base64;
 
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
-import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -154,6 +153,17 @@ final class AdbClient {
      */
     Stream openStream(String service) throws IOException, GeneralSecurityException {
         return new Stream(openChannel(service, Channel.STREAM_OUTPUT_LIMIT));
+    }
+
+    /** Streams an APK into the TV's own installer (`cmd package install`); returns what it answered. */
+    String install(File apk, boolean replace, long timeoutMs) throws IOException, GeneralSecurityException {
+        try (Stream s = openStream("exec:cmd package install " + (replace ? "-r " : "") + "-S " + apk.length());
+             FileInputStream in = new FileInputStream(apk)) {
+            byte[] buf = new byte[Stream.CHUNK];
+            int n;
+            while ((n = in.read(buf)) > 0) s.write(n == buf.length ? buf : java.util.Arrays.copyOf(buf, n));
+            return s.awaitOutput(timeoutMs);
+        }
     }
 
     static final class Stream implements java.io.Closeable {
@@ -330,6 +340,7 @@ final class AdbClient {
             try {
                 c.socket.close();
             } catch (IOException ignored) {
+                // already closed
             }
             for (Channel ch : channels.values()) ch.onClose();
             channels.clear();
@@ -436,6 +447,7 @@ final class AdbClient {
                 try {
                     s.send(A_CLSE, localId, remoteId, null);
                 } catch (IOException ignored) {
+                    // the connection is gone, and the stream with it
                 }
             }
         }
@@ -498,6 +510,11 @@ final class AdbClient {
             boolean sentKey = false;
             while (true) {
                 Msg m = read(c.in);
+                // The wireless-debugging port comes from a network announcement, which others can fake. The real one
+                // speaks TLS and never asks for a signature; do not sign for anybody else.
+                if (port != CLASSIC_PORT && m.cmd != A_STLS && !(m.cmd == A_CNXN && c.socket instanceof SSLSocket)) {
+                    throw new IOException("adb.failed");
+                }
                 if (m.cmd == A_CNXN) {
                     state = "adb.connected";
                     awaitingApproval = false;
@@ -567,6 +584,7 @@ final class AdbClient {
         try {
             c.socket.close();  // awaitApproval ends with "not approved"
         } catch (IOException ignored) {
+            // already closed
         }
         for (int i = 0; i < 20 && awaitingApproval; i++) {
             try {
@@ -611,6 +629,7 @@ final class AdbClient {
             try {
                 c.socket.close();
             } catch (IOException ignored) {
+                // already closed
             }
         } finally {
             pendingApproval = null;
@@ -645,6 +664,7 @@ final class AdbClient {
     }
 
     private byte[] sign(byte[] token) throws GeneralSecurityException {
+        if (token.length != 20) throw new GeneralSecurityException("not an ADB token");
         Cipher c = Cipher.getInstance("RSA/ECB/NoPadding");
         c.init(Cipher.ENCRYPT_MODE, keys.getPrivate());
         c.update(SIGNATURE_PADDING);
@@ -714,7 +734,7 @@ final class AdbClient {
         if (!tmp.renameTo(f)) throw new IOException("cannot write " + f.getName());
     }
 
-    private static final class Msg {
+    static final class Msg {
         int cmd, arg0, arg1;
         byte[] data;
     }

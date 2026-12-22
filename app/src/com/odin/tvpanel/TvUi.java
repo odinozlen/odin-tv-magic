@@ -24,8 +24,11 @@ final class TvUi {
         this.adb = adb;
     }
 
+    /** Not on /sdcard: apps with storage access could read the screen there, or leave a file of their own. */
+    private static final String DUMP = "/data/local/tmp/odin-ui.xml";
+
     List<Node> dump() throws Exception {
-        String xml = adb.shell("uiautomator dump /sdcard/odin-ui.xml >/dev/null 2>&1; cat /sdcard/odin-ui.xml; rm -f /sdcard/odin-ui.xml");
+        String xml = adb.shell("rm -f " + DUMP + "; uiautomator dump " + DUMP + " >/dev/null 2>&1; cat " + DUMP + "; rm -f " + DUMP);
         List<Node> nodes = new ArrayList<>();
         int start = xml.indexOf("<?xml");
         if (start < 0) return nodes;

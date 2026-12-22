@@ -74,6 +74,7 @@ public final class HackerActivity extends Activity {
                 Map<String, Long> m = Panel.meminfo();
                 ram = String.valueOf(m.get("MemTotal") / 1024);
             } catch (Exception ignored) {
+                // decoration only
             }
             lines = new String[]{
                     "$ ./odin_breach --target " + MainActivity.ip(),
