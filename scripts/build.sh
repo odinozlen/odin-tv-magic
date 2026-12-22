@@ -59,6 +59,7 @@ echo "[3/6] dex"
 
 echo "[4/6] package"
 (cd "$OUT" && zip -q unsigned.apk classes.dex)
+(cd "$ROOT" && zip -q "$OUT/unsigned.apk" LICENSE NOTICE LICENSES/Apache-2.0.txt)
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "[5/6] sign"

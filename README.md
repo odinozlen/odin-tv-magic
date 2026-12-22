@@ -67,6 +67,11 @@ it on (both below), and downloads you start yourself (an update, the AirPlay rec
 **What you need:** an Android TV / Google TV (Android 8+) and a phone on the same Wi-Fi. Your phone only
 needs a browser.
 
+**Know before you start:** the full setup turns on the TV's debugging bridge (ADB). Any device on your network can then *ask*
+to control the TV, and the TV shows a window for each. Say yes only to the one you caused, and use this only on a home network
+you trust ([more](SECURITY.md#what-you-must-do)). What the panel changes can be undone, but not by removing the app:
+[do that first](#before-you-remove-the-app).
+
 **You use it from your phone.** The TV app only shows the setup and a QR code; the remote, apps and
 settings open on the phone. A computer (or an AI assistant on it) is only needed to install, if at all.
 
@@ -82,6 +87,9 @@ settings open on the phone. A computer (or an AI assistant on it) is only needed
      ```
      or `scripts/tv.sh install <tv-ip>`. Google TV without port 5555: pair your computer first with
      `adb pair <tv-ip>:<pairing-port>` (Developer options › Wireless debugging › Pair device with pairing code).
+   The app is not in the Play Store, so the TV asks whether *Downloader* may install unknown apps (you can take that back
+   afterwards) and Play Protect may want to check it first. Leave Play Protect on. If it refuses the app, please
+   [tell me](https://github.com/odinozlen/odin-tv-magic/issues) instead of turning it off.
 2. **Open "Odin TV Magic" on the TV and scan the QR code with your phone camera.** The panel opens on the
    phone and the phone is paired; it starts in *basic mode* (below). Add it to the phone's home screen so it
    opens like an app, without the QR code: iPhone: Safari *Share › Add to Home Screen*; Android: Chrome
@@ -149,7 +157,7 @@ switch off). Privacy page: [odinozlen.com/gizlilik](https://odinozlen.com/gizlil
 Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 - **Pairing:** only a phone that saw the TV screen can pair. The 6-digit code is single-use, valid only
-  while the TV screen is open. After 5 wrong tries a phone is locked out until the screen is
+  while the TV screen is open. After 5 tries without the right code a phone is locked out until the screen is
   reopened; after 20 in total nobody can pair for 10 minutes.
 - **Signed requests:** phone and TV work out a 256-bit key from the code (SPAKE2); neither the code nor the key
   is sent over the network. Requests are signed with it (HMAC-SHA256) plus a timestamp and a nonce, so recorded
@@ -167,16 +175,15 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 ## Troubleshooting
 
-- **"Allow debugging?" never appears:** press *Show the window again* on the TV's setup screen (or *Check again* in the panel). If it is still missing, the TV's ADB is stuck on an old prompt: turn *USB debugging* off and on again in Developer options.
+- **"Allow debugging?" does not appear, or does not come back:** press *Show the window again* on the TV's setup screen (or
+  *Check again* in the panel). Still nothing: an earlier window was closed without an answer, and Android skips new ones until
+  you turn *USB debugging* off and on again in Developer options. If that does not help either, run `adb tcpip 5555` once from a
+  computer (it restarts the TV's ADB) and press *Check again*.
 - **The setup button does not open the settings screen** (some brands hide it): the step shows the menu path to use instead.
-
 - **`adb connect` says "No route to host" on macOS although the TV answers ping:** macOS blocks local-network
   access for that program. Allow your terminal in *System Settings › Privacy & Security › Local Network*, or
   run `adb kill-server` and start adb again from a terminal that is allowed.
-- **Panel says "Approve Allow debugging?" but nothing is on the TV, even after the steps above:** the TV
-  thinks a prompt is still open. Run `adb tcpip 5555` once from a computer (restarts the TV's ADB), then
-  press *Check again* in the panel.
-- **Philips: no PIN appears, or Ambilight does not react:** the panel now says why (the TV refused
+- **Philips: no PIN appears, or Ambilight does not react:** the panel says why (the TV refused
   pairing, JointSpace does not answer, or the TV ignored the command). Open *Picture › Philips diagnostics*,
   copy the text and add it to your [issue](https://github.com/odinozlen/odin-tv-magic/issues): it lists
   only the TV model, Android version and what its JointSpace API reports. Newer Philips Google TV
@@ -185,12 +192,9 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
   ready to connect* means the receiver runs; the sheet shows the three steps on the iPhone (same Wi-Fi,
   Control Center › *Screen Mirroring*, pick the name shown there, by default *Android AirPlay*). *Off*: tap
   *Turn on*. On the TV the app is called *AirPlay Server* (under Apps); it does not need to stay open.
-  Before 1.0.3 the panel installed it but on Android 12+ / Google TV did not start it: tap *Turn on* once.
-  The iPhone connects but the TV shows nothing: update to 1.0.4 (it lets the receiver open its screen).
+  The iPhone connects but the TV shows nothing: update Odin TV Magic, then turn AirPlay off and on on the iPhone.
   For videos use the AirPlay button inside the app (YouTube, Photos): screen mirroring can drift out of
   sync on some TVs, in-app AirPlay stays in sync.
-- **"Allow debugging?" does not come back:** if it was closed without an answer, Android waits for it and
-  skips new ones. Turn *USB debugging* off and on in Developer options; the app then asks again.
 - **The panel worked, now the phone says the TV is off or not on this network, but the TV is on:** the router gave the TV
   another address. Open *Odin TV Magic* on the TV and scan the QR code again. To keep it from happening, reserve a fixed
   address for the TV in your router.
@@ -203,13 +207,14 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
 
 ## Debloat (optional)
 
-Removing pre-installed apps frees memory and stops tracking. The panel's *Speed up the TV* does this with a
+Turning off pre-installed apps frees memory and stops their tracking. The panel's *Speed up the TV* does this with a
 short reviewed list: the common Android TV one plus the maker's own, picked automatically:
 [Philips](debloat/philips-android11.txt) (Android TV 11 only; tested on a 50PUS8507, with a [keep list](debloat/philips-keep.txt)
 of packages that break the TV when disabled), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
 [Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) and [Xiaomi](debloat/xiaomi.txt). The maker lists
 take only what was turned off on several sets in [cleanyourtv](https://github.com/Gathin23/cleanyourtv)'s
-tested lists without breaking anything. From a computer:
+tested lists without breaking anything. I have not tried the Grundig / Beko, TCL, Sony, Hisense and Xiaomi lists on a real set
+myself: turn off a few at a time and check inputs, sound and the remote. From a computer:
 
 ```bash
 scripts/tv.sh baseline <tv-ip>                                  # save the current state first
@@ -219,7 +224,9 @@ scripts/tv.sh restore  <tv-ip>                                  # undo everythin
 
 Only `pm disable-user` is used, never uninstall. Edit the list first and keep what you use.
 
-**Before you remove Odin TV Magic from the TV:** what it changed stays changed. Turn the apps back on first (*Speed up
+### Before you remove the app
+
+What Odin TV Magic changed stays changed. Turn the apps back on first (*Speed up
 the TV*), and if you chose another home screen, press *Restore original home screen* in the panel. Removed it already?
 Install it again and do the same; the apps it turned off are still listed. Or with a computer:
 `adb shell pm list packages -d` shows what is off, `adb shell pm enable <package>` turns it on.
@@ -241,7 +248,10 @@ scripts/test.sh              # tests that need no TV (Node 20+)
 
 `setup-toolchain.sh` asks you to accept Google's Android SDK license. Releases upload two files:
 `odin-tv-magic.apk` and `odin-tv-magic.apk.sha256` (`shasum -a 256 odin-tv-magic.apk`); the in-app update
-refuses a release without the checksum file. Builds are signed with a personal key
+refuses a release without the checksum file.
+
+**Check a release yourself:** build its tag (`git checkout v1.0.8`) and unpack your APK and the published one. With the pinned
+tools everything but the signature in `META-INF` is the same. Your own builds are signed with a personal key
 created in `~/.odin-tv-magic/` (keep it: Android only accepts updates signed with the same key).
 
 ## Compatibility
@@ -261,7 +271,7 @@ reboot. Results for 1.0.8:
 When "Allow debugging?" was closed unanswered, Android does not always show it again until *USB debugging* is turned off
 and on; the TV screen and the phone say so. Not covered by emulators: HDMI inputs, Ambilight and
 picture settings, sound over HDMI ARC. If you try the app on another TV, an
-[issue](https://github.com/odinozlen/odin-tv-magic/issues) with the model and what works helps a lot.
+[short report](https://github.com/odinozlen/odin-tv-magic/issues/new/choose) with the model and what works helps a lot.
 
 Notes:
 
@@ -281,13 +291,18 @@ Notes:
 ## Credits
 
 - Philips JointSpace protocol and pairing: [pylips](https://github.com/eslavnov/pylips), [ha-philipsjs](https://github.com/danielperna84/ha-philipsjs)
-- SPAKE2 for wireless-debugging pairing: written from [BoringSSL](https://boringssl.googlesource.com/boringssl/) (Apache-2.0), protocol from AOSP `adb`
+- SPAKE2, for pairing the phone and for wireless debugging: written from [BoringSSL](https://boringssl.googlesource.com/boringssl/) (Apache-2.0), protocol from AOSP `adb`
 - QR codes: [Nayuki QR Code generator](https://www.nayuki.io/page/qr-code-generator-library) (MIT)
 - Maker debloat lists: selected from [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'s tested per-model lists (MIT)
 - Similar idea, different scope: [TV Remote](https://github.com/Legvan/tv-remote)
 
-See [NOTICE](NOTICE) for licenses. Philips and Ambilight are trademarks of Koninklijke Philips N.V.;
-this project is not affiliated with Philips or TP Vision.
+See [NOTICE](NOTICE) for licenses. The AirPlay receiver is a separate app under its own license
+([source](https://github.com/jqssun/android-airplay-server)); it is not part of this APK. Philips and Ambilight are trademarks of
+Koninklijke Philips N.V., AirPlay of Apple Inc.; other names belong to their owners. This project is not affiliated with any of them.
+
+## Contributing
+
+Problems, results from your TV and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Author
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The licence texts of the code this app builds on (Apache 2.0, MIT) are now inside the APK too.
+- README: what turning on ADB means, what Play Protect may ask, how to check a release against its source; new phone pictures.
+- Issue forms, CONTRIBUTING.md and a code of conduct.
+
 ## 1.0.8
 
 - The panel starts again when its ADB key or port file was damaged, for example by a power cut. Before, it stayed off until

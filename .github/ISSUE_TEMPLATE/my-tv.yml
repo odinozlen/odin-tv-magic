@@ -1,0 +1,63 @@
+name: It works / does not work on my TV / TV'mde çalışıyor, çalışmıyor
+description: Tell what works on your TV. It helps the most for sets nobody has tried yet. / TV'nde neyin çalıştığını yaz.
+title: "[TV] "
+labels: [tv-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Turkish, both are fine. / Türkçe de yazabilirsin.
+
+        **This page is public.** Please leave out pairing codes, PINs, your IP and MAC addresses, and names of people or devices.
+        **Bu sayfa herkese açık.** Eşleştirme kodu, PIN, IP ve MAC adresi, kişi ve cihaz adı yazma.
+  - type: input
+    id: tv
+    attributes:
+      label: TV maker and model / TV markası ve modeli
+      placeholder: Grundig 55 GHU 7000
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version of the TV / TV'nin Android sürümü
+      placeholder: Android TV 11 / Google TV 12
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Odin TV Magic version / sürümü
+      placeholder: 1.0.8
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Setup / Kurulum
+      options:
+        - Finished without help / Yardımsız bitti
+        - Finished, but a step was confusing / Bitti ama bir adım anlaşılmadı
+        - Stuck / Takıldım
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What you tried and what works / Denediklerinden çalışanlar
+      options:
+        - label: Remote / Kumanda
+        - label: Volume / Ses
+        - label: Keyboard / Klavye
+        - label: Switching HDMI inputs / HDMI kaynak değiştirme
+        - label: Free up memory / Belleği boşalt
+        - label: Turning an app off and on again / Bir uygulamayı kapatıp geri açma
+        - label: AirPlay
+        - label: Starts by itself after a restart / Yeniden başlatınca kendiliğinden açılıyor
+        - label: "Philips: Ambilight"
+        - label: "Philips: picture style and brightness / görüntü tarzı ve parlaklık"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What does not work, or was odd? / Çalışmayan ya da tuhaf olan?
+      description: For Speed up the TV, name the apps you turned off. / TV'yi hızlandır için kapattığın uygulamaları yaz.

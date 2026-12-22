@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / Güvenlik açığı
+    url: https://github.com/odinozlen/odin-tv-magic/security/advisories/new
+    about: Please report it privately here, not as a public issue. / Herkese açık yazma, buradan özel bildir.

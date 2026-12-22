@@ -7,7 +7,7 @@ This product includes or is derived from the following third-party work:
    Copyright (c) Project Nayuki. MIT License (license text in each file header).
    https://www.nayuki.io/page/qr-code-generator-library
 
-2. SPAKE2 (app/src/com/odin/tvpanel/Spake2.java) is a Java re-implementation written from
+2. SPAKE2 (app/src/com/odin/tvpanel/Spake2.java, app/web/crypto.js, tests/pairing.py) is a re-implementation written from
    BoringSSL crypto/curve25519/spake25519.cc, Copyright 2016 The BoringSSL Authors,
    Apache License 2.0. The M and N points are taken from that file.
    https://boringssl.googlesource.com/boringssl/
@@ -24,5 +24,11 @@ This product includes or is derived from the following third-party work:
    the tested per-model lists of CleanYourTV (https://github.com/Gathin23/cleanyourtv, examples/),
    Copyright (c) 2026 Gathin, MIT License.
 
+The Apache License 2.0 (for 2 and 3) is in LICENSES/Apache-2.0.txt. The MIT License of 1, 4 and 5 has the same text as this
+project's LICENSE, with the copyright lines given above. These files are also inside the APK.
+
+The AirPlay receiver the panel can install (https://github.com/jqssun/android-airplay-server, GPL-3.0) is a separate app that
+the TV downloads from F-Droid. It is not part of this product.
+
 Philips and Ambilight are trademarks of Koninklijke Philips N.V. Android, Android TV and Google TV are
-trademarks of Google LLC. This project is not affiliated with, endorsed or sponsored by them.
+trademarks of Google LLC. AirPlay is a trademark of Apple Inc. Other names belong to their owners. This project is not affiliated with, endorsed or sponsored by them.

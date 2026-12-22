@@ -1,0 +1,58 @@
+name: Something does not work / Bir şey çalışmıyor
+description: A bug, a confusing step or a wrong text. / Hata, anlaşılmayan bir adım ya da yanlış bir metin.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Turkish, both are fine. / Türkçe de yazabilirsin.
+
+        **This page is public.** Please leave out pairing codes, PINs, your IP and MAC addresses, and names of people or devices.
+        **Bu sayfa herkese açık.** Eşleştirme kodu, PIN, IP ve MAC adresi, kişi ve cihaz adı yazma.
+
+        The TV lost its inputs, sound or home screen after you turned something off? Turn it back on first: *Speed up the TV* in the panel, or [these steps](https://github.com/odinozlen/odin-tv-magic#before-you-remove-the-app).
+  - type: input
+    id: tv
+    attributes:
+      label: TV maker and model / TV markası ve modeli
+      placeholder: Philips 50PUS8507
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version of the TV / TV'nin Android sürümü
+      description: "TV: Settings › System › About / Ayarlar › Sistem › Hakkında"
+      placeholder: Android TV 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Odin TV Magic version / sürümü
+      description: At the bottom of the TV screen. / TV ekranının en altında yazar.
+      placeholder: 1.0.8
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and browser / Telefon ve tarayıcı
+      placeholder: iPhone 15, Safari
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened? / Ne yaptın, ne oldu?
+      description: Step by step. Write the exact text of the message, if there was one. / Adım adım. Mesaj çıktıysa aynen yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Ne olmasını bekliyordun?
+  - type: textarea
+    id: philips
+    attributes:
+      label: Philips only / Yalnızca Philips
+      description: "Panel: Picture › Philips diagnostics, copy the text. It has no ids or addresses. / Panel: Görüntü › Philips tanı bilgisi, metni kopyala."
+      render: text

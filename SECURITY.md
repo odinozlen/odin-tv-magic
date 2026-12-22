@@ -62,7 +62,8 @@ ADB over the network is powerful. Turning it on lets **any device on your networ
   or opening Odin TV Magic (or pressing its *Show the window again*). The prompt shows a key fingerprint; the panel's key name is `odintv@panel`.
 - **Do not use this on public, office or shared networks.**
 - **Never forward ports 5555, 8080 or 1926** on your router, and keep UPnP port mapping in mind.
-- If you stop using the panel, uninstall it and turn off network/wireless debugging.
+- If you stop using the panel: [undo what it changed](README.md#before-you-remove-the-app), uninstall it, then turn off
+  network/wireless debugging and use *Revoke USB debugging authorizations* in Developer options.
 - TVs connected through **wireless debugging** (mostly Google TV): Android turns it off at every restart, and the app
   turns it back on, also when you switch it off yourself. Android allows that only on a Wi-Fi network where you ticked
   *Always allow*. To keep it off, uninstall the app.

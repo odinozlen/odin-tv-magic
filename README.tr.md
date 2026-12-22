@@ -10,9 +10,9 @@ kapatabilirsin ([bütün istekler](SECURITY.md#requests-outside-your-network)).*
 [English](README.md)
 
 <p align="center">
-  <img src="docs/images/phone-home.png" width="250" alt="Ana sayfa: bellek, tek dokunuşla temizlik, uygulamalar ve kaynaklar">
-  <img src="docs/images/phone-remote.png" width="250" alt="Kumanda: yön tuşları, touchpad, ses, klavye">
-  <img src="docs/images/phone-picture.png" width="250" alt="Philips: görüntü tarzı, parlaklık, Ambilight">
+  <img src="docs/images/phone-home-tr.png" width="250" alt="Ana sayfa: bellek, tek dokunuşla temizlik, uygulamalar ve kaynaklar">
+  <img src="docs/images/phone-remote-tr.png" width="250" alt="Kumanda: yön tuşları, touchpad, ses, klavye">
+  <img src="docs/images/phone-picture-tr.png" width="250" alt="Philips: görüntü tarzı, parlaklık, Ambilight">
 </p>
 
 - ⚡ **Eski TV yeni gibi:** tek dokunuşla bellek boşalt, hiç açmadığın ön yüklü uygulamaları kapat (her zaman geri alınır), reklamlı ana ekranı sade bir ekranla değiştir.
@@ -67,6 +67,11 @@ sen açarsan kullanım raporu (ikisi de aşağıda) ve senin başlattığın ind
 **Gerekenler:** Android TV / Google TV (Android 8+) ve aynı Wi-Fi'da bir telefon. Telefonda yalnızca
 tarayıcı lazım.
 
+**Başlamadan bil:** Tam kurulum TV'nin hata ayıklama köprüsünü (ADB) açar. Ağındaki her cihaz bundan sonra TV'yi yönetmek için
+*izin isteyebilir*; TV her biri için bir pencere gösterir. Yalnızca kendi başlattığına evet de ve bunu yalnızca güvendiğin ev
+ağında kullan ([ayrıntı](SECURITY.md#what-you-must-do)). Panelin yaptığı değişiklikler geri alınabilir, ama uygulamayı kaldırmak
+onları geri almaz: [önce şunu yap](#uygulamayı-kaldırmadan-önce).
+
 **Telefonundan kullanırsın.** TV'deki uygulama yalnızca kurulumu ve bir karekodu gösterir; kumanda,
 uygulamalar ve ayarlar telefonda açılır. Bilgisayar (ya da üzerindeki yapay zekâ asistanı) en fazla kurulum için gerekir.
 
@@ -82,6 +87,9 @@ uygulamalar ve ayarlar telefonda açılır. Bilgisayar (ya da üzerindeki yapay 
      ```
      ya da `scripts/tv.sh install <tv-ip>`. 5555 portu olmayan Google TV: önce bilgisayarını
      `adb pair <tv-ip>:<eşleştirme-portu>` ile eşle (Geliştirici seçenekleri › Kablosuz hata ayıklama › Eşleştirme koduyla cihaz eşle).
+   Uygulama Play Store'da değil. Bu yüzden TV, *Downloader*'ın bilinmeyen uygulama yüklemesine izin verip vermeyeceğini sorar (izni
+   sonra geri alabilirsin); Play Protect de uygulamayı önce taramak isteyebilir. Play Protect'i kapatma. Uygulamayı reddederse
+   kapatmak yerine [bana yaz](https://github.com/odinozlen/odin-tv-magic/issues).
 2. **TV'de "Odin TV Magic"i aç ve karekodu telefonunun kamerasıyla okut.** Panel telefonda açılır, telefon
    eşleşir; panel *temel mod*da başlar (aşağıda). Telefonun ana ekranına ekle ki karekodsuz, uygulama gibi
    açılsın: iPhone'da Safari *Paylaş › Ana Ekrana Ekle*; Android'de Chrome *⋮ › Ana ekrana ekle*.
@@ -147,7 +155,7 @@ gönder. Gizlilik sayfası: [odinozlen.com/gizlilik](https://odinozlen.com/gizli
 Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
 - **Eşleştirme:** Yalnızca TV ekranını gören bir telefon eşleşebilir. 6 haneli kod tek kullanımlık,
-  yalnızca o ekran açıkken geçerlidir. 5 yanlış denemeden sonra o telefon ekran yeniden açılana
+  yalnızca o ekran açıkken geçerlidir. Doğru kod girilmeden yapılan 5 denemeden sonra o telefon ekran yeniden açılana
   kadar engellenir; toplam 20 denemeden sonra 10 dakika kimse eşleşemez.
 - **İmzalı istekler:** Telefon ve TV, koddan 256 bitlik bir anahtar üretir (SPAKE2); ne kod ne anahtar ağdan
   geçer. İstekler bu anahtarla (HMAC-SHA256), zaman damgası ve tek kullanımlık değerle imzalanır; kaydedilen
@@ -166,16 +174,15 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 
 ## Sorun giderme
 
-- **"Hata ayıklamaya izin verilsin mi?" penceresi hiç çıkmıyor:** TV'deki kurulum ekranında *Pencereyi tekrar göster*'e (ya da panelde *Tekrar kontrol et*'e) bas. Yine çıkmazsa TV'nin ADB'si eski bir soruda takılmıştır: Geliştirici seçenekleri'nde *USB hata ayıklama*'yı kapatıp tekrar aç.
+- **"Hata ayıklamaya izin verilsin mi?" penceresi çıkmıyor ya da geri gelmiyor:** TV'deki kurulum ekranında *Pencereyi tekrar
+  göster*'e (ya da panelde *Tekrar kontrol et*'e) bas. Yine çıkmazsa önceki pencere cevapsız kapanmıştır; Android, Geliştirici
+  seçenekleri'nde *USB hata ayıklama*'yı kapatıp açana kadar yenisini göstermez. O da olmazsa bilgisayardan bir kez
+  `adb tcpip 5555` çalıştır (TV'nin ADB'sini yeniden başlatır) ve *Tekrar kontrol et*'e bas.
 - **Kurulum düğmesi ayar ekranını açmıyor** (bazı markalar gizler): adım, bunun yerine kullanılacak menü yolunu gösterir.
-
 - **macOS'ta `adb connect` "No route to host" diyor ama TV ping'e cevap veriyor:** macOS o programın yerel ağa
   erişimini engelliyor. *Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ*'da terminaline izin ver ya da
   `adb kill-server` yapıp adb'yi izinli bir terminalden yeniden başlat.
-- **Panel "Hata ayıklamaya izin ver'i onayla" diyor ama TV'de pencere yok:** TV pencerenin hâlâ açık olduğunu
-  sanıyor. Bilgisayardan bir kez `adb tcpip 5555` çalıştır (TV'nin ADB'sini yeniden başlatır), sonra panelde
-  *Tekrar kontrol et*'e bas.
-- **Philips: PIN çıkmıyor ya da Ambilight tepki vermiyor:** panel artık nedenini söylüyor (TV eşleştirmeyi
+- **Philips: PIN çıkmıyor ya da Ambilight tepki vermiyor:** panel nedenini söylüyor (TV eşleştirmeyi
   reddetti, JointSpace yanıt vermiyor ya da TV komutu yok saydı). *Görüntü › Philips tanı bilgisi*'ni aç,
   metni kopyala ve [hata bildirimine](https://github.com/odinozlen/odin-tv-magic/issues) ekle: yalnızca TV
   modelini, Android sürümünü ve JointSpace API'sinin bildirdiklerini içerir. Yeni Philips Google TV
@@ -183,13 +190,10 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
 - **AirPlay: TV iPhone'da görünmüyor:** Ana sekmede ya da *Ayarlar*'da *AirPlay*'e dokun. *Açık · bağlanmaya
   hazır* ise alıcı çalışıyordur; açılan pencere iPhone'daki üç adımı gösterir (aynı Wi-Fi, Denetim Merkezi ›
   *Ekran Yansıtma*, orada yazan adı seç; varsayılan *Android AirPlay*). *Kapalı* ise *Aç*'a dokun. TV'de uygulamanın adı *AirPlay
-  Server*'dır (Uygulamalar'da); açık kalması gerekmez. 1.0.3'ten önce panel onu kuruyor ama Android 12+ /
-  Google TV'de başlatmıyordu: bir kez *Aç*'a dokun.
-  iPhone bağlanıyor ama TV'de görüntü yoksa 1.0.4'e güncelle (alıcının ekranını açmasına izin verir).
+  Server*'dır (Uygulamalar'da); açık kalması gerekmez.
+  iPhone bağlanıyor ama TV'de görüntü yoksa Odin TV Magic'i güncelle, sonra iPhone'da AirPlay'i kapatıp aç.
   Video için uygulamadaki AirPlay simgesini kullan (YouTube, Fotoğraflar): ekran yansıtma bazı TV'lerde
   senkrondan kayabilir, uygulama içi AirPlay senkron kalır.
-- **"Hata ayıklamaya izin ver" penceresi geri gelmiyor:** cevapsız kapandıysa Android onu bekler ve yenilerini
-  atlar. Geliştirici seçeneklerinde *USB hata ayıklama*'yı kapatıp aç; uygulama yeniden sorar.
 - **Panel çalışıyordu, şimdi telefon TV kapalı ya da bu ağda değil diyor ama TV açık:** modem TV'ye başka bir adres vermiş.
   TV'de *Odin TV Magic*'i açıp karekodu yeniden okut. Bir daha olmaması için modeminde TV'ye sabit adres ayır.
 - **Güncelleme sırasında elektrik kesildi, uygulama yok oldu:** Android, o anda değiştirilen bir uygulamayı kaybedebilir.
@@ -207,7 +211,8 @@ gözden geçirilmiş bir listeyle yapar: ortak Android TV listesi ve TV'ne göre
 [philips-keep.txt](debloat/philips-keep.txt)), [Grundig / Beko](debloat/arcelik.txt), [TCL](debloat/tcl.txt),
 [Sony](debloat/sony.txt), [Hisense](debloat/hisense.txt) ve [Xiaomi](debloat/xiaomi.txt). Üretici listeleri,
 [cleanyourtv](https://github.com/Gathin23/cleanyourtv)'nin test edilmiş listelerinde birkaç TV'de sorunsuz
-kapatılanları alır. Bilgisayardan:
+kapatılanları alır. Grundig / Beko, TCL, Sony, Hisense ve Xiaomi listelerini gerçek TV'de kendim denemedim: az az kapat,
+her seferinde kaynakları, sesi ve kumandayı kontrol et. Bilgisayardan:
 
 ```bash
 scripts/tv.sh baseline <tv-ip>                                  # önce mevcut durumu kaydet
@@ -217,7 +222,9 @@ scripts/tv.sh restore  <tv-ip>                                  # hepsini geri a
 
 Asla kaldırma (uninstall) yapılmaz. Listeyi önce düzenle, kullandıklarını çıkar.
 
-**Odin TV Magic'i TV'den kaldırmadan önce:** Yaptığı değişiklikler TV'de kalır. Önce kapattığın uygulamaları geri aç
+### Uygulamayı kaldırmadan önce
+
+Odin TV Magic'in yaptığı değişiklikler TV'de kalır. Önce kapattığın uygulamaları geri aç
 (*TV'yi hızlandır*); başka bir ana ekran seçtiysen panelde *Orijinal ana ekranı geri getir* düğmesine bas. Kaldırdın bile mi?
 Yeniden kurup aynısını yap; kapatılan uygulamalar listede durur. Ya da bilgisayarla: `adb shell pm list packages -d`
 kapalı olanları gösterir, `adb shell pm enable <paket>` geri açar.
@@ -241,6 +248,9 @@ scripts/test.sh              # TV gerektirmeyen testler (Node 20+)
 Sürümlerde iki dosya yüklenir: `odin-tv-magic.apk` ve `odin-tv-magic.apk.sha256`
 (`shasum -a 256 odin-tv-magic.apk`); uygulama içi güncelleme sağlama dosyası olmayan sürümü kurmaz.
 
+**Bir sürümü kendin doğrula:** etiketini derle (`git checkout v1.0.8`), kendi APK'nı ve yayınlananı aç. Sabitlenmiş araçlarla
+`META-INF` içindeki imza dışında her şey aynıdır.
+
 ## Uyumluluk
 
 Bir sürümden önce emülatörlerde uçtan uca bir test çalışır: kurulum, ADB onayı, telefon eşleştirme, güvenlik
@@ -258,7 +268,7 @@ port, yeniden başlatma sonrası açılma. 1.0.8 sonuçları:
 "Hata ayıklamaya izin ver" penceresi cevapsız kapatılırsa Android onu bazen *USB hata ayıklama* kapatılıp açılana kadar
 yeniden göstermez; TV ekranı ve telefon bunu söyler. Emülatörde denenemeyenler: HDMI girişleri, Ambilight ve
 görüntü ayarları, HDMI ARC üzerinden ses. Uygulamayı başka bir TV'de denersen modeli ve nelerin çalıştığını yazan bir
-[bildirim](https://github.com/odinozlen/odin-tv-magic/issues) çok işe yarar.
+[kısa bildirim](https://github.com/odinozlen/odin-tv-magic/issues/new/choose) çok işe yarar.
 
 - **Android 8 ve üstü.** Saf Java, yerel kod yok: 32/64 bit ARM ve x86'da çalışır.
 - **Bağlantı:** Çoğu TV'de *USB hata ayıklama*yı açmak yeterli; TV'lerde USB veri bağlantısı olmadığı için ADB ağdan dinler. Bazı TV'lerde ayrıca *Ağ üzerinden hata ayıklama* anahtarı vardır. Android 12+ panelden eşleştirme koduyla *Kablosuz hata ayıklama* da kullanabilir.
@@ -271,13 +281,18 @@ görüntü ayarları, HDMI ARC üzerinden ses. Uygulamayı başka bir TV'de dene
 ## Teşekkürler
 
 - Philips JointSpace protokolü ve eşleştirme: [pylips](https://github.com/eslavnov/pylips), [ha-philipsjs](https://github.com/danielperna84/ha-philipsjs)
-- Kablosuz hata ayıklama eşleştirmesi için SPAKE2: [BoringSSL](https://boringssl.googlesource.com/boringssl/)'den (Apache-2.0) yazıldı, protokol AOSP `adb`'den
+- Telefon eşleştirmesi ve kablosuz hata ayıklama için SPAKE2: [BoringSSL](https://boringssl.googlesource.com/boringssl/)'den (Apache-2.0) yazıldı, protokol AOSP `adb`'den
 - Karekodlar: [Nayuki QR Code generator](https://www.nayuki.io/page/qr-code-generator-library) (MIT)
 - Üretici debloat listeleri: [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'nin model bazında test edilmiş listelerinden seçildi (MIT)
 - Benzer fikir, farklı kapsam: [TV Remote](https://github.com/Legvan/tv-remote)
 
-Lisanslar için [NOTICE](NOTICE)'a bak. Philips ve Ambilight, Koninklijke Philips N.V.'nin ticari markalarıdır;
-bu proje Philips ya da TP Vision ile bağlantılı değildir.
+Lisanslar için [NOTICE](NOTICE)'a bak. AirPlay alıcısı kendi lisansı olan ayrı bir uygulamadır
+([kaynağı](https://github.com/jqssun/android-airplay-server)); bu APK'nın içinde değildir. Philips ve Ambilight, Koninklijke
+Philips N.V.'nin, AirPlay ise Apple Inc.'in ticari markasıdır; diğer adlar sahiplerinindir. Bu proje hiçbiriyle bağlantılı değildir.
+
+## Katkı
+
+Sorun bildirimi, TV'ndeki sonuçlar ve kod katkısı: [CONTRIBUTING.md](CONTRIBUTING.md). Türkçe yazabilirsin.
 
 ## Yapan
 
@@ -285,5 +300,4 @@ bu proje Philips ya da TP Vision ile bağlantılı değildir.
 
 ## Lisans
 
-[MIT](LICENSE). Teşekkürler ve üçüncü taraf lisansları: [NOTICE](NOTICE). Philips ve Ambilight,
-Koninklijke Philips N.V.'nin ticari markalarıdır; bu proje Philips ya da TP Vision ile bağlantılı değildir.
+[MIT](LICENSE)
