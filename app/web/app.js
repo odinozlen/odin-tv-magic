@@ -9,7 +9,7 @@ const I18N = {
   en: {
     connecting: "connecting…", online: "online", offline: "unreachable", restarting: "restarting", sleeping: "asleep",
     "a.close": "Close", "a.voldown": "Volume down", "a.volup": "Volume up", "a.mute": "Mute", "a.playpause": "Play or pause", "a.rewind": "Rewind", "a.forward": "Fast forward", "a.dim": "Darker", "a.bright": "Brighter", "a.up": "Up", "a.down": "Down", "a.left": "Left", "a.right": "Right", "a.red": "Red", "a.orange": "Orange", "a.warm": "Warm white", "a.green": "Green", "a.cyan": "Cyan", "a.blue": "Blue", "a.purple": "Purple", "a.pink": "Pink", "a.code": "6-digit code", "a.pin": "PIN shown on the TV",
-    "now": "Now: ", "tv.off": "TV is off or not on this network", home_screen: "Home screen",
+    "now": "Now: ", "tv.off": "TV is off or not on this network. If its address changed, scan the QR code on the TV again.", home_screen: "Home screen",
     "setup.title": "Finish the setup",
     "setup.basic": "Volume and play/pause already work. For the remote, apps, cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
     "setup.basic.ph": "The remote, volume, apps and Ambilight already work. For cleanup, inputs, screenshots and the TV tools, finish the setup below: about a minute with the remote.",
@@ -150,7 +150,7 @@ const I18N = {
   tr: {
     connecting: "bağlanıyor…", online: "çevrimiçi", offline: "ulaşılamıyor", restarting: "yeniden başlıyor", sleeping: "uykuda",
     "a.close": "Kapat", "a.voldown": "Sesi azalt", "a.volup": "Sesi artır", "a.mute": "Sessiz", "a.playpause": "Oynat ya da duraklat", "a.rewind": "Geri sar", "a.forward": "İleri sar", "a.dim": "Karart", "a.bright": "Aydınlat", "a.up": "Yukarı", "a.down": "Aşağı", "a.left": "Sol", "a.right": "Sağ", "a.red": "Kırmızı", "a.orange": "Turuncu", "a.warm": "Sıcak beyaz", "a.green": "Yeşil", "a.cyan": "Camgöbeği", "a.blue": "Mavi", "a.purple": "Mor", "a.pink": "Pembe", "a.code": "6 haneli kod", "a.pin": "TV'de görünen PIN",
-    "now": "Şu an: ", "tv.off": "TV kapalı ya da bu ağda değil", home_screen: "Ana ekran",
+    "now": "Şu an: ", "tv.off": "TV kapalı ya da bu ağda değil. Adresi değiştiyse TV'deki karekodu yeniden okut.", home_screen: "Ana ekran",
     "setup.title": "Kurulumu tamamla",
     "setup.basic": "Ses ve oynat/duraklat şimdiden çalışıyor. Kumanda, uygulamalar, temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
     "setup.basic.ph": "Kumanda, ses, uygulamalar ve Ambilight şimdiden çalışıyor. Temizlik, kaynaklar, ekran görüntüsü ve TV araçları için aşağıdaki kurulumu tamamla: kumandayla yaklaşık bir dakika.",
@@ -530,6 +530,7 @@ let lastStatus = null;
 const appLabels = {};
 function setOnline(on, label) {
   $("dot").className = "dot " + (on ? "on" : "off");
+  $("now").classList.toggle("full", !on);  // the whole sentence about what to do, not one cut line
   $("state").textContent = label || t(on ? "online" : "offline");
 }
 function fmtUptime(h) {

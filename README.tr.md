@@ -190,6 +190,10 @@ Kurmadan önce oku. Ayrıntılar: [SECURITY.md](SECURITY.md).
   senkrondan kayabilir, uygulama içi AirPlay senkron kalır.
 - **"Hata ayıklamaya izin ver" penceresi geri gelmiyor:** cevapsız kapandıysa Android onu bekler ve yenilerini
   atlar. Geliştirici seçeneklerinde *USB hata ayıklama*'yı kapatıp aç; uygulama yeniden sorar.
+- **Panel çalışıyordu, şimdi telefon TV kapalı ya da bu ağda değil diyor ama TV açık:** modem TV'ye başka bir adres vermiş.
+  TV'de *Odin TV Magic*'i açıp karekodu yeniden okut. Bir daha olmaması için modeminde TV'ye sabit adres ayır.
+- **Güncelleme sırasında elektrik kesildi, uygulama yok oldu:** Android, o anda değiştirilen bir uygulamayı kaybedebilir.
+  Yeniden kurup telefonunu eşleştir.
 - **Uygulamalar "internet yok" diyor ama ağ çalışıyor:** TV'nin saati yanlış, TLS başarısız oluyor. Otomatik
   tarih ve saati aç (`adb shell settings put global auto_time 1`).
 - **Google TV yeniden başlayınca bağlantı kopuyor:** *Kablosuz hata ayıklama*'da *Bu ağda her zaman izin ver*'in
@@ -212,6 +216,11 @@ scripts/tv.sh restore  <tv-ip>                                  # hepsini geri a
 ```
 
 Asla kaldırma (uninstall) yapılmaz. Listeyi önce düzenle, kullandıklarını çıkar.
+
+**Odin TV Magic'i TV'den kaldırmadan önce:** Yaptığı değişiklikler TV'de kalır. Önce kapattığın uygulamaları geri aç
+(*TV'yi hızlandır*); başka bir ana ekran seçtiysen panelde *Orijinal ana ekranı geri getir* düğmesine bas. Kaldırdın bile mi?
+Yeniden kurup aynısını yap; kapatılan uygulamalar listede durur. Ya da bilgisayarla: `adb shell pm list packages -d`
+kapalı olanları gösterir, `adb shell pm enable <paket>` geri açar.
 
 **Daha fazlası mı?** Debloat ve ana ekran için bu projeler daha ileri gider; panel onlarla birlikte çalışır:
 [cleanyourtv](https://github.com/Gathin23/cleanyourtv) (170+ model için test edilmiş listeler),
@@ -236,12 +245,12 @@ Sürümlerde iki dosya yüklenir: `odin-tv-magic.apk` ve `odin-tv-magic.apk.sha2
 
 Bir sürümden önce emülatörlerde uçtan uca bir test çalışır: kurulum, ADB onayı, telefon eşleştirme, güvenlik
 kontrolleri, uygulamalar, kumanda, ses, ekran görüntüsü, klavye, temizlik, launcher, hızlandırma ve geri alma, yedek
-port, yeniden başlatma sonrası açılma. 1.0.7 sonuçları:
+port, yeniden başlatma sonrası açılma. 1.0.8 sonuçları:
 
 | Sistem | Sonuç |
 |---|---|
-| Android TV 12, 13, 14 ve 16 (emülatör) | bütün denetimler geçti (97–98) |
-| Google TV 12, 13, 14 ve 16, 16 KB bellek sayfalı olan dahil (emülatör) | bütün denetimler geçti (97–98) |
+| Android TV 12, 13, 14 ve 16 (emülatör) | bütün denetimler geçti (96–98) |
+| Google TV 12, 13, 14 ve 16, 16 KB bellek sayfalı olan dahil (emülatör) | bütün denetimler geçti (96–98) |
 | Android 11, 9 ve 8 (telefon imajları) | ses donanımı isteyen ses tuşları dışında hepsi |
 | Diğer markaların listeleri ve sahte bir Philips TV (emülatör) | 50 testin 50'si |
 | Philips 50PUS8507 (Android TV 11, gerçek TV) | Tüm özellikler, en son 1.0.4 ile denendi |

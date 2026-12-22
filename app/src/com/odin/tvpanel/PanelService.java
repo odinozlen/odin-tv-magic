@@ -95,7 +95,8 @@ public final class PanelService extends Service {
             // start with the first port
         }
         int[] out = new int[PORTS.length + 1];
-        out[0] = last > 0 ? last : PORTS[0];
+        out[0] = PORTS[0];
+        for (int p : PORTS) if (p == last) out[0] = last;   // anything else in the file is damage
         System.arraycopy(PORTS, 0, out, 1, PORTS.length);
         return out;
     }

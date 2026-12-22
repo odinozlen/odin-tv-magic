@@ -56,6 +56,8 @@ public final class MainActivity extends Activity {
     private TextView stepNo, stepTitle, stepBody, stepPath;
     private Button stepButton, forget;
     private String shownCode;
+    /** The panel address on the screen, "" while the TV has none. */
+    private String shownBase = "";
     private boolean visible;
     private int qrBig, qrSmall;
     private Setup.Kind kind;
@@ -452,6 +454,8 @@ public final class MainActivity extends Activity {
                     code.setText("······");
                     qr.setImageBitmap(null);
                     note.setText(Strings.tv("tv.locked"));
+                } else if (cs == Auth.CODE_ACTIVE && !base().equals(shownBase)) {
+                    showCode(shownCode);  // the TV changed its network or got another address
                 }
 
                 Setup.Step step = Setup.step(MainActivity.this, p.adb.state, !fresh);
@@ -598,19 +602,24 @@ public final class MainActivity extends Activity {
         if (shownCode != null && Character.isDigit(shownCode.charAt(0))) url.setText(pairLine());
     }
 
+    private static String base() {
+        String ip = ip();
+        return "?".equals(ip) ? "" : "http://" + ip + ":" + PanelService.port;
+    }
+
     private String pairLine() {
-        String base = "http://" + ip() + ":" + PanelService.port;
+        if (shownBase.isEmpty()) return Strings.tv("tv.no_network");
         // The short "Pair your phone" line only beside the full guide; otherwise the scan text above says it.
         return shownStep != null && shownStep != Setup.Step.DONE && hasPhone
-                ? Strings.tv("tv.pair_short", base) : Strings.tv("tv.or_open", base);
+                ? Strings.tv("tv.pair_short", shownBase) : Strings.tv("tv.or_open", shownBase);
     }
 
     private void showCode(String c) {
         shownCode = c;
         code.setText(c);
-        String base = "http://" + ip() + ":" + PanelService.port;
+        shownBase = base();
         url.setText(pairLine());
-        qr.setImageBitmap(qrBitmap(base + "/#pair=" + c));
+        qr.setImageBitmap(shownBase.isEmpty() ? null : qrBitmap(shownBase + "/#pair=" + c));
     }
 
     private static Bitmap qrBitmap(String text) {

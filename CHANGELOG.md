@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.8
+
+- The panel starts again when its ADB key or port file was damaged, for example by a power cut. Before, it stayed off until
+  the app's data was cleared. The TV may ask "Allow debugging?" once more.
+- Updates are written to storage at once. Before, a power cut in the seconds after an update could remove the app from the TV.
+- The address and the QR code on the TV screen follow the TV when it changes its network or gets another address, and the
+  screen says so when the TV has no network.
+- Clearer messages: the phone says what to do when the TV's address changed, and failed downloads mention the TV's date and time.
+- README: how to undo the changes before (or after) removing the app.
+
 ## 1.0.7
 
 Security and reliability. **Please update:** up to 1.0.6 any device on your network could crash the app.

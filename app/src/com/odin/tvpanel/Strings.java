@@ -162,8 +162,8 @@ final class Strings {
         put("addon.installed", "Already installed", "Zaten yüklü");
         put("addon.busy", "Installation is already running", "Kurulum zaten sürüyor");
         put("addon.started", "Downloading…", "İndiriliyor…");
-        put("addon.failed", "Installation failed. Check the TV's free space and internet connection, then try again.",
-                "Kurulum başarısız oldu. TV'nin boş alanını ve internet bağlantısını kontrol edip tekrar dene.");
+        put("addon.failed", "Installation failed. Check the TV's free space, internet connection, date and time, then try again.",
+                "Kurulum başarısız oldu. TV'nin boş alanını, internet bağlantısını, tarihini ve saatini kontrol edip tekrar dene.");
         put("addon.verify", "The download did not match the expected file; nothing was installed",
                 "İndirilen dosya beklenenle eşleşmedi; hiçbir şey kurulmadı");
         put("airplay.started", "AirPlay is on: the TV now appears on iPhone, iPad and Mac",
@@ -187,8 +187,8 @@ final class Strings {
         put("update.disabled", "Update check is turned off in Settings", "Güncelleme denetimi Ayarlar'da kapalı");
         put("update.busy", "The update is already running", "Güncelleme zaten sürüyor");
         put("update.started", "Downloading %s…", "%s indiriliyor…");
-        put("update.net", "Could not reach GitHub. Check the TV's internet connection and try again.",
-                "GitHub'a ulaşılamadı. TV'nin internet bağlantısını kontrol edip tekrar dene.");
+        put("update.net", "Could not reach GitHub. Check the TV's internet connection, date and time, then try again.",
+                "GitHub'a ulaşılamadı. TV'nin internet bağlantısını, tarihini ve saatini kontrol edip tekrar dene.");
         put("update.no_apk", "This release has no app file yet. Try again later.", "Bu sürümde henüz uygulama dosyası yok. Biraz sonra tekrar dene.");
         put("update.no_sha", "This release has no checksum file, so it cannot be verified. Nothing was installed.",
                 "Bu sürümde sağlama (checksum) dosyası yok, doğrulanamıyor. Hiçbir şey kurulmadı.");
@@ -216,6 +216,8 @@ final class Strings {
         put("setup.open.nothing", "Nothing to open right now", "Şu an açılacak bir şey yok");
         put("tv.scan", "Scan the QR code with your phone camera: the remote, apps and settings open on the phone.",
                 "Karekodu telefonunun kamerasıyla okut: kumanda, uygulamalar ve ayarlar telefonunda açılır.");
+        put("tv.no_network", "The TV has no network. Connect it to your home network; the QR code then appears here.",
+                "TV ağa bağlı değil. Ev ağına bağla; karekod o zaman burada görünür.");
         put("tv.or_open", "or open %s in the phone's browser and enter the code", "ya da telefonunun tarayıcısında %s adresini açıp kodu gir");
         put("tv.code", "Pairing code", "Eşleştirme kodu");
         put("tv.code_valid", "valid while this screen is open", "bu ekran açıkken geçerli");

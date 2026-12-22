@@ -133,6 +133,23 @@ public final class UnitTests {
         eq("Odinin btelefonub", a.list(p.id).getJSONObject(0).getString("name"), "cleaned name");
     }
 
+    static void testDamagedAdbKeyIsReplaced() throws Exception {
+        File d = dir();
+        java.security.KeyPair k = AdbClient.loadOrCreateKeys(d);
+        eq(k.getPrivate(), AdbClient.loadOrCreateKeys(d).getPrivate(), "the same key at the next start");
+        Files.write(new File(d, "adbkey.pub").toPath(), new byte[0]);
+        eq(k.getPublic(), AdbClient.loadOrCreateKeys(d).getPublic(), "a damaged public half does not matter");
+        byte[] good = Files.readAllBytes(new File(d, "adbkey").toPath());
+        for (byte[] bad : new byte[][]{new byte[0], java.util.Arrays.copyOf(good, 600), new byte[1216]}) {
+            Files.write(new File(d, "adbkey").toPath(), bad);
+            Files.write(new File(d, "adb_tls_paired").toPath(), new byte[]{1});
+            java.security.KeyPair n = AdbClient.loadOrCreateKeys(d);
+            check(!n.getPrivate().equals(k.getPrivate()), "a new key replaces a damaged one");
+            check(!new File(d, "adb_tls_paired").exists(), "wireless debugging has to be paired again");
+            eq(n.getPrivate(), AdbClient.loadOrCreateKeys(d).getPrivate(), "and is kept");
+        }
+    }
+
     static void testReplayAfterRestartRefused() throws Exception {
         File d = dir();
         TestAuth a = new TestAuth(d);
@@ -630,6 +647,7 @@ public final class UnitTests {
 
     static AdbClient wireless(final FakeAdbd tv) throws Exception {
         File d = dir();
+        AdbClient.loadOrCreateKeys(d);  // paired with this key
         Files.write(new File(d, "adb_tls_paired").toPath(), new byte[]{1});
         return new AdbClient(d, new AdbClient.PortFinder() {
             @Override

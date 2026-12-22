@@ -191,6 +191,11 @@ Read this before installing. [SECURITY.md](SECURITY.md) has the details.
   sync on some TVs, in-app AirPlay stays in sync.
 - **"Allow debugging?" does not come back:** if it was closed without an answer, Android waits for it and
   skips new ones. Turn *USB debugging* off and on in Developer options; the app then asks again.
+- **The panel worked, now the phone says the TV is off or not on this network, but the TV is on:** the router gave the TV
+  another address. Open *Odin TV Magic* on the TV and scan the QR code again. To keep it from happening, reserve a fixed
+  address for the TV in your router.
+- **The app is gone after a power cut during an update:** Android can lose an app that is being replaced at that moment.
+  Install it again and pair your phone.
 - **Apps say "no internet" but the network works:** the TV clock is wrong and TLS fails. Turn on automatic
   date & time (`adb shell settings put global auto_time 1`).
 - **Google TV loses the connection after a reboot:** in *Wireless debugging* make sure *Always allow on this
@@ -213,6 +218,11 @@ scripts/tv.sh restore  <tv-ip>                                  # undo everythin
 ```
 
 Only `pm disable-user` is used, never uninstall. Edit the list first and keep what you use.
+
+**Before you remove Odin TV Magic from the TV:** what it changed stays changed. Turn the apps back on first (*Speed up
+the TV*), and if you chose another home screen, press *Restore original home screen* in the panel. Removed it already?
+Install it again and do the same; the apps it turned off are still listed. Or with a computer:
+`adb shell pm list packages -d` shows what is off, `adb shell pm enable <package>` turns it on.
 
 **Want more?** These projects go further with debloating and home screens; the panel works alongside them:
 - [cleanyourtv](https://github.com/Gathin23/cleanyourtv): tested lists for 170+ TV models and an ad-free home screen.
@@ -238,12 +248,12 @@ created in `~/.odin-tv-magic/` (keep it: Android only accepts updates signed wit
 
 An end-to-end test runs on emulators before a release: install, ADB approval, phone pairing, security checks,
 apps, remote, volume, screenshot, keyboard, cleanup, launchers, speed-up and undo, port fallback, start after
-reboot. Results for 1.0.7:
+reboot. Results for 1.0.8:
 
 | System | Result |
 |---|---|
-| Android TV 12, 13, 14 and 16 (emulator) | every check passes (97–98) |
-| Google TV 12, 13, 14 and 16, also with 16 KB memory pages (emulator) | every check passes (97–98) |
+| Android TV 12, 13, 14 and 16 (emulator) | every check passes (96–98) |
+| Google TV 12, 13, 14 and 16, also with 16 KB memory pages (emulator) | every check passes (96–98) |
 | Android 11, 9 and 8 (phone images; no TV images exist for these on Apple silicon) | everything but the volume keys, which need audio hardware |
 | Other makers' lists and a stand-in Philips TV (emulator) | 50 of 50 |
 | Philips 50PUS8507 (Android TV 11, real TV) | all features, last checked with 1.0.4 |

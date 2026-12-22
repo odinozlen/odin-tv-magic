@@ -23,9 +23,10 @@ import java.security.KeyPairGenerator;
 import java.security.KeyStore;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
+import java.security.interfaces.RSAPrivateCrtKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
-import java.security.spec.X509EncodedKeySpec;
+import java.security.spec.RSAPublicKeySpec;
 
 import javax.crypto.Cipher;
 import javax.net.ssl.KeyManagerFactory;
@@ -155,9 +156,13 @@ final class AdbClient {
         return new Stream(openChannel(service, Channel.STREAM_OUTPUT_LIMIT));
     }
 
-    /** Streams an APK into the TV's own installer (`cmd package install`); returns what it answered. */
+    /**
+     * Streams an APK into the TV's own installer (`cmd package install`); returns what it answered.
+     * The sync writes the new files to storage at once: without it, a power cut in the seconds after an update
+     * can leave the TV without the app. It runs on the TV, so it also happens when the update ends this process.
+     */
     String install(File apk, boolean replace, long timeoutMs) throws IOException, GeneralSecurityException {
-        try (Stream s = openStream("exec:cmd package install " + (replace ? "-r " : "") + "-S " + apk.length());
+        try (Stream s = openStream("exec:cmd package install " + (replace ? "-r " : "") + "-S " + apk.length() + "; sync");
              FileInputStream in = new FileInputStream(apk)) {
             byte[] buf = new byte[Stream.CHUNK];
             int n;
@@ -695,14 +700,24 @@ final class AdbClient {
         return le;
     }
 
-    private static KeyPair loadOrCreateKeys(File dir) throws GeneralSecurityException, IOException {
+    /**
+     * The key the TV knows this app by. A damaged private key is replaced by a new one: the TV then asks
+     * "Allow debugging?" once more, which is better than a panel that never starts again.
+     */
+    static KeyPair loadOrCreateKeys(File dir) throws GeneralSecurityException, IOException {
         File priv = new File(dir, "adbkey");
         File pub = new File(dir, "adbkey.pub");
-        KeyFactory kf = KeyFactory.getInstance("RSA");
-        if (priv.exists() && pub.exists()) {
-            return new KeyPair(kf.generatePublic(new X509EncodedKeySpec(readAll(pub))),
-                    kf.generatePrivate(new PKCS8EncodedKeySpec(readAll(priv))));
+        try {
+            KeyFactory kf = KeyFactory.getInstance("RSA");
+            RSAPrivateCrtKey k = (RSAPrivateCrtKey) kf.generatePrivate(new PKCS8EncodedKeySpec(readAll(priv)));
+            if (k.getModulus().bitLength() == KEY_BITS) {
+                // The public half is part of the private key, so a damaged or missing adbkey.pub does not matter.
+                return new KeyPair(kf.generatePublic(new RSAPublicKeySpec(k.getModulus(), k.getPublicExponent())), k);
+            }
+        } catch (IOException | GeneralSecurityException | RuntimeException ignored) {
+            // no key yet, or a damaged one
         }
+        new File(dir, "adb_tls_paired").delete();  // wireless debugging was paired with the old key
         KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
         g.initialize(KEY_BITS);
         KeyPair kp = g.generateKeyPair();
